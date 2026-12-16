@@ -1,4 +1,4 @@
-roadmap_through: 2026-12-16-vocab-cli
+roadmap_through: 2026-12-16-skill-eval
 
 # Roadmap
 
@@ -11,16 +11,11 @@ When you archive a change, update that line in the same commit and regenerate `S
 
 ## Next
 
-- **Correctness hardening.** Unicode-safe word boundaries (or reject terms that cannot match),
-  allow-phrase boundaries, blank spread queries, config strictness (unknown keys, canonical =
-  retired, cell whitespace/newlines), fence-aware table targeting, CRLF/atomic writes, binary
-  detection, Datamuse error wrapping, per-command flag validation, and regression tests.
-- **Human-facing README and examples.** Summarise the method and benefits for a first-time
-  GitHub reader; add real glossaries from `siterr` and `servers` as `examples/siterr` and
-  `examples/servers`; link the cookbook in the public opencode profile.
-- **Skill quality eval.** Measure whether the method/skill produces good vocabularies — a minimal
-  OpenRouter matrix (5 coding models, 2 tasks, with/without method context), cost estimated and
-  approved before any call.
+- **Skill-eval follow-up.** Refine the author fixture/rubric so kept senses (`bed`, `account`) are
+  scored correctly, strengthen the skill wording for allow entries, make the migrate task harder,
+  and decide whether Kimi joins at a longer timeout or a faster model replaces it — then rerun
+  only the changed cells after a fresh budget check. Findings:
+  `docs/research/2026-12-16-skill-eval.md`.
 - **Landscape tasks.** `vocab check --format sarif|github`, `vocab init` from an existing glossary
   or table, `--diff <base>`, and optional identifier-aware scanning (`camelCase`/`snake_case`).
 

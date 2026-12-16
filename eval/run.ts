@@ -16,15 +16,44 @@ const EVAL_DIR = import.meta.dir;
 const FIXTURE_DIR = join(EVAL_DIR, "fixture");
 const CORPUS_DIR = join(FIXTURE_DIR, "corpus");
 const RESULTS_DIR = join(EVAL_DIR, "results");
-const MAX_OUTPUT_TOKENS = 1200;
-const EXPECTED_OUTPUT_TOKENS = 800;
+const EXPECTED_OUTPUT_TOKENS = 900;
 
 export const MODELS = [
-  { id: "anthropic/claude-sonnet-5.5", label: "claude-sonnet-5.5", fallback: { prompt: 2, completion: 10 } },
-  { id: "openai/gpt-5.2-codex", label: "gpt-5.2-codex", fallback: { prompt: 1.75, completion: 14 } },
-  { id: "google/gemini-3.1-pro-preview", label: "gemini-3.1-pro-preview", fallback: { prompt: 2, completion: 12 } },
-  { id: "deepseek/deepseek-v4-pro", label: "deepseek-v4-pro", fallback: { prompt: 0.78, completion: 1.58 } },
-  { id: "moonshotai/kimi-k2.7-code", label: "kimi-k2.7-code", fallback: { prompt: 0.63, completion: 3.5 } },
+  {
+    id: "anthropic/claude-sonnet-5.5",
+    label: "claude-sonnet-5.5",
+    fallback: { prompt: 2, completion: 10 },
+    reasoning: { effort: "low" },
+    maxOutputTokens: 3000,
+  },
+  {
+    id: "openai/gpt-5.2-codex",
+    label: "gpt-5.2-codex",
+    fallback: { prompt: 1.75, completion: 14 },
+    reasoning: { effort: "low" },
+    maxOutputTokens: 3000,
+  },
+  {
+    id: "google/gemini-3.1-pro-preview",
+    label: "gemini-3.1-pro-preview",
+    fallback: { prompt: 2, completion: 12 },
+    reasoning: { effort: "low" },
+    maxOutputTokens: 3000,
+  },
+  {
+    id: "deepseek/deepseek-v4-pro",
+    label: "deepseek-v4-pro",
+    fallback: { prompt: 0.78, completion: 1.58 },
+    reasoning: { enabled: false },
+    maxOutputTokens: 3000,
+  },
+  {
+    id: "moonshotai/kimi-k2.7-code",
+    label: "kimi-k2.7-code",
+    fallback: { prompt: 0.63, completion: 3.5 },
+    reasoning: { effort: "minimal" },
+    maxOutputTokens: 6000,
+  },
 ] as const;
 
 export type ModelSpec = (typeof MODELS)[number];
@@ -383,6 +412,7 @@ export type EvalPlan = {
     label: string;
     price: Price;
     inputTokens: number;
+    maxOutputTokens: number;
     calls: number;
     expectedCost: number;
     worstCost: number;
@@ -394,16 +424,27 @@ export type EvalPlan = {
 export function buildPlan(
   prices: Map<string, Price>,
   prompts: Array<{ model: ModelSpec; messages: ChatMessage[] }>,
+  models: readonly ModelSpec[] = MODELS,
 ): EvalPlan {
   const rows: EvalPlan["rows"] = [];
-  for (const model of MODELS) {
+  for (const model of models) {
     const modelPrompts = prompts.filter((entry) => entry.model.id === model.id);
     const inputTokens = modelPrompts.reduce((sum, entry) => sum + estimateTokens(entry.messages), 0);
     const price = prices.get(model.id) ?? model.fallback;
     const calls = modelPrompts.length;
     const expectedCost = (inputTokens * price.prompt + calls * EXPECTED_OUTPUT_TOKENS * price.completion) / 1_000_000;
-    const worstCost = (inputTokens * price.prompt + calls * MAX_OUTPUT_TOKENS * price.completion) / 1_000_000;
-    rows.push({ model: model.id, label: model.label, price, inputTokens, calls, expectedCost, worstCost });
+    const worstCost =
+      (inputTokens * price.prompt + calls * model.maxOutputTokens * price.completion) / 1_000_000;
+    rows.push({
+      model: model.id,
+      label: model.label,
+      price,
+      inputTokens,
+      maxOutputTokens: model.maxOutputTokens,
+      calls,
+      expectedCost,
+      worstCost,
+    });
   }
   return {
     calls: rows.reduce((sum, row) => sum + row.calls, 0),
@@ -413,13 +454,24 @@ export function buildPlan(
   };
 }
 
-type Usage = { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number };
+type Usage = {
+  prompt_tokens?: number;
+  completion_tokens?: number;
+  total_tokens?: number;
+  cost?: number;
+  completion_tokens_details?: { reasoning_tokens?: number };
+};
+
+function costOf(usage: Usage, price: Price): number {
+  if (typeof usage.cost === "number" && Number.isFinite(usage.cost)) return usage.cost;
+  return ((usage.prompt_tokens ?? 0) * price.prompt + (usage.completion_tokens ?? 0) * price.completion) / 1_000_000;
+}
 
 async function callModel(
   model: ModelSpec,
   messages: ChatMessage[],
   apiKey: string,
-): Promise<{ text: string; usage: Usage }> {
+): Promise<{ text: string; usage: Usage; finishReason?: string }> {
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -432,7 +484,8 @@ async function callModel(
       model: model.id,
       messages,
       temperature: 0,
-      max_tokens: MAX_OUTPUT_TOKENS,
+      max_tokens: model.maxOutputTokens,
+      reasoning: model.reasoning,
     }),
     signal: AbortSignal.timeout(90_000),
   });
@@ -449,7 +502,8 @@ async function callModel(
   const record = data as Record<string, unknown>;
   const choices = record.choices;
   if (!Array.isArray(choices) || choices.length === 0) throw new Error(`OpenRouter ${model.id} returned no choices`);
-  const message = (choices[0] as Record<string, unknown>).message as Record<string, unknown> | undefined;
+  const choice = choices[0] as Record<string, unknown>;
+  const message = choice.message as Record<string, unknown> | undefined;
   const content = message?.content;
   const text =
     typeof content === "string"
@@ -459,9 +513,8 @@ async function callModel(
             .map((part) => (typeof part === "object" && part !== null ? String((part as Record<string, unknown>).text ?? "") : ""))
             .join("")
         : "";
-  if (!text) throw new Error(`OpenRouter ${model.id} returned an empty message`);
   const usage = (record.usage as Usage | undefined) ?? {};
-  return { text, usage };
+  return { text, usage, finishReason: typeof choice.finish_reason === "string" ? choice.finish_reason : undefined };
 }
 
 type ResultRecord = {
@@ -471,6 +524,7 @@ type ResultRecord = {
   ok: boolean;
   skipped?: boolean;
   error?: string;
+  finishReason?: string;
   text?: string;
   usage?: Usage;
   costUsd?: number;
@@ -524,12 +578,21 @@ export async function main(argv: string[]): Promise<number> {
     console.error("eval: --run requires --budget-usd <positive number>");
     return 1;
   }
+  const modelsArgIndex = argv.indexOf("--models");
+  const modelsRaw = modelsArgIndex === -1 ? undefined : argv[modelsArgIndex + 1];
+  const selectedIds = modelsRaw ? modelsRaw.split(",").map((id) => id.trim()).filter(Boolean) : MODELS.map((m) => m.id);
+  const unknownIds = selectedIds.filter((id) => !MODELS.some((m) => m.id === id));
+  if (unknownIds.length > 0) {
+    console.error(`eval: unknown model(s): ${unknownIds.join(", ")}`);
+    return 1;
+  }
+  const models = MODELS.filter((model) => selectedIds.includes(model.id));
   const files = await loadCorpusFiles();
   const vocabulary = await loadVocabForMigrate(join(FIXTURE_DIR, "vocabulary.json"));
   const tasks: TaskName[] = ["author", "migrate"];
   const conditions: Condition[] = ["baseline", "skill"];
   const prompts: Array<{ model: ModelSpec; task: TaskName; condition: Condition; messages: ChatMessage[] }> = [];
-  for (const model of MODELS) {
+  for (const model of models) {
     for (const task of tasks) {
       for (const condition of conditions) {
         prompts.push({
@@ -545,17 +608,18 @@ export async function main(argv: string[]): Promise<number> {
   const plan = buildPlan(
     prices,
     prompts.map((entry) => ({ model: entry.model, messages: entry.messages })),
+    models,
   );
   console.log(`Prices: ${source}`);
   console.log(
-    `Plan: ${MODELS.length} models × ${tasks.length} tasks × ${conditions.length} conditions = ${plan.calls} calls`,
+    `Plan: ${models.length} models × ${tasks.length} tasks × ${conditions.length} conditions = ${plan.calls} calls`,
   );
   console.log("");
-  console.log("| Model | Input tokens | Price $/M in/out | Expected cost | Worst-case cost |");
-  console.log("| --- | ---: | ---: | ---: | ---: |");
+  console.log("| Model | Input tokens | Max out | Price $/M in/out | Expected cost | Worst-case cost |");
+  console.log("| --- | ---: | ---: | ---: | ---: | ---: |");
   for (const row of plan.rows) {
     console.log(
-      `| ${row.label} | ${row.inputTokens} | ${row.price.prompt.toFixed(2)} / ${row.price.completion.toFixed(2)} | ${formatUsd(row.expectedCost)} | ${formatUsd(row.worstCost)} |`,
+      `| ${row.label} | ${row.inputTokens} | ${row.maxOutputTokens} | ${row.price.prompt.toFixed(2)} / ${row.price.completion.toFixed(2)} | ${formatUsd(row.expectedCost)} | ${formatUsd(row.worstCost)} |`,
     );
   }
   console.log("");
@@ -592,7 +656,7 @@ export async function main(argv: string[]): Promise<number> {
   outer: for (const entry of prompts) {
     const price = prices.get(entry.model.id) ?? entry.model.fallback;
     const promptEstimate = estimateTokens(entry.messages);
-    const worst = (promptEstimate * price.prompt + MAX_OUTPUT_TOKENS * price.completion) / 1_000_000;
+    const worst = (promptEstimate * price.prompt + entry.model.maxOutputTokens * price.completion) / 1_000_000;
     if (spent + worst > budget) {
       records.push({
         model: entry.model.id,
@@ -605,9 +669,26 @@ export async function main(argv: string[]): Promise<number> {
       continue;
     }
     try {
-      const { text, usage } = await callModel(entry.model, entry.messages, apiKey);
-      const cost = ((usage.prompt_tokens ?? 0) * price.prompt + (usage.completion_tokens ?? 0) * price.completion) / 1_000_000;
+      const { text, usage, finishReason } = await callModel(entry.model, entry.messages, apiKey);
+      const cost = costOf(usage, price);
       spent += cost;
+      if (!text) {
+        const message = `empty message (finish_reason=${finishReason ?? "?"})`;
+        records.push({
+          model: entry.model.id,
+          task: entry.task,
+          condition: entry.condition,
+          ok: false,
+          error: message,
+          finishReason,
+          usage,
+          costUsd: Number(cost.toFixed(6)),
+        });
+        console.log(
+          `error: ${entry.model.label} ${entry.task} ${entry.condition} — ${message} cost=${formatUsd(cost)} spent=${formatUsd(spent)}`,
+        );
+        continue;
+      }
       const score =
         entry.task === "author"
           ? scoreAuthor(text, files)
@@ -617,6 +698,7 @@ export async function main(argv: string[]): Promise<number> {
         task: entry.task,
         condition: entry.condition,
         ok: true,
+        finishReason,
         text,
         usage,
         costUsd: Number(cost.toFixed(6)),

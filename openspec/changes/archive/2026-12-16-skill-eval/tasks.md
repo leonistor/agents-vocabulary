@@ -14,9 +14,9 @@
 
 ## 3. Approval and run
 
-- [ ] 3.1 Budget approval — layer: eval. Send the dry-run cost summary and model list to the owner for approval; make no OpenRouter completion call before approval.
-- [ ] 3.2 Run and report — layer: eval. After approval run `bun run eval --run --budget-usd <approved>`, verify the cap was respected and the report/results are saved, and record the outcome in the change.
-- [ ] 3.3 Full verification — layer: test. Run `bun test`, `bun run typecheck`, `openspec validate --all --strict`, `bun run status --check`. Verify: all exit 0.
+- [x] 3.1 Budget approval — layer: eval. Send the dry-run cost summary and model list to the owner for approval; make no OpenRouter completion call before approval.
+- [x] 3.2 Run and report — layer: eval. After approval run `bun run eval --run --budget-usd <approved>`, verify the cap was respected and the report/results are saved, and record the outcome in the change (`docs/research/2026-12-16-skill-eval.md`; recorded spend $0.4897 plus unrecorded failed-call usage, below the $1 cap).
+- [x] 3.3 Full verification — layer: test. Run `bun test`, `bun run typecheck`, `openspec validate --all --strict`, `bun run status --check`. Verify: all exit 0.
 
 ## Workflow follow-up
 

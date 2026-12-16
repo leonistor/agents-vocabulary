@@ -53,11 +53,18 @@ Five OpenRouter coding models (approved model set from the roadmap):
 | `deepseek/deepseek-v4-pro` | 0.78 / 1.58 |
 | `moonshotai/kimi-k2.7-code` | 0.63 / 3.50 |
 
-20 calls total (5 models × 2 tasks × 2 conditions), max 1,200 output tokens per call. Live
-OpenRouter catalog prices at the time of writing put the expected total at **$0.17** and the
-worst-case at **$0.24**. The script requires an explicit `--budget-usd` and refuses to run if the
-worst-case estimate exceeds it; it also rechecks before each call and stops if the remaining
-budget would be exceeded.
+20 calls total (5 models × 2 tasks × 2 conditions). Reasoning is configured per model because
+reasoning tokens count against `max_tokens`: `effort: low` for Claude/GPT/Gemini, disabled for
+DeepSeek, `effort: minimal` with a 6,000-token cap for Kimi (the first runs with a single 1,200 or
+3,000-token limit truncated or emptied responses; the harness now records usage and cost on
+failures instead of discarding them). Live OpenRouter catalog prices at the time of writing put
+the expected total at **$0.19** and the worst-case at **$0.57**. The script requires an explicit
+`--budget-usd` and refuses to run if the worst-case estimate exceeds it; it also rechecks before
+each call and stops if the remaining budget would be exceeded. Use `--models id1,id2` for a
+targeted rerun.
+
+First-run findings are recorded in
+[`docs/research/2026-12-16-skill-eval.md`](../docs/research/2026-12-16-skill-eval.md).
 
 ## Run
 
