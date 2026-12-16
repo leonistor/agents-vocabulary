@@ -4,13 +4,19 @@
   "description": "One word per concept: a deterministic vocabulary guard, table generator and naming aid",
   "license": "MIT",
   "type": "module",
-  "private": true,
   "bin": {
     "vocab": "./src/cli.ts"
   },
+  "files": [
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "bun test",
     "typecheck": "tsc --noEmit",
+    "status": "bun scripts/status.ts",
     "vocab": "bun run ./src/cli.ts"
   },
   "devDependencies": {

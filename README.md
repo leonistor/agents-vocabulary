@@ -11,8 +11,9 @@ neighbours from Datamuse are an optional naming aid.
 The method — when to use it, the sweep order, packaging, traps — is in [docs/method.md](docs/method.md).
 It moved here from the opencode cookbook so it reads outside opencode.
 
-Status: pre-release (`0.1.0`, private). The `siterr` and `servers` guards stay in place until this
-package is released; each carries a note asking to migrate then.
+Status: pre-release (`0.1.0`), published as a Bun package. "Released" means the first tagged version
+published to the registry; the `siterr` and `servers` guards stay in place until then, and each
+carries a note asking to migrate afterwards.
 
 ## Requirements
 

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Fail closed: never commit while the roadmap seal is behind the newest archive.
+set -euo pipefail
+
+if ! bun run status --check; then
+  echo "pre-commit: bun run status --check failed (seal stale or inputs unavailable)" >&2
+  echo "pre-commit: set roadmap_through: in ROADMAP.md to the newest archive date prefix and regenerate STATUS.md" >&2
+  exit 1
+fi

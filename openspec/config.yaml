@@ -28,3 +28,15 @@ rules:
     - Justify any runtime dependency; the project has none.
   tasks:
     - Each task names its layer (src, test, docs, cli) and how it is verified.
+
+# The seal: `ROADMAP.md` names the archive date it has been reviewed through, and
+# `bun run status` exits 1 while that date is older than the newest archive. The same rule
+# is in `AGENTS.md`, because this guidance is advisory and agents read `AGENTS.md`.
+operations:
+  archive:
+    guidance:
+      - Set `roadmap_through:` in `ROADMAP.md` to the archived folder's date prefix (or a later
+        archive) in the same commit; same-day archives need no edit under the date-prefix seal.
+      - Run `bun run status` and commit the regenerated `STATUS.md` with the archive; the
+        pre-commit guard refuses a commit while the seal is older than the newest archive.
+      - Never hand-edit `STATUS.md`; fix the inputs or the generator instead.

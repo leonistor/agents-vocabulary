@@ -5,14 +5,15 @@
 Keeps the human-readable vocabulary table in a project's agent contract in step with the config that
 drives the gate, so there is one home for the terms and the prose cannot drift silently.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Table rendering
 
 `vocab table` SHALL print a markdown table with the exact header `| canonical | means | retires |
 notes |`, an alignment row, and one row per term in config order. The canonical cell SHALL be bold,
-retired words SHALL be italic and comma-separated, a missing `means`, `retires` or `notes` SHALL
-render as `—` (empty notes stays empty), and a `|` inside a cell SHALL be escaped.
+retired words SHALL be italic and comma-separated, a missing `means` or `retires` SHALL render as
+`—`, a missing or empty `notes` SHALL render as an empty cell, and a `|` inside a cell SHALL be
+escaped.
 
 #### Scenario: The table is printed from config
 
