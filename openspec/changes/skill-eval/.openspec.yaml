@@ -1,0 +1,6 @@
+schema: spec-driven
+created: 2026-12-16
+goal: Measure whether the vocab method and CLI produce good vocabularies and
+  sweeps across five coding models on OpenRouter, with cost estimated and
+  approved before any call.
+skip_specs: true

@@ -2,9 +2,9 @@
 
 # vocab — status
 
-**State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
+**State: `in-flight`** — 1 active change(s): `skill-eval`. Run `openspec status --all`.
 
-Generated 2026-12-16T19:27:01.417Z; regenerate with `bun run status`.
+Generated 2026-12-16T19:34:53.830Z; regenerate with `bun run status`.
 
 ## Capabilities — 5 specs, 17 requirements
 
@@ -16,9 +16,9 @@ Generated 2026-12-16T19:27:01.417Z; regenerate with `bun run status`.
 | `vocabulary-gate` | Keeps a project's retired words out of its contract corpus: one config declares the canonical terms, the words they… | 5 |
 | `vocabulary-table` | Keeps the human-readable vocabulary table in a project's agent contract in step with the config that drives the gate, so… | 3 |
 
-## In flight — 0
+## In flight — 1
 
-_None._
+- `skill-eval` — The existing tests prove the CLI executes as specified, not whether the method and skill help an agent produce a *good*… Tasks 6/9. Next: All planning artifacts are complete.
 
 ## Shipped — 4 archives, newest first
 
@@ -31,4 +31,4 @@ _None._
 
 ## Validation
 
-5/5 items pass `openspec validate --all --strict` (0 failed).
+6/6 items pass `openspec validate --all --strict` (0 failed).

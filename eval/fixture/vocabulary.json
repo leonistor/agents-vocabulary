@@ -1,0 +1,36 @@
+{
+  "corpus": ["docs/**/*.md"],
+  "terms": [
+    {
+      "canonical": "plot",
+      "means": "a garden bed assigned to a member inside the greenhouse or shed",
+      "retires": ["bed", "patch", "allotment"],
+      "notes": "dimensions such as a two-metre-wide bed are kept phrases"
+    },
+    {
+      "canonical": "member",
+      "means": "a person holding a greenhouse record and booking plots",
+      "retires": ["gardener", "user", "account"],
+      "notes": "the bank account is a different sense"
+    },
+    {
+      "canonical": "booking",
+      "means": "a member's reserved use of one plot for a week",
+      "retires": ["reservation", "hold", "slot"]
+    },
+    {
+      "canonical": "season",
+      "means": "the yearly growing period a booking and task belong to",
+      "retires": ["term", "cycle"]
+    },
+    {
+      "canonical": "task",
+      "means": "a short piece of greenhouse work claimed from the calendar",
+      "retires": ["chore", "job", "duty"]
+    }
+  ],
+  "allow": [
+    { "phrase": "two-metre-wide bed", "reason": "physical bed measurement, not a plot name" },
+    { "phrase": "bank account", "reason": "bank account, not a member's account" }
+  ]
+}
