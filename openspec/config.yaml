@@ -1,0 +1,30 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+context: |
+  vocab is a standalone toolkit for vocabulary standardisation: one canonical word per concept,
+  retired words kept out of a contract corpus, a markdown table generated from one config, a
+  spread measurement and a thesaurus lookup as a naming aid. It extracts the method and the
+  machinery from the two hand-written guards in `siterr` (JS) and `servers` (Python) and moves
+  the method out of the opencode cookbook so it reads outside opencode.
+
+  Confirmed 2026-12-16 in Plannotator Inbox thread msg_01M9ZHGTVMQ6E2JAK1540BYADK:
+  - `~/work/vocab` is the repo: Bun/TS CLI `vocab` (`check`, `table`, `spread`, `synonyms`) plus
+    the method docs; zero runtime dependencies, dev deps only for `@types/bun` and `typescript`;
+  - synonyms/neighbours come from keyless Datamuse behind the CLI and a skill, not an MCP server;
+  - the siterr and servers guards stay where they are until vocab is released; each gets a note
+    asking to migrate after release.
+
+  The method lives in `docs/method.md`; the CLI is described in `README.md`. `vocab check`,
+  `vocab table` and `vocab spread` are deterministic and offline; only `synonyms` and
+  `neighbours` touch the network.
+
+rules:
+  proposal:
+    - Name which capability gets a delta; state what is out of scope.
+  design:
+    - Justify any runtime dependency; the project has none.
+  tasks:
+    - Each task names its layer (src, test, docs, cli) and how it is verified.

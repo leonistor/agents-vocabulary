@@ -1,0 +1,33 @@
+{
+  "corpus": ["openspec/specs/**/*.md"],
+  "exclude": ["openspec/changes/archive/**"],
+  "terms": [
+    {
+      "canonical": "blueprint",
+      "means": "the third-party design artifact a mold is morphed from",
+      "retires": ["design source"],
+      "notes": "upstream names survive in paths and records"
+    },
+    {
+      "canonical": "mold",
+      "means": "the design-authoring unit: molds/<name>/",
+      "retires": ["meta-template", "theme", "design package", "template"],
+      "notes": "records keep their words"
+    },
+    {
+      "canonical": "specimen",
+      "means": "a mold's synthetic content",
+      "retires": ["demo content", "sample content"]
+    },
+    {
+      "canonical": "view",
+      "means": "a mapping's renderer for one realm page"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "not from a template literal",
+      "reason": "JavaScript term, not the retired design concept"
+    }
+  ]
+}

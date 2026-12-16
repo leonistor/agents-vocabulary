@@ -1,0 +1,23 @@
+{
+  "name": "vocab",
+  "version": "0.1.0",
+  "description": "One word per concept: a deterministic vocabulary guard, table generator and naming aid",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "vocab": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "vocab": "bun run ./src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  }
+}

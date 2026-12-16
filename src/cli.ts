@@ -1,0 +1,229 @@
+#!/usr/bin/env bun
+import { readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { loadConfig, VocabError } from "./config.ts";
+import { readCorpus } from "./corpus.ts";
+import { lookupWords, type LookupMode } from "./datamuse.ts";
+import { checkVocabulary } from "./patterns.ts";
+import { spreadWords } from "./spread.ts";
+import { checkTable, renderTable, writeTable } from "./table.ts";
+
+const USAGE = `vocab — one word per concept, kept true
+
+Usage:
+  vocab check    [--config <file>] [--json]
+  vocab table    [--config <file>] [--check <file> | --write <file>]
+  vocab spread   <word|phrase>... [--config <file>] [--json]
+  vocab synonyms <word> [--limit <1-100>] [--json]
+  vocab neighbours <phrase> [--limit <1-100>] [--json]
+  vocab help
+
+Commands:
+  check       fail on a retired word in the corpus, or on a stale allow entry
+  table       print the canonical vocabulary table; check or write it in a file
+  spread      count a word per top-level tree, case-insensitive, with its derived plural
+  synonyms    Datamuse synonyms for a word (naming aid, network)
+  neighbours  Datamuse words similar in meaning to a phrase (naming aid, network)
+
+Config defaults to ./vocabulary.json; the config's directory is the project root.
+`;
+
+type Flags = {
+  config?: string;
+  check?: string;
+  write?: string;
+  limit?: number;
+  json: boolean;
+  help: boolean;
+};
+
+type ParsedArgs = { command?: string; positional: string[]; flags: Flags; error?: string };
+
+const VALUE_FLAGS = new Set(["--config", "--check", "--write", "--limit"]);
+
+function parseArgs(argv: string[]): ParsedArgs {
+  const flags: Flags = { json: false, help: false };
+  const positional: string[] = [];
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "--") {
+      positional.push(...argv.slice(i + 1));
+      break;
+    }
+    if (arg === "--help" || arg === "-h") {
+      flags.help = true;
+      continue;
+    }
+    if (arg === "--json") {
+      flags.json = true;
+      continue;
+    }
+    if (VALUE_FLAGS.has(arg)) {
+      const value = argv[++i];
+      if (value === undefined) return { positional, flags, error: `${arg} needs a value` };
+      if (arg === "--config") flags.config = value;
+      else if (arg === "--check") flags.check = value;
+      else if (arg === "--write") flags.write = value;
+      else {
+        const limit = Number(value);
+        if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+          return { positional, flags, error: "--limit must be an integer from 1 to 100" };
+        }
+        flags.limit = limit;
+      }
+      continue;
+    }
+    if (arg.startsWith("--")) return { positional, flags, error: `unknown option: ${arg}` };
+    positional.push(arg);
+  }
+
+  const [command, ...rest] = positional;
+  return { command, positional: rest, flags };
+}
+
+const DEFAULT_CONFIG = "vocabulary.json";
+
+async function runCheck(flags: Flags): Promise<number> {
+  const config = await loadConfig(flags.config ?? DEFAULT_CONFIG);
+  const files = await readCorpus(config);
+  const { hits, stale } = checkVocabulary({ files, terms: config.terms, allow: config.allow });
+  const ok = hits.length === 0 && stale.length === 0;
+
+  if (flags.json) {
+    console.log(JSON.stringify({ ok, files: files.length, hits, stale }, null, 2));
+    return ok ? 0 : 1;
+  }
+  for (const hit of hits) console.log(`${hit.path}:${hit.line}: ${hit.word}`);
+  for (const entry of stale) console.log(`stale allow entry: "${entry.phrase}" (${entry.reason}) matches nothing`);
+  if (ok) {
+    console.log(`vocab check: ${files.length} files, ${config.allow.length} allow entries — clean`);
+    return 0;
+  }
+  console.log(
+    `vocab check: ${files.length} files, ${hits.length} unrecorded hit(s), ${stale.length} stale allow ${
+      stale.length === 1 ? "entry" : "entries"
+    }`,
+  );
+  return 1;
+}
+
+async function runTable(positional: string[], flags: Flags): Promise<number> {
+  if (positional.length > 0) throw new VocabError("table takes no positional arguments");
+  if (flags.check && flags.write) throw new VocabError("use --check or --write, not both");
+  const config = await loadConfig(flags.config ?? DEFAULT_CONFIG);
+
+  if (flags.check) {
+    const file = resolve(process.cwd(), flags.check);
+    const text = await readFile(file, "utf8");
+    const result = checkTable(text, config.terms);
+    if (result.ok) {
+      console.log(`vocab table: ${flags.check} is in sync`);
+      return 0;
+    }
+    console.error(`vocab table: ${flags.check} is out of sync\n  ${result.message}`);
+    return 1;
+  }
+
+  if (flags.write) {
+    const file = resolve(process.cwd(), flags.write);
+    const text = await readFile(file, "utf8");
+    const result = writeTable(text, config.terms);
+    if (!result.found) {
+      throw new VocabError(`no vocabulary table found in ${flags.write} (header: | canonical | means | retires | notes |)`);
+    }
+    await writeFile(file, result.text);
+    console.log(`vocab table: wrote ${flags.write} from ${flags.config ?? DEFAULT_CONFIG}`);
+    return 0;
+  }
+
+  process.stdout.write(renderTable(config.terms));
+  return 0;
+}
+
+async function runSpread(words: string[], flags: Flags): Promise<number> {
+  if (words.length === 0) throw new VocabError("spread needs at least one word or phrase");
+  let root = process.cwd();
+  let exclude: string[] = [];
+  const configInput = flags.config ?? DEFAULT_CONFIG;
+  if (flags.config || (await Bun.file(resolve(process.cwd(), configInput)).exists())) {
+    const config = await loadConfig(configInput);
+    root = config.root;
+    exclude = config.exclude;
+  }
+  const results = await spreadWords({ root, words, exclude });
+
+  if (flags.json) {
+    console.log(JSON.stringify(results, null, 2));
+    return 0;
+  }
+  for (const result of results) {
+    console.log(`${result.word} (case-insensitive, singular and derived plural):`);
+    const entries = Object.entries(result.groups);
+    const width = Math.max("total".length, ...entries.map(([name]) => name.length));
+    const numberWidth = Math.max(String(result.total).length, ...entries.map(([, count]) => String(count).length));
+    for (const [name, count] of entries) {
+      console.log(`  ${name.padEnd(width)}  ${String(count).padStart(numberWidth)}`);
+    }
+    console.log(`  ${"total".padEnd(width)}  ${String(result.total).padStart(numberWidth)}`);
+  }
+  return 0;
+}
+
+async function runLookup(mode: LookupMode, positional: string[], flags: Flags): Promise<number> {
+  if (positional.length !== 1 || positional[0].trim().length === 0) {
+    throw new VocabError(`${mode} needs exactly one word or quoted phrase`);
+  }
+  const query = positional[0].trim();
+  const words = await lookupWords(mode, query, flags.limit ?? 20);
+  if (flags.json) {
+    console.log(JSON.stringify({ mode, query, results: words }, null, 2));
+    return 0;
+  }
+  for (const item of words) console.log(item.word);
+  return 0;
+}
+
+async function main(argv: string[]): Promise<number> {
+  const { command, positional, flags, error } = parseArgs(argv);
+  if (error) {
+    console.error(`vocab: ${error}\n\n${USAGE}`);
+    return 1;
+  }
+  if (flags.help) {
+    process.stdout.write(USAGE);
+    return 0;
+  }
+  if (!command) {
+    process.stderr.write(USAGE);
+    return 1;
+  }
+
+  switch (command) {
+    case "help":
+      process.stdout.write(USAGE);
+      return 0;
+    case "check":
+      if (positional.length > 0) throw new VocabError("check takes no positional arguments");
+      return runCheck(flags);
+    case "table":
+      return runTable(positional, flags);
+    case "spread":
+      return runSpread(positional, flags);
+    case "synonyms":
+      return runLookup("synonyms", positional, flags);
+    case "neighbours":
+      return runLookup("neighbours", positional, flags);
+    default:
+      throw new VocabError(`unknown command: ${command}\n\n${USAGE}`);
+  }
+}
+
+if (import.meta.main) {
+  main(process.argv.slice(2))
+    .then((code) => process.exit(code))
+    .catch((error: unknown) => {
+      console.error(`vocab: ${error instanceof Error ? error.message : String(error)}`);
+      process.exit(1);
+    });
+}
