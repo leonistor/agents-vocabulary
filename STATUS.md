@@ -4,7 +4,7 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-16T19:26:01.131Z; regenerate with `bun run status`.
+Generated 2026-12-16T19:27:01.417Z; regenerate with `bun run status`.
 
 ## Capabilities — 5 specs, 17 requirements
 
@@ -20,12 +20,13 @@ Generated 2026-12-16T19:26:01.131Z; regenerate with `bun run status`.
 
 _None._
 
-## Shipped — 3 archives, newest first
+## Shipped — 4 archives, newest first
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
 | 2026-12-16 | `2026-12-16-vocab-cli` | 15/15 | The vocabulary recipe has been applied twice — in `servers` (Python guard) and `siterr` (JS guard) — and both… |
 | 2026-12-16 | `2026-12-16-repo-foundation` | 7/7 | The review found a healthy CLI but no committed history, no CI, an unarchived OpenSpec change, and no roadmap that keeps… |
+| 2026-12-16 | `2026-12-16-human-readme` | 6/6 | The README described commands but not the method or why a visitor should care, and the examples only carried a synthetic… |
 | 2026-12-16 | `2026-12-16-hardening` | 10/10 | The review showed the CLI's happy-path tests pass while several silent failure modes remain: ASCII-only word boundaries… |
 
 ## Validation

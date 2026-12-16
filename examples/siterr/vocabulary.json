@@ -1,0 +1,108 @@
+{
+  "corpus": ["openspec/**/*.md"],
+  "exclude": ["openspec/changes/archive/**"],
+  "terms": [
+    {
+      "canonical": "blueprint",
+      "means": "the concrete third-party design artifact a mold is morphed from: a vendored Astro design or one 8B HTML design, before it becomes a mold",
+      "retires": ["design source"],
+      "notes": "a blueprint is morphed into a mold; upstream names survive in paths, product names and records"
+    },
+    {
+      "canonical": "mold",
+      "means": "the design-authoring unit: molds/<name>/ — production design layer, specimen, preview, catalogue, mappings, provenance",
+      "retires": ["meta-template", "theme", "design package", "template"],
+      "notes": "retired from live code, specs and docs by mold-catalogue-migration; records keep it"
+    },
+    {
+      "canonical": "morphing",
+      "means": "the process turning a blueprint into a mold: rights → captures → inventory → tokens → shell → slice → views → regression",
+      "retires": ["extraction"],
+      "notes": "records keep their words: docs/research/** and openspec/changes/archive/** still say extraction"
+    },
+    {
+      "canonical": "specimen",
+      "means": "a mold's synthetic, realm-agnostic content and assets, used only to preview and stress it",
+      "retires": ["demo content", "sample content"],
+      "notes": "fixture survives for a test input; a demo site is a rendered site, not a specimen"
+    },
+    {
+      "canonical": "catalogue",
+      "means": "the component preview surface of a mold, including defining states",
+      "retires": ["storybook"],
+      "notes": "the tool keeps its own name (Astrobook, Storybook)"
+    },
+    {
+      "canonical": "mapping",
+      "means": "the reviewed pair (mold, realm): adapter, views, content map, compatibility record",
+      "retires": ["content mapping"],
+      "notes": "pair directories only; never the cartesian product"
+    },
+    {
+      "canonical": "content map",
+      "means": "the gap matrix inside a mapping: source slot → realm field or formatter → component",
+      "retires": ["mapping document"],
+      "notes": "missing / decorative / adapted / cut are its vocabulary"
+    },
+    {
+      "canonical": "skeleton",
+      "means": "a mold's page composition — Astro with named props, preserving source order",
+      "retires": ["page template"],
+      "notes": "does not replace view"
+    },
+    {
+      "canonical": "view",
+      "means": "a mapping's renderer for one realm page; owns the literal data-caret bindings",
+      "notes": "defined by view-contract"
+    },
+    {
+      "canonical": "slot",
+      "means": "a named prop or area on a mold component that accepts presentation values",
+      "notes": "a slot takes a formatted value, never a realm entity"
+    },
+    {
+      "canonical": "adapter",
+      "means": "a mapping's module building component props from realm data through the realm's formatters",
+      "notes": "reviewed code, not a field map"
+    },
+    {
+      "canonical": "preview",
+      "means": "the standalone app running a mold with its specimen",
+      "retires": ["demo site"],
+      "notes": "a demo site is a rendered site, not a specimen"
+    },
+    {
+      "canonical": "provenance",
+      "means": "source identity, licence decisions per kind, notices, captures, sign-offs",
+      "retires": ["attribution file"],
+      "notes": "notices travel into production when code is adapted"
+    },
+    {
+      "canonical": "realm",
+      "means": "a content domain and its schema (real-estate, restaurant, …)",
+      "notes": "unchanged"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "`template` SHALL be rejected with a message naming `mold`",
+      "reason": "names the retired intake field the contract rejects"
+    },
+    {
+      "phrase": "Scenario: The retired template field",
+      "reason": "names the scenario that proves the field is rejected"
+    },
+    {
+      "phrase": "an intake sets `template`",
+      "reason": "names the rejected field in its scenario"
+    },
+    {
+      "phrase": "not from a template literal",
+      "reason": "JavaScript term, not the retired design concept"
+    },
+    {
+      "phrase": "the realm's full sample content",
+      "reason": "the realm's sample data, not the mold's specimen"
+    }
+  ]
+}

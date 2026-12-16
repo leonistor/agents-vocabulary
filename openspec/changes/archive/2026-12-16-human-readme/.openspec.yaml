@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-16
+goal: Make README a human-first GitHub introduction and add siterr/servers
+  vocabulary examples with their glossaries.
+skip_specs: true

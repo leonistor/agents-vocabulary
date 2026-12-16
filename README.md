@@ -1,51 +1,105 @@
 # vocab
 
-One word per concept, kept true.
+**One word per concept, kept true.**
 
-`vocab` is a small CLI and a method for **vocabulary standardisation**: a project declares its
-canonical terms and the words they retire in one config, a deterministic check keeps the retired
-words out of the contract corpus, the markdown table in the agent contract is generated from that
-same config, and a spread counter measures a term before and after a sweep. Synonyms and semantic
-neighbours from Datamuse are an optional naming aid.
+`vocab` is a small, deterministic CLI and a method for **vocabulary standardisation**. A project
+declares its canonical terms and the words they retire in one config file; `vocab check` keeps
+retired words out of the contract corpus, `vocab table` keeps the vocabulary table in `AGENTS.md`
+generated from that same config, and `vocab spread` measures a term across the tree before and
+after a sweep. Synonyms and semantic neighbours from Datamuse are an optional naming aid.
 
-The method — when to use it, the sweep order, packaging, traps — is in [docs/method.md](docs/method.md).
-It moved here from the opencode cookbook so it reads outside opencode.
+It exists because naming drift is load-bearing once a concept crosses surfaces: a spec, a payload
+key, a UI label, an agent instruction. One canonical word makes code, docs and human talk agree.
 
-Status: pre-release (`0.1.0`), published as a Bun package. "Released" means the first tagged version
-published to the registry; the `siterr` and `servers` guards stay in place until then, and each
-carries a note asking to migrate afterwards.
+## Why it helps
+
+- **One home per term.** Canonical words, retirements and the reasoning behind exceptions live in
+  `vocabulary.json`; the markdown table every agent loads is generated from it, never hand-edited.
+- **A check that fails in both directions.** A retired word in the corpus fails, an `allow` entry
+  that matches nothing fails as stale, a blank reason fails validation, and an empty corpus is an
+  error rather than a silent pass.
+- **Decisions are visible.** Every exception is an exact phrase with a reason; there are no
+  file-level exemptions and no hand-written regex to drift out of step with the table.
+- **Measured, not guessed.** `vocab spread` reports per-tree counts (before and after a sweep)
+  with derived plurals, so proposals quote numbers instead of handoff guesses.
+- **Small and quiet.** Zero runtime dependencies, no network for `check`/`table`/`spread`, and the
+  same input always gives the same output.
+- **Built for agent contracts.** Put the generated table in `AGENTS.md` and run
+  `vocab check` + `vocab table --check AGENTS.md` in the test suite or CI.
+
+## The method in one screen
+
+The full recipe — when to use it, the sweep order, packaging, traps and real runs — is
+[`docs/method.md`](docs/method.md). Its shape:
+
+1. **Write the standard** in one `vocabulary.json`: `canonical | means | retires | notes`, plus the
+   corpus globs and reasoned `allow` entries. Generate the table into the contract file.
+2. **Measure the old term's spread** with `vocab spread` so the proposal carries real numbers.
+3. **Pick the packaging** (one change when behaviour is identical; a contract change when
+   requirement wording is the contract; a separate guard change when the words must stay true).
+4. **Sweep deepest first**: module move, identifiers, wire keys, tests, client, spec prose, docs.
+   Never touch archive or research records.
+5. **Guard it** from the test suite or CI with `vocab check` and `vocab table --check`.
+6. **Review the prose a rename did not re-read**, then archive and record the refusals.
+
+The method originated in the opencode cookbook; the cookbook index lives in the public
+[my-opencode-config profile](https://github.com/leonistor/my-opencode-config/tree/main/cookbook),
+whose [vocabulary recipe](https://github.com/leonistor/my-opencode-config/blob/main/cookbook/vocabulary-standardization.md)
+now points here as the single source.
+
+## Real glossaries
+
+The [`examples/`](examples/) folder carries the minimal fixture plus two vocabularies adapted from
+real projects:
+
+- [`examples/siterr/`](examples/siterr/) — a site generator that retired *template*, *theme*,
+  *design package* and *meta-template* in favour of **blueprint**, **mold**, **morphing**,
+  **specimen**, **catalogue**, **mapping** and friends, while keeping records and the JavaScript
+  term "template literal" through allow entries.
+- [`examples/servers/`](examples/servers/) — a self-hosted fleet control plane that fixed five
+  terms (**target**, **stack**, **app**, **instrument**, **subject**) and retired *server*,
+  *machine*, *box* and *tool* for the fleet senses while keeping English senses, software roles
+  and hostnames allowed with reasons.
+- [`examples/demo/`](examples/demo/) — a tiny runnable fixture for the CLI.
+
+Each example directory has a project summary, `vocabulary.json`, a sample corpus under
+`openspec/`, and the generated `AGENTS.md` table; each passes `vocab check` and `vocab table
+--check` from the repository root.
 
 ## Requirements
 
 - [Bun](https://bun.sh) ≥ 1.2 (`Bun.Glob`, built-in `fetch`, `bun:test`).
-- No runtime dependencies. `typescript` and `@types/bun` are dev dependencies for `bun run typecheck`.
+- No runtime dependencies. `typescript` and `@types/bun` are dev dependencies for typechecking.
 
-## Use
+## Install
 
-From this repository:
+From this repository while pre-release (`0.1.0`):
 
 ```sh
 bun install
 bun link          # optional: puts `vocab` on PATH
 vocab check       # or: bun run src/cli.ts check
+bun run src/cli.ts <command>
 ```
 
-Otherwise run `bun /path/to/vocab/src/cli.ts <command>`.
+The package shape is a Bun package (`bun pm pack`); "released" means the first tagged version
+published to the registry. The `siterr` and `servers` hand-written guards stay in place until then,
+and each carries a migration note.
 
-### Config: `vocabulary.json`
+## Config: `vocabulary.json`
 
 One file at the project root (or pass `--config <file>`; its directory is the project root unless
 `root` says otherwise):
 
 ```json
 {
-  "corpus": ["openspec/specs/**/*.md"],
+  "corpus": ["openspec/**/*.md"],
   "exclude": ["openspec/changes/archive/**"],
   "terms": [
     {
       "canonical": "mold",
       "means": "the design-authoring unit: molds/<name>/",
-      "retires": ["meta-template", "theme", "design package", "template"],
+      "retires": ["theme", "design package", "template"],
       "notes": "records keep their words"
     },
     {
@@ -68,33 +122,39 @@ One file at the project root (or pass `--config <file>`; its directory is the pr
 - `terms[]` — `canonical` (required), `means`, `retires`, `notes` (optional). A `retires` entry is
   a singular word or a short phrase; the check also matches the plural of its last word by suffix
   rule (`box` → `boxes`, `story` → `stories`, `template` → `templates`). List irregular plurals
-  (`analysis`, `analyses`) explicitly. Overlapping retired phrases report the longest match.
-- `allow[]` — `phrase` and a required `reason`. An entry permits exactly that phrase
-  (case-insensitive, whitespace runs loosened) and **must match at least once**; a stale entry fails
-  the check. A blank reason, a duplicate phrase, a duplicate retired word or a duplicate canonical
-  term fails validation.
+  (`analysis`, `analyses`) explicitly.
+- `allow[]` — `phrase` and a required `reason`. An entry permits only that boundary-delimited
+  phrase (case-insensitive, whitespace runs loosened) and **must match at least once**; a stale
+  entry fails the check.
 
-A worked example lives in `examples/demo/`; run `bun run src/cli.ts check --config examples/demo/vocabulary.json`.
+Matching is case-insensitive and Unicode-aware on whole terms (so `café`, `C++` and accented
+suffixes work; `cat` does not match inside `caté`). Overlapping retired phrases report the longest
+match. Validation is closed-world: unknown keys, duplicate canonical terms, duplicate retired
+phrases, a retired phrase equal to a canonical term, a blank allow reason and CR/LF inside table
+cells all fail. `means`, `notes` and `retires` are trimmed.
 
-### Commands
+## Commands
 
 | Command | What it does |
 | --- | --- |
 | `vocab check [--config file] [--json]` | Fails (exit 1) on a retired word in the corpus or a stale allow entry; prints `path:line: word` per hit. `--json` prints `{ ok, files, hits, stale }`. Offline. |
 | `vocab table [--config file]` | Prints the markdown table (`canonical \| means \| retires \| notes`) from `terms`. |
-| `vocab table --check file` | Exits 0 when the vocabulary table in `file` matches the config; exits 1 naming the first differing row, a missing table included. |
-| `vocab table --write file` | Replaces the vocabulary table block in `file` from config; other prose and tables are untouched. Errors if no vocabulary table exists. |
-| `vocab spread <word\|phrase>... [--config file] [--json]` | Counts each query across the tree, case-insensitive, word-boundary, with its derived plural, grouped by top-level directory (`(root)` for root files). Skips `.git`, `node_modules`, `dist`, `build`, `.cache`, `.next`, `.astro`, `coverage` and binary files; applies config `exclude`. Works without a config. |
+| `vocab table --check file` | Exits 0 when the vocabulary table in `file` matches the config; exits 1 naming the first differing row, a missing table included. Ignores vocabulary-shaped tables in fenced or indented code. |
+| `vocab table --write file` | Replaces the vocabulary table block in `file` from config; other prose, tables and code examples are untouched, line endings are preserved, and the write is atomic. Errors if no vocabulary table exists. |
+| `vocab spread <word\|phrase>... [--config file] [--json]` | Counts each query across the tree, case-insensitive, whole-term, with its derived plural, grouped by top-level directory (`(root)` for root files). Skips `.git`, `node_modules`, `dist`, `build`, `.cache`, `.next`, `.astro`, `coverage`, binary files (NUL byte or invalid UTF-8), and config `exclude`. Works without a config. |
 | `vocab synonyms <word> [--limit 1-100] [--json]` | Datamuse synonyms (`rel_syn`), one word per line. Network. |
 | `vocab neighbours "<phrase>" [--limit 1-100] [--json]` | Datamuse words with similar meaning (`ml`), one word per line. Network. |
 | `vocab help` | Usage. |
 
-Exit codes: `0` success, `1` findings, validation errors, lookup failures or usage errors.
+Flags accept `--flag value` or `--flag=value`; flags not valid for the chosen command and extra
+positionals are rejected. Exit codes: `0` success, `1` findings, validation errors, lookup
+failures or usage errors.
 
 `synonyms` and `neighbours` are naming aids, never gate inputs: Datamuse knows general English and
 none of your project's senses. Use them when choosing a canonical word to spot collisions — looking
-up `template design artifact` returns `model`, `mold`, `specimen`, which are words the project may
-already use for something else.
+up `template design artifact` returns `model`, `mold`, `specimen`, which may be words your project
+already uses for something else. Network failures (including malformed responses) exit 1 with an
+error naming the query.
 
 ### Keeping the table honest
 
@@ -106,7 +166,8 @@ vocab check
 vocab table --check AGENTS.md
 ```
 
-`vocab table --write AGENTS.md` updates the table after a config change.
+`vocab table --write AGENTS.md` updates the table after a config change. Both commands are offline
+and deterministic — put them in CI on every change.
 
 ## Development
 
@@ -114,13 +175,16 @@ vocab table --check AGENTS.md
 bun install
 bun test
 bun run typecheck
-openspec validate vocab-cli --strict
+openspec validate --all --strict
+bun run status --check
 ```
 
-Layout: `src/config.ts` (load and validate the config), `src/patterns.ts` (retired patterns and
-check engine), `src/corpus.ts` (corpus globs), `src/table.ts` (render/check/write),
-`src/spread.ts` (per-tree count), `src/datamuse.ts` (network lookup), `src/cli.ts` (commands).
-`openspec/` holds the change record and specs; see `AGENTS.md`.
+Layout: `src/config.ts` (load and validate config), `src/patterns.ts` (boundaries, retired
+patterns and check engine), `src/corpus.ts` (corpus globs), `src/table.ts` (render/check/write),
+`src/spread.ts` (per-tree count), `src/datamuse.ts` (network lookup), `src/cli.ts` (commands),
+`scripts/status.ts` (generated `STATUS.md` and roadmap seal). `openspec/` holds the specs and
+archived change record; `ROADMAP.md` is hand-written intent and `STATUS.md` is generated — see
+[`AGENTS.md`](AGENTS.md).
 
 ## License
 
