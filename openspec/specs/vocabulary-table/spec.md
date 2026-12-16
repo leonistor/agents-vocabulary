@@ -22,10 +22,10 @@ escaped.
 
 ### Requirement: Table drift check
 
-`vocab table --check <file>` SHALL locate the first markdown table in the file whose header is the
-vocabulary header and compare its rows cell-by-cell with the config. It SHALL exit 0 when they match
-and exit 1 naming the first missing, extra or differing row otherwise. A file with no such table
-SHALL fail.
+`vocab table --check <file>` SHALL locate the first markdown table outside fenced and indented code
+blocks whose header is the vocabulary header and compare its rows cell-by-cell with the config. It
+SHALL exit 0 when they match and exit 1 naming the first missing, extra or differing row otherwise.
+A file with no such table SHALL fail.
 
 #### Scenario: In-sync table passes
 
@@ -42,11 +42,18 @@ SHALL fail.
 - **WHEN** the file contains another markdown table but no vocabulary table
 - **THEN** the command exits 1 saying no vocabulary table was found
 
+#### Scenario: A fenced example table is ignored
+
+- **WHEN** a vocabulary-shaped table inside a fenced code block precedes the real vocabulary table
+- **THEN** `--check` compares the real table and `--write` leaves the fenced example untouched
+
 ### Requirement: Table write
 
-`vocab table --write <file>` SHALL replace only the vocabulary table block in the file with the
-rendered config table, leaving surrounding prose and other tables untouched, and SHALL exit 1 without
-modifying the file when no vocabulary table is present.
+`vocab table --write <file>` SHALL replace only the vocabulary table block outside code blocks with
+the rendered config table, leaving surrounding prose, other tables and code examples untouched,
+preserving the document's line endings, and leaving the file unchanged when no vocabulary table
+exists or the table already matches. It SHALL exit 1 without modifying the file when no vocabulary
+table is present.
 
 #### Scenario: Write repairs a drifted table
 
@@ -57,3 +64,8 @@ modifying the file when no vocabulary table is present.
 
 - **WHEN** the file has no vocabulary table
 - **THEN** the command exits 1 and the file is unchanged
+
+#### Scenario: Writing preserves CRLF and is idempotent
+
+- **WHEN** a CRLF document is written once and then written again unchanged
+- **THEN** every line still ends with CRLF and the second write leaves the file untouched

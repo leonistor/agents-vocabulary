@@ -147,4 +147,172 @@ describe("vocab CLI", () => {
     expect(badLimit.code).toBe(1);
     expect(badLimit.stderr).toContain("--limit");
   });
+
+  test("rejects inapplicable, unknown and empty flags", () => {
+    const tableJson = run("table", "--json");
+    expect(tableJson.code).toBe(1);
+    expect(tableJson.stderr).toContain("table does not accept --json");
+    expect(tableJson.stderr).toContain("Usage:");
+
+    const checkWrite = run("check", "--write", "x");
+    expect(checkWrite.code).toBe(1);
+    expect(checkWrite.stderr).toContain("check does not accept --write");
+
+    const spreadLimit = run("spread", "theme", "--limit", "5");
+    expect(spreadLimit.code).toBe(1);
+    expect(spreadLimit.stderr).toContain("spread does not accept --limit");
+
+    const lookupConfig = run("synonyms", "x", "--config", "x");
+    expect(lookupConfig.code).toBe(1);
+    expect(lookupConfig.stderr).toContain("synonyms does not accept --config");
+
+    const helpJson = run("help", "--json");
+    expect(helpJson.code).toBe(1);
+    expect(helpJson.stderr).toContain("help does not accept --json");
+
+    const unknown = run("check", "--bogus");
+    expect(unknown.code).toBe(1);
+    expect(unknown.stderr).toContain("unknown option: --bogus");
+
+    const unknownShort = run("check", "-x");
+    expect(unknownShort.code).toBe(1);
+    expect(unknownShort.stderr).toContain("unknown option: -x");
+
+    const unknownEquals = run("check", "--bogus=1");
+    expect(unknownEquals.code).toBe(1);
+    expect(unknownEquals.stderr).toContain("unknown option: --bogus=1");
+
+    const emptyEquals = run("check", "--config=");
+    expect(emptyEquals.code).toBe(1);
+    expect(emptyEquals.stderr).toContain("--config needs a value");
+
+    const emptyValue = run("check", "--config", "");
+    expect(emptyValue.code).toBe(1);
+    expect(emptyValue.stderr).toContain("--config needs a value");
+
+    const missingValue = run("check", "--config");
+    expect(missingValue.code).toBe(1);
+    expect(missingValue.stderr).toContain("--config needs a value");
+  });
+
+  test("accepts --flag=value, rejects extra positionals, and keeps global help", () => {
+    const configPath = join(root, "vocabulary.json");
+    const check = run("check", `--config=${configPath}`);
+    expect(check.code).toBe(0);
+    expect(check.stdout).toContain("clean");
+
+    const table = run("table", "--check=AGENTS.md", `--config=${configPath}`);
+    expect(table.code).toBe(0);
+    expect(table.stdout).toContain("is in sync");
+
+    const badLimit = run("synonyms", "x", "--limit=0");
+    expect(badLimit.code).toBe(1);
+    expect(badLimit.stderr).toContain("--limit must be an integer from 1 to 100");
+
+    const helpExtra = run("help", "foo");
+    expect(helpExtra.code).toBe(1);
+    expect(helpExtra.stderr).toContain("help takes no positional arguments");
+
+    const checkExtra = run("check", "extra");
+    expect(checkExtra.code).toBe(1);
+    expect(checkExtra.stderr).toContain("check takes no positional arguments");
+
+    const tableExtra = run("table", "extra");
+    expect(tableExtra.code).toBe(1);
+    expect(tableExtra.stderr).toContain("table takes no positional arguments");
+
+    const lookupExtra = run("neighbours", "a", "b");
+    expect(lookupExtra.code).toBe(1);
+    expect(lookupExtra.stderr).toContain("neighbours needs exactly one word or quoted phrase");
+
+    const lookupMissing = run("synonyms");
+    expect(lookupMissing.code).toBe(1);
+    expect(lookupMissing.stderr).toContain("synonyms needs exactly one word or quoted phrase");
+
+    const globalHelp = run("table", "--help");
+    expect(globalHelp.code).toBe(0);
+    expect(globalHelp.stdout).toContain("Usage:");
+    const shortHelp = run("check", "-h");
+    expect(shortHelp.code).toBe(0);
+    expect(shortHelp.stdout).toContain("Usage:");
+  });
+
+  test("spread rejects missing, empty and whitespace-only queries", () => {
+    for (const args of [[], [""], ["   "]]) {
+      const result = run("spread", ...args);
+      expect(result.code).toBe(1);
+      expect(result.stderr).toContain("spread needs at least one non-empty word or phrase");
+    }
+  });
+
+  test("failed check --json keeps the JSON shape", async () => {
+    const bad = join(root, "openspec", "specs", "demo", "bad-json.md");
+    await writeFile(bad, "line one\nThe templates SHALL grow.\n");
+    try {
+      const result = run("check", "--json");
+      expect(result.code).toBe(1);
+      const parsed = JSON.parse(result.stdout);
+      expect(parsed.ok).toBe(false);
+      expect(parsed.hits).toEqual([{ path: "openspec/specs/demo/bad-json.md", line: 2, word: "templates" }]);
+      expect(parsed.stale).toEqual([]);
+    } finally {
+      await rm(bad, { force: true });
+    }
+  });
+
+  test("check text output collapses whitespace in a matched phrase while JSON keeps it raw", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "vocab-cli-wrap-"));
+    try {
+      await writeFile(
+        join(dir, "vocabulary.json"),
+        JSON.stringify({ corpus: ["spec.md"], terms: [{ canonical: "mold", retires: ["design package"] }] }),
+      );
+      await writeFile(join(dir, "spec.md"), "The design\npackage SHALL stay.\n");
+      const text = Bun.spawnSync(["bun", CLI, "check"], { cwd: dir, stdout: "pipe", stderr: "pipe" });
+      expect(text.exitCode).toBe(1);
+      expect(text.stdout.toString()).toContain("spec.md:1: design package");
+      const json = Bun.spawnSync(["bun", CLI, "check", "--json"], { cwd: dir, stdout: "pipe", stderr: "pipe" });
+      expect(json.exitCode).toBe(1);
+      expect(JSON.parse(json.stdout.toString()).hits[0]).toEqual({
+        path: "spec.md",
+        line: 1,
+        word: "design\npackage",
+      });
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("table reports a missing target file clearly", () => {
+    const check = run("table", "--check", "missing.md");
+    expect(check.code).toBe(1);
+    expect(check.stderr).toContain("cannot read missing.md");
+    expect(check.stderr).not.toContain("config not found");
+
+    const write = run("table", "--write", "missing.md");
+    expect(write.code).toBe(1);
+    expect(write.stderr).toContain("cannot read missing.md");
+  });
+
+  test("table --write does not modify a file without a vocabulary table", async () => {
+    const file = join(root, "no-table.md");
+    const original = "# Nothing\n\nJust prose.\n";
+    await writeFile(file, original);
+    try {
+      const result = run("table", "--write", "no-table.md");
+      expect(result.code).toBe(1);
+      expect(result.stderr).toContain("no vocabulary table found");
+      expect(await readFile(file, "utf8")).toBe(original);
+    } finally {
+      await rm(file, { force: true });
+    }
+  });
+
+  test("table --write skips an already synchronised file", async () => {
+    const before = await readFile(join(root, "AGENTS.md"), "utf8");
+    const result = run("table", "--write", "AGENTS.md");
+    expect(result.code).toBe(0);
+    expect(result.stdout).toContain("is already in sync");
+    expect(await readFile(join(root, "AGENTS.md"), "utf8")).toBe(before);
+  });
 });

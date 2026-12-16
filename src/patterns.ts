@@ -4,15 +4,23 @@ export function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+const LEFT_BOUNDARY = "(?<![\\p{L}\\p{N}\\p{M}_])";
+const RIGHT_BOUNDARY = "(?![\\p{L}\\p{N}\\p{M}_])";
+
+/** Wrap a regex source in Unicode-aware whole-term boundaries. Use with the `u` flag. */
+export function boundedSource(source: string): string {
+  return `${LEFT_BOUNDARY}(?:${source})${RIGHT_BOUNDARY}`;
+}
+
 /**
  * Plural of an English word, sufficient for the nouns a vocabulary retires. Irregular
  * plurals (`analysis` -> `analyses`) are listed explicitly in `retires` beside the base.
  */
 export function pluralizeWord(word: string): string {
-  if (!/[a-zA-Z]$/.test(word)) return word;
+  if (!/\p{L}$/u.test(word)) return word;
   const lower = word.toLowerCase();
-  if (/(?:s|x|z|ch|sh)$/.test(lower)) return `${word}es`;
-  if (/[^aeiou]y$/.test(lower)) return `${word.slice(0, -1)}ies`;
+  if (/(?:s|x|z|ch|sh)$/u.test(lower)) return `${word}es`;
+  if (/[^aeiou]y$/u.test(lower)) return `${word.slice(0, -1)}ies`;
   return `${word}s`;
 }
 
@@ -28,7 +36,7 @@ export function phraseSource(phrase: string): string {
   return head ? `${head}\\s+${tail}` : tail;
 }
 
-/** Case-insensitive, word-boundary regex matching any retired term; longest phrases first. */
+/** Case-insensitive, whole-term regex matching any retired term; longest phrases first. */
 export function retiredRegex(terms: Term[]): RegExp | null {
   const phrases = [
     ...new Set(
@@ -39,30 +47,22 @@ export function retiredRegex(terms: Term[]): RegExp | null {
     ),
   ];
   if (phrases.length === 0) return null;
-  phrases.sort((a, b) => b.length - a.length || a.localeCompare(b));
-  return new RegExp(`\\b(?:${phrases.map(phraseSource).join("|")})\\b`, "gi");
+  phrases.sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0));
+  return new RegExp(boundedSource(phrases.map(phraseSource).join("|")), "giu");
 }
 
-/** One allowed phrase: whitespace-insensitive, case-insensitive, no word boundary. */
+/** One allowed phrase: whitespace-insensitive, case-insensitive, boundary-delimited. */
 export function allowPattern(phrase: string): RegExp {
-  return new RegExp(
-    phrase
-      .trim()
-      .split(/\s+/)
-      .map(escapeRegExp)
-      .join("\\s+"),
-    "gi",
-  );
+  const source = phrase
+    .trim()
+    .split(/\s+/)
+    .map(escapeRegExp)
+    .join("\\s+");
+  return new RegExp(boundedSource(source), "giu");
 }
 
 export type CorpusFile = { path: string; text: string };
 export type Hit = { path: string; line: number; word: string };
-
-function lineOf(text: string, offset: number): number {
-  let line = 1;
-  for (let i = 0; i < offset; i++) if (text.charCodeAt(i) === 10) line++;
-  return line;
-}
 
 /**
  * Check a corpus of `{ path, text }` files against the retired words and a reasoned allow-list.
@@ -99,11 +99,15 @@ export function checkVocabulary({
   const hits: Hit[] = [];
   if (retired) {
     files.forEach((file, index) => {
+      let line = 1;
+      let cursor = 0;
       for (const match of file.text.matchAll(retired)) {
         const start = match.index ?? 0;
+        for (let i = cursor; i < start; i++) if (file.text.charCodeAt(i) === 10) line++;
+        cursor = start;
         const end = start + match[0].length;
         const permitted = ranges[index].some(([from, to]) => start >= from && end <= to);
-        if (!permitted) hits.push({ path: file.path, line: lineOf(file.text, start), word: match[0] });
+        if (!permitted) hits.push({ path: file.path, line, word: match[0] });
       }
     });
   }

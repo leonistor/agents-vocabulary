@@ -1,5 +1,5 @@
 {
-  "corpus": ["openspec/specs/**/*.md"],
+  "corpus": ["openspec/**/*.md"],
   "exclude": ["openspec/changes/archive/**"],
   "terms": [
     {
@@ -11,7 +11,7 @@
     {
       "canonical": "mold",
       "means": "the design-authoring unit: molds/<name>/",
-      "retires": ["meta-template", "theme", "design package", "template"],
+      "retires": ["theme", "design package", "template"],
       "notes": "records keep their words"
     },
     {

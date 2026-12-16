@@ -120,12 +120,13 @@ than discovering it.
 `vocab check` runs over the `corpus` globs in `vocabulary.json` (minus `exclude`), from the existing
 test suite or CI — a fifth command is the one people skip:
 
-- **Word-boundary, case-insensitive** matching derived from `retires`; the last word's plural is
-  derived by suffix rule (`box` → `boxes`, `story` → `stories`) and irregular plurals are listed
-  explicitly beside the base. Never hand-type a regex.
-- **Allow entries** are exact `(phrase, reason)` pairs matched on whitespace-normalised text, not
-  line numbers, so editing around a permitted line does not break it. Every entry needs a reason: an
-  entry is a decision, not an exemption.
+- **Word-boundary, case-insensitive** matching derived from `retires`, Unicode-aware on whole terms
+  (so accented and symbol terms behave like ordinary words); the last word's plural is derived by
+  suffix rule (`box` → `boxes`, `story` → `stories`) and irregular plurals are listed explicitly
+  beside the base. Never hand-type a regex.
+- **Allow entries** are boundary-delimited exact `(phrase, reason)` pairs matched on
+  whitespace-normalised text, not line numbers, so editing around a permitted line does not break
+  it. Every entry needs a reason: an entry is a decision, not an exemption.
 - **It fails in both directions**: an unrecorded hit fails, and so does an allow entry that matches
   nothing. The second is what makes it a check rather than a grep. A corpus that matches no files is
   an error too, never a silent pass.

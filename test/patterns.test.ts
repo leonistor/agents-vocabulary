@@ -16,6 +16,12 @@ describe("pluralizeWord", () => {
     expect(pluralizeWord("template")).toBe("templates");
     expect(pluralizeWord("status")).toBe("statuses");
   });
+
+  test("pluralizes non-ASCII letter endings and leaves symbols alone", () => {
+    expect(pluralizeWord("café")).toBe("cafés");
+    expect(pluralizeWord("naïve")).toBe("naïves");
+    expect(pluralizeWord("C++")).toBe("C++");
+  });
 });
 
 describe("retiredRegex", () => {
@@ -49,6 +55,20 @@ describe("retiredRegex", () => {
 
   test("no retired words yields null, not an empty pattern", () => {
     expect(retiredRegex([{ canonical: "view" }])).toBeNull();
+  });
+
+  test("matches non-ASCII and symbol terms as whole terms", () => {
+    const cafe = retiredRegex([{ canonical: "coffee", retires: ["café"] }])!;
+    expect([..."a café, another CAFÉ and caféine".matchAll(cafe)].map((match) => match[0])).toEqual([
+      "café",
+      "CAFÉ",
+    ]);
+
+    const cat = retiredRegex([{ canonical: "feline", retires: ["cat"] }])!;
+    expect([..."cat caté scatter cat.".matchAll(cat)].map((match) => match[0])).toEqual(["cat", "cat"]);
+
+    const cpp = retiredRegex([{ canonical: "cpp", retires: ["C++"] }])!;
+    expect([..."write C++ code, C++20 not C++.".matchAll(cpp)].map((match) => match[0])).toEqual(["C++", "C++"]);
   });
 });
 
@@ -99,5 +119,43 @@ describe("checkVocabulary", () => {
   test("allowPattern escapes regex characters", () => {
     expect("a.b c".match(allowPattern("a.b c"))?.[0]).toBe("a.b c");
     expect("axb c".match(allowPattern("a.b c"))).toBeNull();
+  });
+
+  test("allowPattern is boundary-delimited and does not match a longer word", () => {
+    const pattern = allowPattern("template literal");
+    expect("a template literal here".match(pattern)?.[0]).toBe("template literal");
+    expect("template literalish".match(pattern)).toBeNull();
+    expect("xtemplate literal".match(pattern)).toBeNull();
+  });
+
+  test("an allow phrase does not cover a retired word in a longer word", () => {
+    const files = [
+      { path: "a.md", text: "not from a template literal, but template literalish and template literal again." },
+    ];
+    const allow = [{ phrase: "template literal", reason: "JavaScript term" }];
+    const { hits, stale } = checkVocabulary({ files, terms, allow });
+    expect(stale).toEqual([]);
+    expect(hits).toEqual([{ path: "a.md", line: 1, word: "template" }]);
+  });
+
+  test("reports line numbers across multiple hits in one file", () => {
+    const files = [{ path: "a.md", text: "theme one\ntwo\nthree theme\nfour\ntheme\n" }];
+    const { hits } = checkVocabulary({ files, terms, allow: [] });
+    expect(hits.map((hit) => hit.line)).toEqual([1, 3, 5]);
+  });
+
+  test("reports non-ASCII and symbol terms as whole terms", () => {
+    const customTerms = [
+      { canonical: "coffee", retires: ["café"] },
+      { canonical: "feline", retires: ["cat"] },
+      { canonical: "cpp", retires: ["C++"] },
+    ];
+    const files = [{ path: "a.md", text: "café and caté and cat\nuse C++ now\n" }];
+    const { hits } = checkVocabulary({ files, terms: customTerms, allow: [] });
+    expect(hits).toEqual([
+      { path: "a.md", line: 1, word: "café" },
+      { path: "a.md", line: 1, word: "cat" },
+      { path: "a.md", line: 2, word: "C++" },
+    ]);
   });
 });

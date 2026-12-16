@@ -24,6 +24,6 @@ export async function readCorpus(config: Config): Promise<CorpusFile[]> {
     );
   }
 
-  const sorted = [...paths].sort((a, b) => a.localeCompare(b));
+  const sorted = [...paths].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   return Promise.all(sorted.map(async (path) => ({ path, text: await readFile(join(config.root, path), "utf8") })));
 }

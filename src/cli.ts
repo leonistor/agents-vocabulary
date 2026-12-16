@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
-import { readFile, writeFile } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
+import { readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { loadConfig, VocabError } from "./config.ts";
 import { readCorpus } from "./corpus.ts";
@@ -41,6 +42,28 @@ type ParsedArgs = { command?: string; positional: string[]; flags: Flags; error?
 
 const VALUE_FLAGS = new Set(["--config", "--check", "--write", "--limit"]);
 
+function applyValueFlag(name: string, value: string, flags: Flags): string | undefined {
+  if (value.length === 0) return `${name} needs a value`;
+  if (name === "--config") {
+    flags.config = value;
+    return undefined;
+  }
+  if (name === "--check") {
+    flags.check = value;
+    return undefined;
+  }
+  if (name === "--write") {
+    flags.write = value;
+    return undefined;
+  }
+  const limit = Number(value);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+    return "--limit must be an integer from 1 to 100";
+  }
+  flags.limit = limit;
+  return undefined;
+}
+
 function parseArgs(argv: string[]): ParsedArgs {
   const flags: Flags = { json: false, help: false };
   const positional: string[] = [];
@@ -59,27 +82,56 @@ function parseArgs(argv: string[]): ParsedArgs {
       flags.json = true;
       continue;
     }
+    if (arg.startsWith("--") && arg.includes("=")) {
+      const eq = arg.indexOf("=");
+      const name = arg.slice(0, eq);
+      const value = arg.slice(eq + 1);
+      if (!VALUE_FLAGS.has(name)) return { positional, flags, error: `unknown option: ${arg}` };
+      const error = applyValueFlag(name, value, flags);
+      if (error) return { positional, flags, error };
+      continue;
+    }
     if (VALUE_FLAGS.has(arg)) {
       const value = argv[++i];
       if (value === undefined) return { positional, flags, error: `${arg} needs a value` };
-      if (arg === "--config") flags.config = value;
-      else if (arg === "--check") flags.check = value;
-      else if (arg === "--write") flags.write = value;
-      else {
-        const limit = Number(value);
-        if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
-          return { positional, flags, error: "--limit must be an integer from 1 to 100" };
-        }
-        flags.limit = limit;
-      }
+      const error = applyValueFlag(arg, value, flags);
+      if (error) return { positional, flags, error };
       continue;
     }
-    if (arg.startsWith("--")) return { positional, flags, error: `unknown option: ${arg}` };
+    if (arg.startsWith("-") && arg !== "-") return { positional, flags, error: `unknown option: ${arg}` };
     positional.push(arg);
   }
 
   const [command, ...rest] = positional;
   return { command, positional: rest, flags };
+}
+
+type FlagName = "config" | "check" | "write" | "limit" | "json";
+
+const ALLOWED_FLAGS: Record<string, ReadonlySet<FlagName>> = {
+  help: new Set(),
+  check: new Set(["config", "json"]),
+  table: new Set(["config", "check", "write"]),
+  spread: new Set(["config", "json"]),
+  synonyms: new Set(["limit", "json"]),
+  neighbours: new Set(["limit", "json"]),
+};
+
+function argError(message: string): VocabError {
+  return new VocabError(`${message}\n\n${USAGE}`);
+}
+
+function assertAllowedFlags(command: string, flags: Flags): void {
+  const allowed = ALLOWED_FLAGS[command] ?? new Set<FlagName>();
+  const used: FlagName[] = [];
+  if (flags.config !== undefined) used.push("config");
+  if (flags.check !== undefined) used.push("check");
+  if (flags.write !== undefined) used.push("write");
+  if (flags.limit !== undefined) used.push("limit");
+  if (flags.json) used.push("json");
+  for (const name of used) {
+    if (!allowed.has(name)) throw argError(`${command} does not accept --${name}`);
+  }
 }
 
 const DEFAULT_CONFIG = "vocabulary.json";
@@ -94,7 +146,7 @@ async function runCheck(flags: Flags): Promise<number> {
     console.log(JSON.stringify({ ok, files: files.length, hits, stale }, null, 2));
     return ok ? 0 : 1;
   }
-  for (const hit of hits) console.log(`${hit.path}:${hit.line}: ${hit.word}`);
+  for (const hit of hits) console.log(`${hit.path}:${hit.line}: ${hit.word.replace(/\s+/g, " ")}`);
   for (const entry of stale) console.log(`stale allow entry: "${entry.phrase}" (${entry.reason}) matches nothing`);
   if (ok) {
     console.log(`vocab check: ${files.length} files, ${config.allow.length} allow entries — clean`);
@@ -108,14 +160,34 @@ async function runCheck(flags: Flags): Promise<number> {
   return 1;
 }
 
+async function readTargetFile(file: string, display: string): Promise<string> {
+  try {
+    return await readFile(file, "utf8");
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new VocabError(`cannot read ${display}: ${reason}`);
+  }
+}
+
+async function writeFileAtomic(file: string, contents: string): Promise<void> {
+  const temp = `${file}.${process.pid}.${randomBytes(6).toString("hex")}.tmp`;
+  try {
+    await writeFile(temp, contents, "utf8");
+    await rename(temp, file);
+  } catch (error) {
+    await unlink(temp).catch(() => {});
+    throw error;
+  }
+}
+
 async function runTable(positional: string[], flags: Flags): Promise<number> {
-  if (positional.length > 0) throw new VocabError("table takes no positional arguments");
-  if (flags.check && flags.write) throw new VocabError("use --check or --write, not both");
+  if (positional.length > 0) throw argError("table takes no positional arguments");
+  if (flags.check && flags.write) throw argError("use --check or --write, not both");
   const config = await loadConfig(flags.config ?? DEFAULT_CONFIG);
 
   if (flags.check) {
     const file = resolve(process.cwd(), flags.check);
-    const text = await readFile(file, "utf8");
+    const text = await readTargetFile(file, flags.check);
     const result = checkTable(text, config.terms);
     if (result.ok) {
       console.log(`vocab table: ${flags.check} is in sync`);
@@ -127,12 +199,16 @@ async function runTable(positional: string[], flags: Flags): Promise<number> {
 
   if (flags.write) {
     const file = resolve(process.cwd(), flags.write);
-    const text = await readFile(file, "utf8");
+    const text = await readTargetFile(file, flags.write);
     const result = writeTable(text, config.terms);
     if (!result.found) {
       throw new VocabError(`no vocabulary table found in ${flags.write} (header: | canonical | means | retires | notes |)`);
     }
-    await writeFile(file, result.text);
+    if (result.text === text) {
+      console.log(`vocab table: ${flags.write} is already in sync`);
+      return 0;
+    }
+    await writeFileAtomic(file, result.text);
     console.log(`vocab table: wrote ${flags.write} from ${flags.config ?? DEFAULT_CONFIG}`);
     return 0;
   }
@@ -142,7 +218,9 @@ async function runTable(positional: string[], flags: Flags): Promise<number> {
 }
 
 async function runSpread(words: string[], flags: Flags): Promise<number> {
-  if (words.length === 0) throw new VocabError("spread needs at least one word or phrase");
+  if (words.length === 0 || words.some((word) => word.trim().length === 0)) {
+    throw argError("spread needs at least one non-empty word or phrase");
+  }
   let root = process.cwd();
   let exclude: string[] = [];
   const configInput = flags.config ?? DEFAULT_CONFIG;
@@ -172,7 +250,7 @@ async function runSpread(words: string[], flags: Flags): Promise<number> {
 
 async function runLookup(mode: LookupMode, positional: string[], flags: Flags): Promise<number> {
   if (positional.length !== 1 || positional[0].trim().length === 0) {
-    throw new VocabError(`${mode} needs exactly one word or quoted phrase`);
+    throw argError(`${mode} needs exactly one word or quoted phrase`);
   }
   const query = positional[0].trim();
   const words = await lookupWords(mode, query, flags.limit ?? 20);
@@ -201,18 +279,25 @@ async function main(argv: string[]): Promise<number> {
 
   switch (command) {
     case "help":
+      assertAllowedFlags(command, flags);
+      if (positional.length > 0) throw argError("help takes no positional arguments");
       process.stdout.write(USAGE);
       return 0;
     case "check":
-      if (positional.length > 0) throw new VocabError("check takes no positional arguments");
+      assertAllowedFlags(command, flags);
+      if (positional.length > 0) throw argError("check takes no positional arguments");
       return runCheck(flags);
     case "table":
+      assertAllowedFlags(command, flags);
       return runTable(positional, flags);
     case "spread":
+      assertAllowedFlags(command, flags);
       return runSpread(positional, flags);
     case "synonyms":
+      assertAllowedFlags(command, flags);
       return runLookup("synonyms", positional, flags);
     case "neighbours":
+      assertAllowedFlags(command, flags);
       return runLookup("neighbours", positional, flags);
     default:
       throw new VocabError(`unknown command: ${command}\n\n${USAGE}`);

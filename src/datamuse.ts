@@ -28,9 +28,40 @@ export async function lookupWords(mode: LookupMode, query: string, limit = 20): 
   if (!response.ok) {
     throw new Error(`Datamuse lookup failed for "${query}": HTTP ${response.status}`);
   }
-  const data: unknown = await response.json();
-  if (!Array.isArray(data)) {
-    throw new Error(`Datamuse lookup failed for "${query}": unexpected response`);
+  let data: unknown;
+  try {
+    data = await response.json();
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new Error(`Datamuse lookup failed for "${query}": invalid JSON (${reason})`);
   }
-  return data as DatamuseWord[];
+  if (!Array.isArray(data)) {
+    throw new Error(`Datamuse lookup failed for "${query}": unexpected response (expected an array)`);
+  }
+  const words: DatamuseWord[] = [];
+  for (let index = 0; index < data.length; index++) {
+    const item: unknown = data[index];
+    if (typeof item !== "object" || item === null || Array.isArray(item)) {
+      throw new Error(`Datamuse lookup failed for "${query}": item ${index} is not an object`);
+    }
+    const record = item as Record<string, unknown>;
+    if (typeof record.word !== "string" || record.word.trim().length === 0) {
+      throw new Error(`Datamuse lookup failed for "${query}": item ${index} has no word`);
+    }
+    const word: DatamuseWord = { word: record.word };
+    if (record.score !== undefined) {
+      if (typeof record.score !== "number" || !Number.isFinite(record.score)) {
+        throw new Error(`Datamuse lookup failed for "${query}": item ${index} has an invalid score`);
+      }
+      word.score = record.score;
+    }
+    if (record.tags !== undefined) {
+      if (!Array.isArray(record.tags) || !record.tags.every((tag): tag is string => typeof tag === "string")) {
+        throw new Error(`Datamuse lookup failed for "${query}": item ${index} has invalid tags`);
+      }
+      word.tags = record.tags;
+    }
+    words.push(word);
+  }
+  return words;
 }

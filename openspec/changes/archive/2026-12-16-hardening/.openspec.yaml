@@ -1,0 +1,6 @@
+schema: spec-driven
+created: 2026-12-16
+goal: "Fix the silent correctness gaps found in review: Unicode/symbol word
+  boundaries, blank spread queries, allow-phrase boundaries, config strictness,
+  fence-aware table targeting, CRLF/atomic writes, binary detection, Datamuse
+  error wrapping and per-command CLI flags."

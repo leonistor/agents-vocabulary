@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { phraseSource } from "./patterns.ts";
+import { VocabError } from "./config.ts";
+import { boundedSource, phraseSource } from "./patterns.ts";
 
 const DEFAULT_SKIP = new Set([".git", "node_modules", "dist", "build", ".cache", ".next", ".astro", "coverage"]);
 
@@ -23,7 +24,13 @@ async function readTree(root: string, exclude: string[]): Promise<FileRecord[]> 
         if (excluded.some((glob) => glob.match(path))) continue;
         const buffer = await readFile(join(dir, entry.name));
         if (buffer.includes(0)) continue;
-        files.push({ path, text: buffer.toString("utf8") });
+        let text: string;
+        try {
+          text = new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+        } catch {
+          continue;
+        }
+        files.push({ path, text });
       }
     }
   }
@@ -33,7 +40,7 @@ async function readTree(root: string, exclude: string[]): Promise<FileRecord[]> 
 }
 
 /**
- * Count each word across the tree, case-insensitive, word-boundary, singular and derived
+ * Count each word across the tree, case-insensitive, whole-term, singular and derived
  * plural, grouped by the top-level directory (or `(root)` for root files).
  */
 export async function spreadWords({
@@ -45,9 +52,12 @@ export async function spreadWords({
   words: string[];
   exclude?: string[];
 }): Promise<SpreadResult[]> {
+  if (words.length === 0 || words.some((word) => word.trim().length === 0)) {
+    throw new VocabError("spread needs at least one non-empty word or phrase");
+  }
   const files = await readTree(root, exclude);
   return words.map((word) => {
-    const pattern = new RegExp(`\\b${phraseSource(word)}\\b`, "gi");
+    const pattern = new RegExp(boundedSource(phraseSource(word)), "giu");
     const counts = new Map<string, number>();
     let total = 0;
     for (const file of files) {
@@ -58,7 +68,9 @@ export async function spreadWords({
       counts.set(group, (counts.get(group) ?? 0) + count);
       total += count;
     }
-    const groups = Object.fromEntries([...counts.entries()].sort(([a], [b]) => a.localeCompare(b)));
+    const groups = Object.fromEntries(
+      [...counts.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+    );
     return { word, groups, total };
   });
 }
