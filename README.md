@@ -74,7 +74,7 @@ now points here as the single source.
 
 ## Real glossaries
 
-The [`examples/`](examples/) folder carries the minimal fixture plus two vocabularies adapted from
+The [`examples/`](examples/) folder carries the minimal fixture plus six vocabularies adapted from
 real projects:
 
 - [`examples/siterr/`](examples/siterr/) — a site generator that retired *template*, *theme*,
@@ -85,11 +85,25 @@ real projects:
   terms (**target**, **stack**, **app**, **instrument**, **subject**) and retired *server*,
   *machine*, *box* and *tool* for the fleet senses while keeping English senses, software roles
   and hostnames allowed with reasons.
+- [`examples/twenty/`](examples/twenty/) — Twenty CRM's docs standardised on **company** and
+  **opportunity**, keeping the linked-mailbox sense of "connected account" through allow entries.
+- [`examples/yazi/`](examples/yazi/) — Yazi's **folder** concept, with OS terms and Rust
+  identifiers such as `FileType::Directory` kept through allow entries.
+- [`examples/fastapi/`](examples/fastapi/) — FastAPI's **path operation** over *endpoint*, keeping
+  deliberate synonym mentions and an external URL.
+- [`examples/traefik/`](examples/traefik/) — Traefik's **install configuration** and **routing
+  configuration** over *static configuration* and *dynamic configuration*, matching its style
+  guide.
 - [`examples/demo/`](examples/demo/) — a tiny runnable fixture for the CLI.
 
 Each example directory has a project summary, `vocabulary.json`, a sample corpus under
 `openspec/`, and the generated `AGENTS.md` table; each passes `vocab check` and `vocab table
 --check` from the repository root.
+
+The method has also been run end to end on nine public repositories — six popular open-source
+projects plus three of Leo's public repos, each on a pushed `vocab-demo` branch with before/after
+spread and a compare link. The short write-up is [`docs/demo.md`](docs/demo.md); the complete
+record is [`docs/research/2026-12-17-public-repo-demo.md`](docs/research/2026-12-17-public-repo-demo.md).
 
 ## Requirements
 
