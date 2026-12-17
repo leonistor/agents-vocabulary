@@ -17,6 +17,74 @@ roles are the same.
 - The original project's guard carried 35 allow entries across 53 lines; this excerpt keeps a
   representative set so the fixture stays readable.
 
+## Vocabulary table from `AGENTS.md`
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **target** | one machine in the fleet; its risk class decides what an agent may do | *server*, *machine*, *box* | server, machine and box survive as English, not as the fleet's noun |
+| **stack** | a self-hosted compose app on a stacks host | *tool* | tool survives for an agent's tool call and tooling |
+| **app** | a project's deployed surface on a target | — | not one-to-one with a deployment entry |
+| **instrument** | a workstation utility beside the fleet | — | declared for visibility only |
+| **subject** | the umbrella over target, stack, app and instrument | — | used by the console inventory |
+
+Kept on purpose: English senses ("a path on a machine", "machine-readable", "off-box"), software
+roles ("git server", "SSH-only server"), the hostname `server.vitrina.promo`, the path `/srv/tools`,
+and frozen scenario names. Each is an allow entry with a reason, not an exemption.
+
+## `vocabulary.json`
+
+```json
+{
+  "corpus": ["openspec/**/*.md"],
+  "exclude": ["openspec/changes/archive/**"],
+  "terms": [
+    {
+      "canonical": "target",
+      "means": "one machine in the fleet; its risk class decides what an agent may do",
+      "retires": ["server", "machine", "box"],
+      "notes": "server, machine and box survive as English, not as the fleet's noun"
+    },
+    {
+      "canonical": "stack",
+      "means": "a self-hosted compose app on a stacks host",
+      "retires": ["tool"],
+      "notes": "tool survives for an agent's tool call and tooling"
+    },
+    {
+      "canonical": "app",
+      "means": "a project's deployed surface on a target",
+      "notes": "not one-to-one with a deployment entry"
+    },
+    {
+      "canonical": "instrument",
+      "means": "a workstation utility beside the fleet",
+      "notes": "declared for visibility only"
+    },
+    {
+      "canonical": "subject",
+      "means": "the umbrella over target, stack, app and instrument",
+      "notes": "used by the console inventory"
+    }
+  ],
+  "allow": [
+    { "phrase": "machine-readable", "reason": "English: a data format, not a machine (D-2)" },
+    { "phrase": "off-box", "reason": "English idiom: not on that machine (D-2)" },
+    { "phrase": "the operator's machine", "reason": "English: the operator's Mac is not a fleet target (D-2)" },
+    { "phrase": "a path on a machine", "reason": "English: a filesystem path, not a fleet noun (D-2)" },
+    { "phrase": "git server", "reason": "software role" },
+    { "phrase": "SSH-only server", "reason": "software role" },
+    { "phrase": "server.vitrina.promo", "reason": "hostname literal" },
+    { "phrase": "/srv/tools", "reason": "the target's directory keeps its former name (D-2)" },
+    { "phrase": "Scenario: A box stops talking", "reason": "frozen scenario name (D-3)" },
+    { "phrase": "Scenario: The server is observed", "reason": "frozen scenario name (D-3)" },
+    {
+      "phrase": "`tool(s)`, `server(s)`, `machine(s)`, `box(es)`",
+      "reason": "the guard listing what it forbids"
+    }
+  ]
+}
+```
+
 ## Run it
 
 From the repository root:

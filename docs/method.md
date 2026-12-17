@@ -20,8 +20,10 @@ both the saved record and the page being scraped, and one detail payload carried
 `settings`, or `site` would have meant two things inside one object (`site-vocabulary`, D1/D6). In
 `servers`, *tool* meant both a self-hosted compose app and an agent's tool call, in a repository
 whose operators are agents — every instruction about one was readable as the other
-(`fleet-vocabulary`). In `siterr`, *template* meant both the third-party design before morphing and
-the page skeleton, while *theme* and *design package* circled the same artifact. One canonical word
+(`fleet-vocabulary`). In Twenty CRM, *account* named a company in the docs while the same word
+named a linked mailbox that is not a company — the allow entry keeps the second sense from being
+swept; in Traefik, *static configuration* and *install configuration* named the same startup
+settings, the code keeping one pair while the style guide asked for the other. One canonical word
 makes code, devdocs and human talk agree: fewer wrong assumptions by agents and newcomers, cheaper
 review, no alias tables hiding a stale name, less churn at the next rename.
 
@@ -30,8 +32,8 @@ the code means "no image addresses". That is why the review step exists.
 
 Worked runs, different in shape on purpose: `servers` 2026-11-23 (`fleet-vocabulary`,
 `stacks-sweep`, `stacks-contract`, `vocabulary-guard`), `argus-forge` 2026-11-24 (`site-vocabulary`,
-then a docs review, then a glossary), `siterr` 2026-12-13 (`mold-catalogue-migration`,
-`blueprint-vocabulary`).
+then a docs review, then a glossary), and the nine-repo public demo 2026-12-17 (`public-repo-demo`,
+recorded in `docs/research/2026-12-17-public-repo-demo.md`).
 
 ## 1. Write the standard in one config, table in the file every agent loads
 
@@ -60,8 +62,8 @@ second home.
   the two disagree, the standard wins"*. One term, one home.
 - **Test a candidate word for collisions before you pick it.** `vocab neighbours "<candidate or
   phrase>"` lists general-English semantic neighbours, `vocab synonyms <word>` its synonyms. When
-  `siterr` looked up `template design artifact`, Datamuse returned `model`, `mold`, `specimen` —
-  two words the project had already claimed for other meanings. It is a thesaurus, not your domain:
+  a site-generator project looked up `template design artifact`, Datamuse returned `model`, `mold`,
+  `specimen` — two words the project had already claimed for other meanings. It is a thesaurus, not your domain:
   it cannot tell you which sense survives, and its output is a prompt to check, never evidence or a
   gate input.
 

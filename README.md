@@ -30,17 +30,17 @@ key, a UI label, an agent instruction. One canonical word makes code, docs and h
 ## How the method works
 
 The standard flows from one config to the table agents load, the gate that enforces it and the
-measurement that sizes the sweep. The examples use [`examples/siterr/`](examples/siterr/), where
-**mold** retires *template* and *theme*:
+measurement that sizes the sweep. The diagram uses [`examples/twenty/`](examples/twenty/), where
+**company** retires *account* and **opportunity** retires *deal*:
 
 ```mermaid
 flowchart LR
-  aid["<b>Naming aid</b><br/>synonyms / neighbours<br/>template design artifact → mold, specimen"]
-  std["<b>Standard</b><br/>vocabulary.json<br/>mold retires template, theme<br/>allow template literal + reason"]
-  corpus["<b>Corpus</b><br/>specs, src, docs<br/>minus excluded records"]
-  table["<b>Table</b><br/>AGENTS.md<br/>mold retires template, theme"]
-  gate["<b>Gate</b><br/>vocab check<br/>design.md:12: template<br/>a stale allow entry fails too"]
-  spread["<b>Measure</b><br/>vocab spread template<br/>handoff 32/13 · real 44/15"]
+  aid["<b>Naming aid</b><br/>synonyms / neighbours<br/>account → company, opportunity"]
+  std["<b>Standard</b><br/>vocabulary.json<br/>company retires account<br/>opportunity retires deal<br/>allow connected account + reason"]
+  corpus["<b>Corpus</b><br/>docs/**/*.mdx<br/>minus excluded records"]
+  table["<b>Table</b><br/>AGENTS.md<br/>company retires account<br/>opportunity retires deal"]
+  gate["<b>Gate</b><br/>vocab check<br/>data-model.md:12: account<br/>a stale allow entry fails too"]
+  spread["<b>Measure</b><br/>vocab spread account deal<br/>before 10/11 · after 2/0"]
 
   aid -.->|"candidate only, never evidence"| std
   std -->|"vocab table --write"| table
@@ -74,31 +74,78 @@ now points here as the single source.
 
 ## Real glossaries
 
-The [`examples/`](examples/) folder carries the minimal fixture plus six vocabularies adapted from
-real projects:
+The [`examples/`](examples/) folder carries five vocabularies adapted from public projects plus a
+tiny runnable fixture. Each example directory has a project summary, `vocabulary.json`, a sample
+corpus under `openspec/`, and the generated `AGENTS.md` table — shown below and in the example's
+README — and each passes `vocab check` and `vocab table --check` from the repository root.
 
-- [`examples/siterr/`](examples/siterr/) — a site generator that retired *template*, *theme*,
-  *design package* and *meta-template* in favour of **blueprint**, **mold**, **morphing**,
-  **specimen**, **catalogue**, **mapping** and friends, while keeping records and the JavaScript
-  term "template literal" through allow entries.
-- [`examples/servers/`](examples/servers/) — a self-hosted fleet control plane that fixed five
-  terms (**target**, **stack**, **app**, **instrument**, **subject**) and retired *server*,
-  *machine*, *box* and *tool* for the fleet senses while keeping English senses, software roles
-  and hostnames allowed with reasons.
-- [`examples/twenty/`](examples/twenty/) — Twenty CRM's docs standardised on **company** and
-  **opportunity**, keeping the linked-mailbox sense of "connected account" through allow entries.
-- [`examples/yazi/`](examples/yazi/) — Yazi's **folder** concept, with OS terms and Rust
-  identifiers such as `FileType::Directory` kept through allow entries.
-- [`examples/fastapi/`](examples/fastapi/) — FastAPI's **path operation** over *endpoint*, keeping
-  deliberate synonym mentions and an external URL.
-- [`examples/traefik/`](examples/traefik/) — Traefik's **install configuration** and **routing
-  configuration** over *static configuration* and *dynamic configuration*, matching its style
-  guide.
-- [`examples/demo/`](examples/demo/) — a tiny runnable fixture for the CLI.
+### [`examples/twenty/`](examples/twenty/) — Twenty CRM
 
-Each example directory has a project summary, `vocabulary.json`, a sample corpus under
-`openspec/`, and the generated `AGENTS.md` table; each passes `vocab check` and `vocab table
---check` from the repository root.
+**company** retires *account*; **opportunity** retires *deal*. The docs standardised on the names
+the icon dictionary and object model use, keeping the linked-mailbox sense of "connected account"
+through allow entries with reasons.
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **company** | a CRM record of a business or organization; the Companies object holds them | *account* | a connected mailbox or service account keeps its name through the allow entry |
+| **opportunity** | a CRM record of a potential sale; the Opportunities object holds them | *deal* | use opportunity in docs and examples |
+
+### [`examples/yazi/`](examples/yazi/) — Yazi
+
+**folder** retires *directory*. The README and Rust comments and strings moved to Yazi's own
+`Folder` word, while OS path terms and Rust identifiers such as `FileType::Directory` keep
+*directory* through twelve reasoned allow entries.
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **folder** | a directory as Yazi presents and manipulates it: the entries of a path in the listing (Folder), the mgr, the tab and the Lua API | *directory* | standard OS phrases and Rust identifiers keep directory through allow entries; CHANGELOG is a record |
+
+### [`examples/fastapi/`](examples/fastapi/) — FastAPI
+
+**path operation** retires *endpoint*. Eleven tutorial and how-to pages moved to FastAPI's own
+term, keeping deliberate synonym mentions for readers and an external Starlette URL as allow
+entries.
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **path operation** | a FastAPI handler declared for a path plus an HTTP method (or a WebSocket), with a path operation decorator | *endpoint* | kept synonym mentions and external URLs are allow entries; the release notes and OTLP telemetry docs are out of corpus |
+
+### [`examples/traefik/`](examples/traefik/) — Traefik
+
+**install configuration** retires *static configuration*; **routing configuration** retires
+*dynamic configuration*. The docs already had the rule in their style guide; the sweep applied it
+to 57 pages and keeps only the style guide's quotation of the retired pair.
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **install configuration** | the startup configuration set before Traefik runs (entrypoints, providers, global options); the code calls it static configuration | *static configuration* | user-facing docs use install configuration; code keeps static |
+| **routing configuration** | the configuration produced at runtime by providers (routers, services, middlewares); the code calls it dynamic configuration | *dynamic configuration* | user-facing docs use routing configuration; code keeps dynamic |
+
+### [`examples/servers/`](examples/servers/) — servers fleet
+
+**target** retires *server*, *machine* and *box*; **stack** retires *tool*. The five-term
+fleet vocabulary keeps English senses, software roles, hostnames, paths and frozen scenario names
+through reasoned allow entries.
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **target** | one machine in the fleet; its risk class decides what an agent may do | *server*, *machine*, *box* | server, machine and box survive as English, not as the fleet's noun |
+| **stack** | a self-hosted compose app on a stacks host | *tool* | tool survives for an agent's tool call and tooling |
+| **app** | a project's deployed surface on a target | — | not one-to-one with a deployment entry |
+| **instrument** | a workstation utility beside the fleet | — | declared for visibility only |
+| **subject** | the umbrella over target, stack, app and instrument | — | used by the console inventory |
+
+### [`examples/demo/`](examples/demo/) — demo fixture
+
+A tiny runnable fixture for the CLI: four terms (**blueprint**, **mold**, **specimen**,
+**view**) with one allow entry and a sample contract.
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **blueprint** | the third-party design artifact a mold is morphed from | *design source* | upstream names survive in paths and records |
+| **mold** | the design-authoring unit: molds/<name>/ | *theme*, *design package*, *template* | records keep their words |
+| **specimen** | a mold's synthetic content | *demo content*, *sample content* |  |
+| **view** | a mapping's renderer for one realm page | — |  |
 
 The method has also been run end to end on nine public repositories — six popular open-source
 projects plus three of Leo's public repos, each on a pushed `vocab-demo` branch with before/after
@@ -122,8 +169,8 @@ bun run src/cli.ts <command>
 ```
 
 The package shape is a Bun package (`bun pm pack`); "released" means the first tagged version
-published to the registry. The `siterr` and `servers` hand-written guards stay in place until then,
-and each carries a migration note.
+published to the registry. Existing hand-written project guards stay in place until then, each with
+a migration note.
 
 ## Config: `vocabulary.json`
 

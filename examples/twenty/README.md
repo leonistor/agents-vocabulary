@@ -17,6 +17,56 @@ account** sense, which is a linked mailbox, not a CRM company.
   `openspec/`, and the generated table in `AGENTS.md`. The archive record keeps its retired words
   on purpose and is excluded by config.
 
+## Vocabulary table from `AGENTS.md`
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **company** | a CRM record of a business or organization; the Companies object holds them | *account* | a connected mailbox or service account keeps its name through the allow entry |
+| **opportunity** | a CRM record of a potential sale; the Opportunities object holds them | *deal* | use opportunity in docs and examples |
+
+Kept on purpose: the linked mailbox or service sense in "connected account" and "connected accounts". Each is an allow entry with a reason, not an exemption. `account` and `deal` stay in the archive record, which the config excludes.
+
+## `vocabulary.json`
+
+```json
+{
+  "corpus": [
+    "openspec/**/*.md"
+  ],
+  "exclude": [
+    "openspec/changes/archive/**"
+  ],
+  "terms": [
+    {
+      "canonical": "company",
+      "means": "a CRM record of a business or organization; the Companies object holds them",
+      "retires": [
+        "account"
+      ],
+      "notes": "a connected mailbox or service account keeps its name through the allow entry"
+    },
+    {
+      "canonical": "opportunity",
+      "means": "a CRM record of a potential sale; the Opportunities object holds them",
+      "retires": [
+        "deal"
+      ],
+      "notes": "use opportunity in docs and examples"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "connected account",
+      "reason": "a linked mailbox or service account, not a CRM company"
+    },
+    {
+      "phrase": "connected accounts",
+      "reason": "linked mailbox or service accounts, not CRM companies"
+    }
+  ]
+}
+```
+
 ## Run it
 
 From the repository root:

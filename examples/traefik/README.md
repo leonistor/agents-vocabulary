@@ -16,6 +16,52 @@ both spread counts are 1.
   `openspec/`, and the generated table in `AGENTS.md`. The archive record keeps its retired words
   on purpose and is excluded by config.
 
+## Vocabulary table from `AGENTS.md`
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **install configuration** | the startup configuration set before Traefik runs (entrypoints, providers, global options); the code calls it static configuration | *static configuration* | user-facing docs use install configuration; code keeps static |
+| **routing configuration** | the configuration produced at runtime by providers (routers, services, middlewares); the code calls it dynamic configuration | *dynamic configuration* | user-facing docs use routing configuration; code keeps dynamic |
+
+Kept on purpose: the documentation style guide's rule quoting the retired pair. It is an allow entry with a reason, not an exemption. The retired pair stays in the archive record, which the config excludes.
+
+## `vocabulary.json`
+
+```json
+{
+  "corpus": [
+    "openspec/**/*.md"
+  ],
+  "exclude": [
+    "openspec/changes/archive/**"
+  ],
+  "terms": [
+    {
+      "canonical": "install configuration",
+      "means": "the startup configuration set before Traefik runs (entrypoints, providers, global options); the code calls it static configuration",
+      "retires": [
+        "static configuration"
+      ],
+      "notes": "user-facing docs use install configuration; code keeps static"
+    },
+    {
+      "canonical": "routing configuration",
+      "means": "the configuration produced at runtime by providers (routers, services, middlewares); the code calls it dynamic configuration",
+      "retires": [
+        "dynamic configuration"
+      ],
+      "notes": "user-facing docs use routing configuration; code keeps dynamic"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "Don't write \"static configuration\" or \"dynamic configuration\" in new text.",
+      "reason": "the documentation style guide quotes the retired terms in its rule"
+    }
+  ]
+}
+```
+
 ## Run it
 
 From the repository root:

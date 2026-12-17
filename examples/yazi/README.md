@@ -16,6 +16,87 @@ twelve reasoned allow entries below.
   `openspec/`, and the generated table in `AGENTS.md`. The archive record keeps its retired word
   on purpose and is excluded by config.
 
+## Vocabulary table from `AGENTS.md`
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **folder** | a directory as Yazi presents and manipulates it: the entries of a path in the listing (Folder), the mgr, the tab and the Lua API | *directory* | standard OS phrases and Rust identifiers keep directory through allow entries; CHANGELOG is a record |
+
+Kept on purpose: OS path terms (current working directory, config/cache/state/home/trash directory), the OS error `nonempty-directory`, and Rust identifiers (`FileType::Directory`, `OFlags::DIRECTORY`, `CmpKey::Directory`, `Directory(UrlBuf)`, `Self::Directory`). Each is an allow entry with a reason, not an exemption. `directory` stays in the archive record, which the config excludes.
+
+## `vocabulary.json`
+
+```json
+{
+  "corpus": [
+    "openspec/**/*.md"
+  ],
+  "exclude": [
+    "openspec/changes/archive/**"
+  ],
+  "terms": [
+    {
+      "canonical": "folder",
+      "means": "a directory as Yazi presents and manipulates it: the entries of a path in the listing (Folder), the mgr, the tab and the Lua API",
+      "retires": [
+        "directory"
+      ],
+      "notes": "standard OS phrases and Rust identifiers keep directory through allow entries; CHANGELOG is a record"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "current working directory",
+      "reason": "POSIX process working-directory term, not Yazi's Folder concept"
+    },
+    {
+      "phrase": "config directory",
+      "reason": "XDG configuration path term"
+    },
+    {
+      "phrase": "cache directory",
+      "reason": "XDG cache path term"
+    },
+    {
+      "phrase": "state directory",
+      "reason": "XDG state path term"
+    },
+    {
+      "phrase": "home directory",
+      "reason": "OS home path term"
+    },
+    {
+      "phrase": "trash directory",
+      "reason": "freedesktop.org trash spec location"
+    },
+    {
+      "phrase": "nonempty-directory",
+      "reason": "OS error phrase (ENOTEMPTY) in a comment"
+    },
+    {
+      "phrase": "FileType::Directory",
+      "reason": "Rust std FileType variant"
+    },
+    {
+      "phrase": "OFlags::DIRECTORY",
+      "reason": "libc open(2) flag name"
+    },
+    {
+      "phrase": "CmpKey::Directory",
+      "reason": "completer key variant name"
+    },
+    {
+      "phrase": "Directory(UrlBuf)",
+      "reason": "completer key variant declaration"
+    },
+    {
+      "phrase": "Self::Directory",
+      "reason": "completer key variant pattern"
+    }
+  ]
+}
+```
+
 ## Run it
 
 From the repository root:

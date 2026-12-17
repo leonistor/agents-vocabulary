@@ -16,6 +16,55 @@ three deliberate synonym mentions for readers and the external Starlette URL.
   `openspec/`, and the generated table in `AGENTS.md`. The archive record keeps its retired word
   on purpose and is excluded by config.
 
+## Vocabulary table from `AGENTS.md`
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **path operation** | a FastAPI handler declared for a path plus an HTTP method (or a WebSocket), with a path operation decorator | *endpoint* | kept synonym mentions and external URLs are allow entries; the release notes and OTLP telemetry docs are out of corpus |
+
+Kept on purpose: the deliberate synonym mentions in the tutorial and editor-support docs ("also known as: endpoints, routes", "routes, endpoints", commonly called an "endpoint" or a "route") and the external Starlette URL. Each is an allow entry with a reason, not an exemption. `endpoint` stays in the archive record, which the config excludes.
+
+## `vocabulary.json`
+
+```json
+{
+  "corpus": [
+    "openspec/**/*.md"
+  ],
+  "exclude": [
+    "openspec/changes/archive/**"
+  ],
+  "terms": [
+    {
+      "canonical": "path operation",
+      "means": "a FastAPI handler declared for a path plus an HTTP method (or a WebSocket), with a path operation decorator",
+      "retires": [
+        "endpoint"
+      ],
+      "notes": "kept synonym mentions and external URLs are allow entries; the release notes and OTLP telemetry docs are out of corpus"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "also known as: endpoints, routes",
+      "reason": "deliberate synonym tooltip on the definition of path"
+    },
+    {
+      "phrase": "routes, endpoints",
+      "reason": "deliberate synonym tooltip in the editor-support docs"
+    },
+    {
+      "phrase": "commonly called an \"endpoint\" or a \"route\"",
+      "reason": "explains the common synonyms to the reader"
+    },
+    {
+      "phrase": "starlette.dev/endpoints",
+      "reason": "external Starlette documentation URL"
+    }
+  ]
+}
+```
+
 ## Run it
 
 From the repository root:
