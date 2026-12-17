@@ -142,7 +142,10 @@ One file at the project root (or pass `--config <file>`; its directory is the pr
 ```
 
 - `corpus` — globs read by `vocab check`; a run that matches no files is an error, not a pass.
-- `exclude` — globs removed from the corpus and from `vocab spread`.
+- `exclude` — globs removed from the corpus and from `vocab spread`. Keep the contract file that
+  carries the generated table out of `corpus` — the table names the retired words — and let
+  `vocab table --check` guard it. `vocab spread` has no `corpus` filter and does not subtract
+  allow entries, so repeat the corpus exclusions in `exclude` when comparing before and after.
 - `root` — optional; relative to the config file (default: the config's directory).
 - `terms[]` — `canonical` (required), `means`, `retires`, `notes` (optional). A `retires` entry is
   a singular word or a short phrase; the check also matches the plural of its last word by suffix
@@ -191,8 +194,9 @@ vocab check
 vocab table --check AGENTS.md
 ```
 
-`vocab table --write AGENTS.md` updates the table after a config change. Both commands are offline
-and deterministic — put them in CI on every change.
+`vocab table --write AGENTS.md` updates the table after a config change; it errors when no table
+exists, so on the first run paste the output of `vocab table` under `## Vocabulary` and then let
+`--write` maintain it. Both commands are offline and deterministic — put them in CI on every change.
 
 ## Development
 

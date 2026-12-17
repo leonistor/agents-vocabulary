@@ -1,0 +1,6 @@
+schema: spec-driven
+created: 2026-12-17
+goal: Practise the whole vocab method on six public repos and three of Leo's
+  public repos on vocab-demo branches, record before/after spread and outcomes,
+  add the best configs under examples/, and fix the docs the runs prove.
+skip_specs: true

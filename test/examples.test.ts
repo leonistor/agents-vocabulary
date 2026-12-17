@@ -9,7 +9,7 @@ function run(...args: string[]) {
 }
 
 describe("real-glossary examples", () => {
-  for (const name of ["siterr", "servers"]) {
+  for (const name of ["siterr", "servers", "twenty", "yazi", "fastapi", "traefik"]) {
     test(`examples/${name} passes check and table --check`, () => {
       const config = join(REPO, "examples", name, "vocabulary.json");
       const check = run("check", "--config", config);

@@ -1,0 +1,36 @@
+{
+  "corpus": [
+    "openspec/**/*.md"
+  ],
+  "exclude": [
+    "openspec/changes/archive/**"
+  ],
+  "terms": [
+    {
+      "canonical": "path operation",
+      "means": "a FastAPI handler declared for a path plus an HTTP method (or a WebSocket), with a path operation decorator",
+      "retires": [
+        "endpoint"
+      ],
+      "notes": "kept synonym mentions and external URLs are allow entries; the release notes and OTLP telemetry docs are out of corpus"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "also known as: endpoints, routes",
+      "reason": "deliberate synonym tooltip on the definition of path"
+    },
+    {
+      "phrase": "routes, endpoints",
+      "reason": "deliberate synonym tooltip in the editor-support docs"
+    },
+    {
+      "phrase": "commonly called an \"endpoint\" or a \"route\"",
+      "reason": "explains the common synonyms to the reader"
+    },
+    {
+      "phrase": "starlette.dev/endpoints",
+      "reason": "external Starlette documentation URL"
+    }
+  ]
+}

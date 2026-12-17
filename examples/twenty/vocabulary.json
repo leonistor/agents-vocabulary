@@ -1,0 +1,36 @@
+{
+  "corpus": [
+    "openspec/**/*.md"
+  ],
+  "exclude": [
+    "openspec/changes/archive/**"
+  ],
+  "terms": [
+    {
+      "canonical": "company",
+      "means": "a CRM record of a business or organization; the Companies object holds them",
+      "retires": [
+        "account"
+      ],
+      "notes": "a connected mailbox or service account keeps its name through the allow entry"
+    },
+    {
+      "canonical": "opportunity",
+      "means": "a CRM record of a potential sale; the Opportunities object holds them",
+      "retires": [
+        "deal"
+      ],
+      "notes": "use opportunity in docs and examples"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "connected account",
+      "reason": "a linked mailbox or service account, not a CRM company"
+    },
+    {
+      "phrase": "connected accounts",
+      "reason": "linked mailbox or service accounts, not CRM companies"
+    }
+  ]
+}

@@ -38,7 +38,9 @@ then a docs review, then a glossary), `siterr` 2026-12-13 (`mold-catalogue-migra
 One row per concept in `vocabulary.json`: **canonical | means | retires | notes**, beside the corpus
 it governs and the allow-list. `vocab table` renders the markdown table from it; `vocab table --write
 AGENTS.md` puts it in the project's contract (or `vocab table --check AGENTS.md` fails the suite when
-it drifts). The table is generated, not a second home.
+it drifts). `--write` updates an existing table and errors when none exists: on the first run paste
+the output of `vocab table` under a `## Vocabulary` heading once. The table is generated, not a
+second home.
 
 - **Partial retirements are stated, not implied.** `servers`: *server* and *machine* survive as
   ordinary English, never as the fleet's noun. `argus-forge`: `target` survives for "the page being
@@ -66,10 +68,12 @@ it drifts). The table is generated, not a second home.
 ## 2. Measure the old term's spread
 
 `vocab spread <word> [<word>...]` counts occurrences per top-level tree, case-insensitively, with
-the derived plural, skipping generated and dependency directories and the config's `exclude`. Put
-the real numbers in the proposal. Re-measure at the end rather than quoting: one handoff said
-32/13, the real count was 44/15. The spread is also what tells you whether the change is a sweep
-detail or a contract change.
+the derived plural, skipping generated and dependency directories and the config's `exclude`. It
+reads the tree, not the config's `corpus`, and it does not subtract allow entries: mirror the
+corpus exclusions in `exclude` to line the two up, and expect the after count to be the kept senses
+rather than zero. Put the real numbers in the proposal. Re-measure at the end rather than quoting:
+one handoff said 32/13, the real count was 44/15. The spread is also what tells you whether the
+change is a sweep detail or a contract change.
 
 ## 3. Pick the packaging after the standard exists
 
@@ -135,7 +139,8 @@ test suite or CI — a fifth command is the one people skip:
 
 Start at the specs. Golden files, generated data and `docs/research/**` are out of scope by design;
 widen the `corpus` globs only when a retired noun actually reaches the contract through a path the
-corpus check cannot see.
+corpus check cannot see. Exclude the contract file that carries the generated vocabulary table from
+`corpus` — the table names every retired word — and let `vocab table --check` guard that file.
 
 ## 7. Review the prose the rename did not re-read
 

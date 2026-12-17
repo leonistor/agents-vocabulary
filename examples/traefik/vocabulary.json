@@ -1,0 +1,32 @@
+{
+  "corpus": [
+    "openspec/**/*.md"
+  ],
+  "exclude": [
+    "openspec/changes/archive/**"
+  ],
+  "terms": [
+    {
+      "canonical": "install configuration",
+      "means": "the startup configuration set before Traefik runs (entrypoints, providers, global options); the code calls it static configuration",
+      "retires": [
+        "static configuration"
+      ],
+      "notes": "user-facing docs use install configuration; code keeps static"
+    },
+    {
+      "canonical": "routing configuration",
+      "means": "the configuration produced at runtime by providers (routers, services, middlewares); the code calls it dynamic configuration",
+      "retires": [
+        "dynamic configuration"
+      ],
+      "notes": "user-facing docs use routing configuration; code keeps dynamic"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "Don't write \"static configuration\" or \"dynamic configuration\" in new text.",
+      "reason": "the documentation style guide quotes the retired terms in its rule"
+    }
+  ]
+}
