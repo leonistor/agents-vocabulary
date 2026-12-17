@@ -4,7 +4,7 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-16T20:02:31.280Z; regenerate with `bun run status`.
+Generated 2026-12-17T14:08:38.798Z; regenerate with `bun run status`.
 
 ## Capabilities — 5 specs, 17 requirements
 
@@ -20,10 +20,11 @@ Generated 2026-12-16T20:02:31.280Z; regenerate with `bun run status`.
 
 _None._
 
-## Shipped — 5 archives, newest first
+## Shipped — 6 archives, newest first
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
+| 2026-12-17 | `2026-12-17-public-repo-demo` | 16/16 | The method has been proven on unit tests, two adapted example glossaries and a synthetic skill eval, but never run end… |
 | 2026-12-16 | `2026-12-16-vocab-cli` | 15/15 | The vocabulary recipe has been applied twice — in `servers` (Python guard) and `siterr` (JS guard) — and both… |
 | 2026-12-16 | `2026-12-16-skill-eval` | 9/9 | The existing tests prove the CLI executes as specified, not whether the method and skill help an agent produce a *good*… |
 | 2026-12-16 | `2026-12-16-repo-foundation` | 7/7 | The review found a healthy CLI but no committed history, no CI, an unarchived OpenSpec change, and no roadmap that keeps… |

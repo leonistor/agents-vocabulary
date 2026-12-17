@@ -1,4 +1,4 @@
-roadmap_through: 2026-12-16-skill-eval
+roadmap_through: 2026-12-17-public-repo-demo
 
 # Roadmap
 
@@ -17,7 +17,10 @@ When you archive a change, update that line in the same commit and regenerate `S
   only the changed cells after a fresh budget check. Findings:
   `docs/research/2026-12-16-skill-eval.md`.
 - **Landscape tasks.** `vocab check --format sarif|github`, `vocab init` from an existing glossary
-  or table, `--diff <base>`, and optional identifier-aware scanning (`camelCase`/`snake_case`).
+  or table (the nine-repo demo seeded every first table by hand), `--diff <base>`, an optional
+  `corpus` filter for `vocab spread` (it reads the whole tree and ignores `allow`), and optional
+  identifier-aware scanning (`camelCase`/`snake_case`). Findings:
+  `docs/research/2026-12-17-public-repo-demo.md`.
 
 ## Waiting on a measurement
 
