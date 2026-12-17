@@ -27,7 +27,29 @@ key, a UI label, an agent instruction. One canonical word makes code, docs and h
 - **Built for agent contracts.** Put the generated table in `AGENTS.md` and run
   `vocab check` + `vocab table --check AGENTS.md` in the test suite or CI.
 
-## The method in one screen
+## How the method works
+
+The standard flows from one config to the table agents load, the gate that enforces it and the
+measurement that sizes the sweep. The examples use [`examples/siterr/`](examples/siterr/), where
+**mold** retires *template* and *theme*:
+
+```mermaid
+flowchart LR
+  aid["<b>Naming aid</b><br/>synonyms / neighbours<br/>template design artifact → mold, specimen"]
+  std["<b>Standard</b><br/>vocabulary.json<br/>mold retires template, theme<br/>allow template literal + reason"]
+  corpus["<b>Corpus</b><br/>specs, src, docs<br/>minus excluded records"]
+  table["<b>Table</b><br/>AGENTS.md<br/>mold retires template, theme"]
+  gate["<b>Gate</b><br/>vocab check<br/>design.md:12: template<br/>a stale allow entry fails too"]
+  spread["<b>Measure</b><br/>vocab spread template<br/>handoff 32/13 · real 44/15"]
+
+  aid -.->|"candidate only, never evidence"| std
+  std -->|"vocab table --write"| table
+  table -->|"vocab table --check"| gate
+  std -->|"vocab check"| gate
+  corpus --> gate
+  std -->|"vocab spread"| spread
+  corpus --> spread
+```
 
 The full recipe — when to use it, the sweep order, packaging, traps and real runs — is
 [`docs/method.md`](docs/method.md). Its shape:
@@ -41,6 +63,9 @@ The full recipe — when to use it, the sweep order, packaging, traps and real r
    Never touch archive or research records.
 5. **Guard it** from the test suite or CI with `vocab check` and `vocab table --check`.
 6. **Review the prose a rename did not re-read**, then archive and record the refusals.
+
+The normative requirements and scenarios for the CLI live in [`openspec/specs/`](openspec/specs/);
+the proposals, decisions and archived change records live in [`openspec/`](openspec/).
 
 The method originated in the opencode cookbook; the cookbook index lives in the public
 [my-opencode-config profile](https://github.com/leonistor/my-opencode-config/tree/main/cookbook),
@@ -182,8 +207,8 @@ bun run status --check
 Layout: `src/config.ts` (load and validate config), `src/patterns.ts` (boundaries, retired
 patterns and check engine), `src/corpus.ts` (corpus globs), `src/table.ts` (render/check/write),
 `src/spread.ts` (per-tree count), `src/datamuse.ts` (network lookup), `src/cli.ts` (commands),
-`scripts/status.ts` (generated `STATUS.md` and roadmap seal). `openspec/` holds the specs and
-archived change record; `ROADMAP.md` is hand-written intent and `STATUS.md` is generated — see
+`scripts/status.ts` (generated `STATUS.md` and roadmap seal). [`openspec/`](openspec/) holds the specs
+and archived change records; `ROADMAP.md` is hand-written intent and `STATUS.md` is generated — see
 [`AGENTS.md`](AGENTS.md).
 
 ## License
