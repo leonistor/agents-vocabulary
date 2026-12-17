@@ -21,6 +21,25 @@ When you archive a change, update that line in the same commit and regenerate `S
   `corpus` filter for `vocab spread` (it reads the whole tree and ignores `allow`), and optional
   identifier-aware scanning (`camelCase`/`snake_case`). Findings:
   `docs/research/2026-12-17-public-repo-demo.md`.
+- **Runtime portability research.** Establish what in `vocab` depends on Bun (`Bun.Glob`,
+  `bun:test`, the TypeScript entry, built-ins), what already runs on Node, Deno or another JS
+  runtime, and the smallest change or distribution that makes `vocab check`, `table` and `spread`
+  usable there, keeping them deterministic and offline. Deliverable: a short findings note with
+  options and a recommendation.
+- **Agent usage guide.** Suggest how a user adopts `vocab` with Claude Code, Codex and other
+  coding agents: cover the `AGENTS.md` vocabulary table, `vocab check` and `vocab table --check` in
+  the test suite or CI, and which agent surfaces (skill, command, MCP) are worth shipping. Keep it
+  vendor-neutral first, with per-agent setup notes. Deliverable: a recommended guide shape and what,
+  if anything, ships in the package.
+- **Datamuse alternative research.** Compare alternatives for the naming aid (`synonyms` and
+  `neighbours` currently call keyless Datamuse; the deterministic commands must stay offline):
+  keyless thesauri or dictionaries, local or bundled data, or another source — on naming-collision
+  quality, availability, licensing and setup cost — keeping the "candidate only, never evidence"
+  boundary. Deliverable: options, trade-offs and a recommendation.
+- **Skills directory submissions.** Find where a `vocab` skill could be submitted among agent skill
+  directories and registries; for each candidate assess format, review requirements, effort and
+  whether it is live today. Deliverable: a ranked shortlist with a recommended entry and a
+  submission checklist.
 
 ## Waiting on a measurement
 
