@@ -46,16 +46,18 @@ capability names, and Traefik keeps its style-guide rule that quotes the retired
   `ExcalidrawElement`, `Match::Whitelist` or `group-actions.ts` are outside `vocab check`; the
   corpus stayed prose-first and identifier-aware scanning remains a roadmap item.
 - **Guards are local for now.** `vocab` is pre-release, so each repo's `vocab-guard.sh` calls a
-  local checkout (`bun ~/work/vocab/src/cli.ts`). No repository CI was changed; servers-fleet's
-  suite test also skips when the local CLI is absent.
+  local checkout (`VOCAB_REPO`, default `~/work/vocab`). No repository CI was changed;
+  servers-fleet's suite test also skips when the local CLI is absent.
 
 ## Examples and next steps
 
 Four configs from the runs are committed as real-glossary examples:
 [`examples/twenty/`](../examples/twenty/), [`examples/yazi/`](../examples/yazi/),
-[`examples/fastapi/`](../examples/fastapi/) and [`examples/traefik/`](../examples/traefik/).
-Each has a README, `vocabulary.json`, a sample corpus under `openspec/` and the generated
-`AGENTS.md` table, and each passes `vocab check` and `vocab table --check`.
+[`examples/fastapi/`](../examples/fastapi/) and [`examples/traefik/`](../examples/traefik/),
+alongside the earlier [`examples/servers/`](../examples/servers/) and the runnable
+[`examples/demo/`](../examples/demo/) fixture. Each has a README, `vocabulary.json`, a sample
+corpus under `openspec/` and the generated `AGENTS.md` table; each README inlines the table and
+config, and each passes `vocab check` and `vocab table --check`.
 
 The demo also proved three documentation gaps that are now fixed in this repo: seeding the first
 table block (there is no `vocab init` yet), `spread` ignoring `corpus` and `allow`, and keeping the

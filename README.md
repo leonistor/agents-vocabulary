@@ -148,8 +148,8 @@ A tiny runnable fixture for the CLI: four terms (**blueprint**, **mold**, **spec
 | **view** | a mapping's renderer for one realm page | — |  |
 
 The method has also been run end to end on nine public repositories — six popular open-source
-projects plus three of Leo's public repos, each on a pushed `vocab-demo` branch with before/after
-spread and a compare link. The short write-up is [`docs/demo.md`](docs/demo.md); the complete
+projects and three of Leo's own public repos, each on a pushed `vocab-demo` branch with
+before/after spread and a compare link. The short write-up is [`docs/demo.md`](docs/demo.md); the complete
 record is [`docs/research/2026-12-17-public-repo-demo.md`](docs/research/2026-12-17-public-repo-demo.md).
 
 ## Requirements

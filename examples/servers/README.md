@@ -14,8 +14,8 @@ roles are the same.
 
 - This example: `vocabulary.json` (the five canonical terms plus representative allow entries),
   a small sample contract under `openspec/`, and the generated table in `AGENTS.md`.
-- The original project's guard carried 35 allow entries across 53 lines; this excerpt keeps a
-  representative set so the fixture stays readable.
+- The original project's guard carried 36 allow entries across 53 matching lines; this excerpt
+  keeps a representative set so the fixture stays readable.
 
 ## Vocabulary table from `AGENTS.md`
 

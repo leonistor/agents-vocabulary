@@ -278,7 +278,8 @@ These remain candidates only; none was cloned, edited or pushed for this demo:
 
 ## Docs gaps found
 
-The runs proved four documentation gaps in the method, fixed in README.md / docs/method.md:
+The runs proved three documentation gaps in the method, now fixed in README.md and
+docs/method.md, plus one tool limitation that stays on the roadmap:
 
 1. **Seeding the first table.** Every repo needed a manual first table block because
    `vocab table --write` updates an existing table and errors when none exists; the docs described
@@ -292,10 +293,11 @@ The runs proved four documentation gaps in the method, fixed in README.md / docs
 3. **The contract file carrying the table cannot be in the corpus.** The generated table names
    every retired word, so all nine configs exclude `AGENTS.md` (or `CONTRIBUTING.md`) from
    `corpus`; `vocab table --check` guards that file. Fixed: documented in README and method §6.
-4. **Whole-word matching does not see identifiers.** camelCase / snake_case names
-   (`ExcalidrawElement`, `Match::Whitelist`, `ListEntry`, `Group`/`Team`, `group-actions.ts`,
-   `Directory(UrlBuf)`) are invisible to `vocab check` unless listed explicitly in `allow` or
-   swept by hand; the roadmap's identifier-aware scanning item remains open.
+4. **Tool limitation — whole-word matching does not see identifiers.** camelCase / snake_case
+   names (`ExcalidrawElement`, `Match::Whitelist`, `ListEntry`, `Group`/`Team`,
+   `group-actions.ts`, `Directory(UrlBuf)`) are invisible to `vocab check` unless listed
+   explicitly in `allow` or swept by hand; the roadmap's identifier-aware scanning item remains
+   open.
 
 Two operational notes for future demo runs: scope `**/*.md` away from vendored skill directories
 (remindit) and translated docs (FastAPI), and remember the pre-release CLI guard only runs
