@@ -4,7 +4,7 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-18T10:55:16.234Z; regenerate with `bun run status`.
+Generated 2026-12-18T10:58:08.952Z; regenerate with `bun run status`.
 
 ## Capabilities — 7 specs, 25 requirements
 
@@ -22,10 +22,11 @@ Generated 2026-12-18T10:55:16.234Z; regenerate with `bun run status`.
 
 _None._
 
-## Shipped — 12 archives, newest first
+## Shipped — 13 archives, newest first
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
+| 2026-12-18 | `2026-12-18-separate-skills-research` | 6/6 | The roadmap asks for separate agent skills — maintenance, setup, evaluate-repo and suggestions. |
 | 2026-12-18 | `2026-12-18-runtime-portability-research` | 7/7 | Leo decided that forcing Bun on users would be a mistake. |
 | 2026-12-18 | `2026-12-18-release-0-1-1` | 7/7 | `agents-vocabulary@0.1.0` is published. |
 | 2026-12-18 | `2026-12-18-npm-release-safety` | 7/7 | Publishing is one-way: a published `name@version` can never be reused, even after unpublishing, and the tarball bytes… |
