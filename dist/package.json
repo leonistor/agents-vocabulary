@@ -9,7 +9,7 @@
     },
     "files": [
         "bin",
-        "src",
+        "dist",
         "docs",
         "README.md",
         "LICENSE"
@@ -17,6 +17,7 @@
     "scripts": {
         "test": "bun test",
         "typecheck": "tsc --noEmit",
+        "build": "tsc -p tsconfig.build.json",
         "status": "bun scripts/status.ts",
         "changelog": "bun scripts/changelog.ts",
         "release:check": "bun scripts/release.ts",
@@ -28,6 +29,6 @@
         "typescript": "7.0.2"
     },
     "engines": {
-        "bun": ">=1.2.0"
+        "node": ">=20.18.0"
     }
 }
