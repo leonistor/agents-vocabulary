@@ -4,12 +4,13 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-17T14:08:38.798Z; regenerate with `bun run status`.
+Generated 2026-12-18T05:30:38.136Z; regenerate with `bun run status`.
 
-## Capabilities — 5 specs, 17 requirements
+## Capabilities — 6 specs, 22 requirements
 
 | Spec | What it is | Requirements |
 | --- | --- | --- |
+| `changelog-guard` | Keeps `vocab`'s user-facing changelog well-formed in Keep a Changelog shape and its release headings in descending… | 5 |
 | `roadmap-status-sync` | Keeps a repository's generated status view derived from OpenSpec and its roadmap intent hand-written, so a roadmap left… | 4 |
 | `term-spread` | Measures how widely a word has spread across a repository's trees before and after a sweep, so a proposal quotes… | 3 |
 | `thesaurus-lookup` | Gives an author deciding a canonical word quick access to synonyms and semantic neighbours, so a candidate can be… | 2 |
@@ -20,10 +21,11 @@ Generated 2026-12-17T14:08:38.798Z; regenerate with `bun run status`.
 
 _None._
 
-## Shipped — 6 archives, newest first
+## Shipped — 7 archives, newest first
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
+| 2026-12-18 | `2026-12-18-changelog` | 8/8 | `vocab` is at its first public version (`0.1.0`, unreleased) and changes quickly, but nothing tells a user what changed… |
 | 2026-12-17 | `2026-12-17-public-repo-demo` | 16/16 | The method has been proven on unit tests, two adapted example glossaries and a synthetic skill eval, but never run end… |
 | 2026-12-16 | `2026-12-16-vocab-cli` | 15/15 | The vocabulary recipe has been applied twice — in `servers` (Python guard) and `siterr` (JS guard) — and both… |
 | 2026-12-16 | `2026-12-16-skill-eval` | 9/9 | The existing tests prove the CLI executes as specified, not whether the method and skill help an agent produce a *good*… |
@@ -33,4 +35,4 @@ _None._
 
 ## Validation
 
-5/5 items pass `openspec validate --all --strict` (0 failed).
+6/6 items pass `openspec validate --all --strict` (0 failed).

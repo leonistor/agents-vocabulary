@@ -1,4 +1,4 @@
-roadmap_through: 2026-12-17-public-repo-demo
+roadmap_through: 2026-12-18-changelog
 
 # Roadmap
 
