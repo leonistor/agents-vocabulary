@@ -38,9 +38,9 @@ that must pass before `npm publish`.
   but `vocab` fails when Bun is not on PATH; npm shims and Windows with a non-node shebang are an
   additional unverified risk. — <https://docs.npmjs.com/cli/v11/configuring-npm/package-json#bin>,
   <https://bun.sh/docs/pm/bunx#shebangs>
-- Bun-only is a product decision to settle **before** 0.1.0 is published. Broad npm usability needs a
-  separate change that builds JavaScript first and changes `bin` and `files`; a node shebang over
-  TypeScript source would be worse than today.
+- **Decision (2026-12-18): 0.1.0 ships Bun-only.** Leo chose to keep the Bun launcher as-is. Broad npm
+  usability would be a separate change that builds JavaScript first and changes `bin` and `files`; a
+  node shebang over TypeScript source would be worse than today.
 
 ## Before you publish
 
