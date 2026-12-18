@@ -1,6 +1,6 @@
 {
   "name": "agents-vocabulary",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "One word per concept: a deterministic vocabulary guard, table generator and naming aid",
   "license": "MIT",
   "type": "module",

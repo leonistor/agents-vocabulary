@@ -45,7 +45,7 @@ CLI explicitly:
 - uses: actions/setup-node@v4
   with:
     node-version: '20'
-- run: npm install -g agents-vocabulary@0.1.1
+- run: npm install -g agents-vocabulary@0.2.0
 - run: vocab check
 - run: vocab table --check AGENTS.md
 ```

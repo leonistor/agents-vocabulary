@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-18
+goal: Publish agents-vocabulary@0.2.0 with a Node-runnable CLI
+skip_specs: true
