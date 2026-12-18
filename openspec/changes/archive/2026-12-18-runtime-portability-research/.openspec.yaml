@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-18
+goal: A findings note with options and a recommendation for running check/table/spread without Bun
+skip_specs: true
