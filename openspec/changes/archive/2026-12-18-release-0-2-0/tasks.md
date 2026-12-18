@@ -5,4 +5,4 @@
 - [x] 1.3 Pinned reference — layer: docs. Move the CI example in `docs/agents.md` to `@0.2.0`; verify: no current-version pin still reads `0.1.1`.
 - [x] 2.1 Verification — layer: repo. Run tests, typecheck, both guards, OpenSpec validation, `npm publish --dry-run` and `bun run release:check`; verify: all exit 0 with no publish warnings.
 - [x] 2.2 Commit and tag — layer: repo. Commit on `main`, archive this change, regenerate `STATUS.md` and create annotated local tag `v0.2.0`; verify: clean tree and `bun run status --check` passes.
-- [ ] 2.3 Publish — layer: registry. Leo runs `npm publish`, verifies the registry and a scratch install, then the release log is filled and `main` is pushed with `--follow-tags`; verify: registry reports `0.2.0` and `latest`.
+- [x] 2.3 Publish — layer: registry. Leo ran `npm publish`; registry reports `0.2.0` as `latest` with `gitHead` at `587ac65`, and a scratch install ran `help`, `check` and `table` under `node` without Bun. The release log is filled; push remains with Leo.

@@ -4,7 +4,7 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-18T11:19:56.457Z; regenerate with `bun run status`.
+Generated 2026-12-18T12:38:35.410Z; regenerate with `bun run status`.
 
 ## Capabilities — 8 specs, 28 requirements
 
@@ -30,7 +30,7 @@ _None._
 | 2026-12-18 | `2026-12-18-separate-skills-research` | 6/6 | The roadmap asks for separate agent skills — maintenance, setup, evaluate-repo and suggestions. |
 | 2026-12-18 | `2026-12-18-runtime-portability-research` | 7/7 | Leo decided that forcing Bun on users would be a mistake. |
 | 2026-12-18 | `2026-12-18-runtime-portability` | 7/7 | Leo decided that forcing Bun on users would be a mistake. |
-| 2026-12-18 | `2026-12-18-release-0-2-0` | 5/6 | The portability implementation is committed: the published CLI runs on Node ≥ 20.18 without Bun, with a committed JS… |
+| 2026-12-18 | `2026-12-18-release-0-2-0` | 6/6 | The portability implementation is committed: the published CLI runs on Node ≥ 20.18 without Bun, with a committed JS… |
 | 2026-12-18 | `2026-12-18-release-0-1-1` | 7/7 | `agents-vocabulary@0.1.0` is published. |
 | 2026-12-18 | `2026-12-18-npm-release-safety` | 7/7 | Publishing is one-way: a published `name@version` can never be reused, even after unpublishing, and the tarball bytes… |
 | 2026-12-18 | `2026-12-18-first-release` | 7/7 | Leo asked for the first release. |

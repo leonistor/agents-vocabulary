@@ -11,17 +11,10 @@ When you archive a change, update that line in the same commit and regenerate `S
 
 ## Next
 
-- **Runtime portability (first).** Do not force Bun on users: 0.1.1 is Bun-only, but the next release
-  must not require it. Establish what depends on Bun (`Bun.Glob`, `bun:test`, the TypeScript entry,
-  the `#!/usr/bin/env bun` bin), what already runs on Node, Deno or another JS runtime, and the
-  smallest change or distribution that makes `check`, `table` and `spread` usable without Bun,
-  keeping them deterministic and offline. Deliverable: a findings note with options and a
-  recommendation; implementation waits for Leo's pick.
-- **Separate agent skills (second).** Split agent support into distinct skills: *maintenance* (keeping
-  config, generated table and gate healthy), *setup* (adopting `vocab` in a repo), *evaluate-repo*
-  (measuring a repo's vocabulary before and after a sweep) and *suggestions* (naming candidates and
-  collision checks). Deliverable: a recommended skill set with boundaries and install paths, and
-  what, if anything, ships in the package; naming-aid output stays a candidate, never a gate input.
+- **Build `vocab-maintenance` skill.** The four-skill split is researched
+  (`docs/research/2026-12-18-separate-skills.md`); implement the maintenance skill first from that
+  recommendation, then re-test it read-only on `servers` and `siterr`. No runtime dependency and no
+  npm distribution yet; naming-aid output stays a candidate, never a gate input.
 - **Skill-eval follow-up.** Refine the author fixture/rubric so kept senses (`bed`, `account`) are
   scored correctly, strengthen the skill wording for allow entries, make the migrate task harder,
   and decide whether Kimi joins at a longer timeout or a faster model replaces it — then rerun
