@@ -4,15 +4,16 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-18T10:58:08.952Z; regenerate with `bun run status`.
+Generated 2026-12-18T11:09:41.944Z; regenerate with `bun run status`.
 
-## Capabilities — 7 specs, 25 requirements
+## Capabilities — 8 specs, 28 requirements
 
 | Spec | What it is | Requirements |
 | --- | --- | --- |
 | `changelog-guard` | Keeps `vocab`'s user-facing changelog well-formed in Keep a Changelog shape and its release headings in descending… | 5 |
 | `release-guard` | Keep the first and later npm releases of `agents-vocabulary` safe to prepare by checking repository state, the exact… | 3 |
 | `roadmap-status-sync` | Keeps a repository's generated status view derived from OpenSpec and its roadmap intent hand-written, so a roadmap left… | 4 |
+| `runtime-portability` | Let users run the published CLI on Node without installing Bun, while keeping the deterministic commands offline and the… | 3 |
 | `term-spread` | Measures how widely a word has spread across a repository's trees before and after a sweep, so a proposal quotes… | 3 |
 | `thesaurus-lookup` | Gives an author deciding a canonical word quick access to synonyms and semantic neighbours, so a candidate can be… | 2 |
 | `vocabulary-gate` | Keeps a project's retired words out of its contract corpus: one config declares the canonical terms, the words they… | 5 |
@@ -22,12 +23,13 @@ Generated 2026-12-18T10:58:08.952Z; regenerate with `bun run status`.
 
 _None._
 
-## Shipped — 13 archives, newest first
+## Shipped — 14 archives, newest first
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
 | 2026-12-18 | `2026-12-18-separate-skills-research` | 6/6 | The roadmap asks for separate agent skills — maintenance, setup, evaluate-repo and suggestions. |
 | 2026-12-18 | `2026-12-18-runtime-portability-research` | 7/7 | Leo decided that forcing Bun on users would be a mistake. |
+| 2026-12-18 | `2026-12-18-runtime-portability` | 7/7 | Leo decided that forcing Bun on users would be a mistake. |
 | 2026-12-18 | `2026-12-18-release-0-1-1` | 7/7 | `agents-vocabulary@0.1.0` is published. |
 | 2026-12-18 | `2026-12-18-npm-release-safety` | 7/7 | Publishing is one-way: a published `name@version` can never be reused, even after unpublishing, and the tarball bytes… |
 | 2026-12-18 | `2026-12-18-first-release` | 7/7 | Leo asked for the first release. |
@@ -42,4 +44,4 @@ _None._
 
 ## Validation
 
-7/7 items pass `openspec validate --all --strict` (0 failed).
+8/8 items pass `openspec validate --all --strict` (0 failed).

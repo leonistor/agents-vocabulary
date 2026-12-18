@@ -1,6 +1,6 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
 import { randomBytes } from "node:crypto";
-import { readFile, rename, unlink, writeFile } from "node:fs/promises";
+import { access, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { loadConfig, VocabError } from "./config.ts";
 import { readCorpus } from "./corpus.ts";
@@ -224,7 +224,11 @@ async function runSpread(words: string[], flags: Flags): Promise<number> {
   let root = process.cwd();
   let exclude: string[] = [];
   const configInput = flags.config ?? DEFAULT_CONFIG;
-  if (flags.config || (await Bun.file(resolve(process.cwd(), configInput)).exists())) {
+  const hasConfig = await access(resolve(process.cwd(), configInput)).then(
+    () => true,
+    () => false,
+  );
+  if (flags.config || hasConfig) {
     const config = await loadConfig(configInput);
     root = config.root;
     exclude = config.exclude;

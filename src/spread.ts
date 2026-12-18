@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { VocabError } from "./config.ts";
+import { globToRegExp } from "./glob.ts";
 import { boundedSource, phraseSource } from "./patterns.ts";
 
 const DEFAULT_SKIP = new Set([".git", "node_modules", "dist", "build", ".cache", ".next", ".astro", "coverage"]);
@@ -10,7 +11,7 @@ export type SpreadResult = { word: string; groups: Record<string, number>; total
 type FileRecord = { path: string; text: string };
 
 async function readTree(root: string, exclude: string[]): Promise<FileRecord[]> {
-  const excluded = exclude.map((pattern) => new Bun.Glob(pattern));
+  const excluded = exclude.map(globToRegExp);
   const files: FileRecord[] = [];
 
   async function visit(dir: string, relDir: string): Promise<void> {
@@ -21,7 +22,7 @@ async function readTree(root: string, exclude: string[]): Promise<FileRecord[]> 
         await visit(join(dir, entry.name), relDir ? `${relDir}/${entry.name}` : entry.name);
       } else if (entry.isFile()) {
         const path = relDir ? `${relDir}/${entry.name}` : entry.name;
-        if (excluded.some((glob) => glob.match(path))) continue;
+        if (excluded.some((glob) => glob.test(path))) continue;
         const buffer = await readFile(join(dir, entry.name));
         if (buffer.includes(0)) continue;
         let text: string;

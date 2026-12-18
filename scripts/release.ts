@@ -3,7 +3,7 @@
  * It never publishes and never edits package.json. Exit codes: 0 clean, 1 findings, 2 unexpected error.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import packageJson from "../package.json" with { type: "json" };
@@ -24,14 +24,16 @@ export const EXPECTED_FILES = [
   "docs/research/2026-12-17-public-repo-demo.md",
   "docs/research/2026-12-18-runtime-portability.md",
   "docs/research/2026-12-18-separate-skills.md",
+  "dist/package.json",
+  "dist/src/cli.js",
+  "dist/src/config.js",
+  "dist/src/corpus.js",
+  "dist/src/datamuse.js",
+  "dist/src/glob.js",
+  "dist/src/patterns.js",
+  "dist/src/spread.js",
+  "dist/src/table.js",
   "package.json",
-  "src/cli.ts",
-  "src/config.ts",
-  "src/corpus.ts",
-  "src/datamuse.ts",
-  "src/patterns.ts",
-  "src/spread.ts",
-  "src/table.ts",
 ];
 
 export function parsePackFiles(stdout: string): string[] {
@@ -54,8 +56,39 @@ export function manifestFindings(pkg: typeof packageJson, binSource: string): st
   if (pkg.name !== "agents-vocabulary") findings.push(`package name is ${pkg.name}`);
   if (!/^\d+\.\d+\.\d+$/.test(pkg.version)) findings.push(`invalid version ${pkg.version}`);
   if (pkg.bin.vocab !== "bin/vocab.js") findings.push(`bin.vocab must be "bin/vocab.js", got ${JSON.stringify(pkg.bin.vocab)}`);
-  if (!pkg.files.includes("bin") || !pkg.files.includes("src")) findings.push("files must include bin and src");
-  if (binSource.split(/\r?\n/)[0] !== "#!/usr/bin/env bun") findings.push("bin/vocab.js must start with #!/usr/bin/env bun");
+  if (!pkg.files.includes("bin") || !pkg.files.includes("dist")) findings.push("files must include bin and dist");
+  if (binSource.split(/\r?\n/)[0] !== "#!/usr/bin/env node") findings.push("bin/vocab.js must start with #!/usr/bin/env node");
+  const engines = pkg.engines as Record<string, string>;
+  if (engines.node !== ">=20.18.0") findings.push(`engines.node must be >=20.18.0, got ${JSON.stringify(engines.node)}`);
+  if (engines.bun) findings.push("engines.bun must not pin users to Bun");
+  return findings;
+}
+
+function listFiles(dir: string, base = dir): string[] {
+  const files: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...listFiles(full, base));
+    else if (entry.isFile()) files.push(full.slice(base.length + 1).split("\\").join("/"));
+  }
+  return files.sort();
+}
+
+/** Compare a fresh build with the committed dist so a stale or missing artifact cannot ship. */
+export function buildFindings(generated: string, committed: string): string[] {
+  const fresh = listFiles(generated);
+  const shipped = listFiles(committed);
+  const findings: string[] = [];
+  for (const path of fresh) if (!shipped.includes(path)) findings.push(`unexpected build file: ${path}`);
+  for (const path of shipped) {
+    if (!fresh.includes(path)) {
+      findings.push(`missing build file: ${path}`);
+      continue;
+    }
+    if (readFileSync(join(generated, path), "utf8") !== readFileSync(join(committed, path), "utf8")) {
+      findings.push(`stale build file: ${path}`);
+    }
+  }
   return findings;
 }
 
@@ -85,6 +118,20 @@ export function main(): number {
   const manifest = manifestFindings(packageJson, binSource);
   for (const finding of manifest) report("manifest", false, finding);
   if (manifest.length === 0) report("manifest", true);
+
+  const buildDir = mkdtempSync(join(tmpdir(), "vocab-build-"));
+  try {
+    const build = run(["bun", "run", "build", "--", "--outDir", buildDir]);
+    if (build.code !== 0) {
+      report("build", false, (build.err || build.out).trim().split("\n").slice(-3).join(" "));
+    } else {
+      const defects = buildFindings(buildDir, join(ROOT, "dist"));
+      for (const defect of defects) report("build", false, defect);
+      if (defects.length === 0) report("build", true);
+    }
+  } finally {
+    rmSync(buildDir, { recursive: true, force: true });
+  }
 
   const changelog = changelogFindings(readFileSync(join(ROOT, "CHANGELOG.md"), "utf8"), packageJson.version);
   for (const finding of changelog) report("changelog", false, finding);
@@ -130,8 +177,13 @@ export function main(): number {
       if (install.code === 0) {
         const bin = join(prefix, "node_modules", ".bin", "vocab");
         const smoke = run([bin, "help"], temp);
-        const ok = smoke.code === 0 && smoke.out.includes("vocab check");
-        report("installed vocab help", ok, ok ? "" : (smoke.err || smoke.out).trim().split("\n").slice(-3).join(" "));
+        const nodeSmoke = run(["node", bin, "help"], temp);
+        const ok = smoke.code === 0 && nodeSmoke.code === 0 && smoke.out.includes("vocab check");
+        report(
+          "installed vocab help under node",
+          ok,
+          ok ? "" : (nodeSmoke.err || nodeSmoke.out || smoke.err || smoke.out).trim().split("\n").slice(-3).join(" "),
+        );
       }
     }
   } finally {
@@ -150,7 +202,7 @@ export function main(): number {
   console.log("  npm publish                                # sets `latest` by default");
   console.log("  git push origin main --follow-tags");
   console.log("  npm view agents-vocabulary@" + packageJson.version + " bin");
-  console.log("Bun must be on PATH; npm does not warn about engines.bun. See docs/release.md.");
+  console.log("Node >=20.18 is required; the bin uses #!/usr/bin/env node. See docs/release.md.");
   return 0;
 }
 

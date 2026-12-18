@@ -156,31 +156,32 @@ record is [`docs/research/2026-12-17-public-repo-demo.md`](docs/research/2026-12
 
 ## Requirements
 
-- [Bun](https://bun.sh) ≥ 1.2 (`Bun.Glob`, built-in `fetch`, `bun:test`).
-- No runtime dependencies. `typescript` and `@types/bun` are dev dependencies for typechecking.
+- [Node](https://nodejs.org) ≥ 20.18 for the published CLI. Bun is only a development tool
+  (`bun:test`, `bun run`), not a requirement for users.
+- No runtime dependencies. `typescript` and `@types/bun` are dev dependencies; the published JS is
+  built from `src/` with `bun run build`.
 
 ## Install
 
 From npm (the CLI command stays `vocab`):
 
 ```sh
-bun add -g agents-vocabulary
+npm install -g agents-vocabulary
 vocab check
 ```
-
-Bun must be on PATH: npm does not warn about `engines.bun`, so `npm install -g agents-vocabulary`
-can succeed and leave `vocab` unusable. See [`docs/release.md`](docs/release.md).
 
 From this repository:
 
 ```sh
 bun install
-bun link          # optional: puts `vocab` on PATH
-bun run src/cli.ts <command>
+bun run build     # regenerate dist/ from src/
+bun run vocab <command>
 ```
 
-The package is published as `agents-vocabulary` (a Bun package, `bun pm pack`). The hand-written
-guards in the two source projects (`servers`, `siterr`) were migrated to it on 2026-12-18.
+The package is published as `agents-vocabulary` with a `node` shebang and compiled JS in `dist/`.
+Versions up to 0.1.1 were Bun-only and are immutable; see [`docs/release.md`](docs/release.md).
+The hand-written guards in the two source projects (`servers`, `siterr`) were migrated to it on
+2026-12-18.
 
 ## Config: `vocabulary.json`
 

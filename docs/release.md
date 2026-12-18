@@ -28,19 +28,21 @@ that must pass before `npm publish`.
    afterwards it needs no dependents, fewer than 300 downloads in the last week and a single owner.
    — <https://docs.npmjs.com/policies/unpublish>, <https://docs.npmjs.com/cli/v11/commands/npm-unpublish>
 
-## This package is Bun-only
+## Runtime requirement
 
-- npm's `engines` documentation covers `node` and `npm`; `engines.bun` is advisory only and gives an
-  npm user no install-time warning. Bun does not check `engines` on install either. —
-  <https://docs.npmjs.com/cli/v11/configuring-npm/package-json#engines>, <https://bun.sh/docs/pm/cli/install>
-- npm's `bin` documentation expects `#!/usr/bin/env node`. `bin/vocab.js` uses `#!/usr/bin/env bun`
-  because it imports TypeScript that Node cannot run. `npm install -g agents-vocabulary` succeeds,
-  but `vocab` fails when Bun is not on PATH; npm shims and Windows with a non-node shebang are an
-  additional unverified risk. — <https://docs.npmjs.com/cli/v11/configuring-npm/package-json#bin>,
-  <https://bun.sh/docs/pm/bunx#shebangs>
-- **Decision (2026-12-18): 0.1.0/0.1.1 ship Bun-only.** Leo chose to keep the Bun launcher as-is for
-  those published versions. That stance is now reversed for future releases: forcing Bun on users
-  would be a mistake, and runtime portability is the first roadmap item. 0.1.1 is immutable.
+- **Decision (2026-12-18): 0.1.0/0.1.1 ship Bun-only.** Those versions are published and immutable;
+  their bin uses `#!/usr/bin/env bun` and npm's advisory `engines.bun` gave no install-time warning.
+- **From 0.2.0 the CLI runs on Node ≥ 20.18 without Bun.** `bin/vocab.js` has a `node` shebang and
+  imports compiled JS from `dist/`; `engines.bun` is gone. The build is `bun run build`
+  (`tsc -p tsconfig.build.json` with `rewriteRelativeImportExtensions`), and `dist/` is committed so
+  the release gate can prove it is current. Bun remains a development tool only.
+- Native TypeScript is not a distribution option: Node and Deno refuse to strip types from files
+  under `node_modules` (`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`). Evidence and the option
+  comparison are in `docs/research/2026-12-18-runtime-portability.md`. npm's `bin` documentation
+  expects a `node` shebang; `engines` is advisory. —
+  <https://docs.npmjs.com/cli/v11/configuring-npm/package-json#bin>,
+  <https://docs.npmjs.com/cli/v11/configuring-npm/package-json#engines>,
+  <https://nodejs.org/api/typescript.html>
 
 ## Before you publish
 
@@ -59,7 +61,8 @@ git push origin main --follow-tags
 ```
 
 - Decide the version and tag before publishing: `npm publish --tag <name>` for a prerelease instead
-  of `latest`. 2FA/OTP is prompted at publish time when enabled.
+  of `latest`. 2FA/OTP is prompted at publish time when enabled. From 0.2.0 the published CLI needs
+  Node ≥ 20.18; `bun run release:check` verifies the installed bin under `node`.
 - Verify afterwards with `npm view agents-vocabulary@<version> bin` and a scratch install.
 - `--dry-run` protects `pack` and `publish` only; it is not honored by `dist-tag`, `owner` or other
   network commands. Never rehearse a recovery command with `--dry-run`. —

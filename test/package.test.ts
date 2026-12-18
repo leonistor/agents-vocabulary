@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync, statSync, symlinkSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import packageJson from "../package.json" with { type: "json" };
@@ -13,8 +13,12 @@ afterAll(() => rmSync(temp, { recursive: true, force: true }));
 describe("package bin", () => {
   test("points npm at a published executable JavaScript launcher", () => {
     expect(packageJson.bin.vocab).toMatch(/^bin\/.*\.js$/);
+    const source = readFileSync(BIN, "utf8");
     expect(packageJson.files).toContain("bin");
-    expect(readFileSync(BIN, "utf8").startsWith("#!")).toBe(true);
+    expect(packageJson.files).toContain("dist");
+    expect(source.startsWith("#!/usr/bin/env node\n")).toBe(true);
+    expect(source).toContain("../dist/src/cli.js");
+    expect(existsSync(join(ROOT, "dist", "src", "cli.js"))).toBe(true);
     expect(statSync(BIN).mode & 0o111).not.toBe(0);
   });
 

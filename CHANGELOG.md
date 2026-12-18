@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The published CLI runs on Node ≥ 20.18 without Bun: the bin uses a `node` shebang and imports compiled JS from `dist/`, while `check`, `table` and `spread` stay offline and deterministic. Versions 0.1.x remain Bun-only and immutable.
+- `bun run release:check` now verifies the committed build is current and runs the installed `vocab help` under `node`, so a Bun-only shebang or stale artifact cannot ship.
+
 ## [0.1.1] - 2026-12-18
 
 ### Added

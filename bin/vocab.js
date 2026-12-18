@@ -1,5 +1,5 @@
-#!/usr/bin/env bun
-// npm strips `.ts` files from `bin`; this launcher keeps `vocab` on PATH.
-import { run } from "../src/cli.ts";
+#!/usr/bin/env node
+// npm strips `.ts` files from `bin`; this launcher points at the compiled JS entry.
+import { run } from "../dist/src/cli.js";
 
 run().then((code) => process.exit(code));

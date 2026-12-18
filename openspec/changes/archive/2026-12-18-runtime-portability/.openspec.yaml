@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-18
+goal: Ship a node-shebang bin importing compiled JS, with a release gate that
+  proves it

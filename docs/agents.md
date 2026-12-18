@@ -38,13 +38,14 @@ Local script (npm/Bun project):
 { "scripts": { "vocab:check": "vocab check && vocab table --check AGENTS.md" } }
 ```
 
-Minimal GitHub Actions job — `vocab` needs Bun on PATH, so install Bun and the CLI explicitly;
-`npm install -g` can succeed without Bun and leave the command unusable:
+Minimal GitHub Actions job — the published CLI needs Node ≥ 20.18, so set up Node and install the
+CLI explicitly:
 
 ```yaml
-- uses: oven-sh/setup-bun@v2
-- run: bun install --frozen-lockfile
-- run: bun add -g agents-vocabulary@0.1.1
+- uses: actions/setup-node@v4
+  with:
+    node-version: '20'
+- run: npm install -g agents-vocabulary@0.1.1
 - run: vocab check
 - run: vocab table --check AGENTS.md
 ```
@@ -85,5 +86,5 @@ SDK would add a runtime dependency, and the naming aid's boundary is already rec
   match is a failure, not a pass.
 - **Empty corpus:** a glob that matches no files fails the check.
 - **First table:** `--write` errors when no vocabulary table exists; paste `vocab table` once.
-- **`vocab: command not found` after `npm install -g`:** Bun is missing from PATH; npm does not warn
-  about `engines.bun`.
+- **`vocab: command not found` after `npm install -g`:** check `node --version` (≥ 20.18 required)
+  and that npm's global bin directory is on PATH.
