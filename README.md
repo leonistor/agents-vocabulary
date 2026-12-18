@@ -1,5 +1,7 @@
 # agents-vocabulary
 
+> "The limits of my language mean the limits of my world." — Ludwig Wittgenstein, Tractatus Logico-Philosophicus (Proposition 5.6, 1921/1922)
+
 **One word per concept, kept true.**
 
 `agents-vocabulary` is a small, deterministic CLI and a method for **vocabulary standardisation**.

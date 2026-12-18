@@ -53,14 +53,14 @@ These steps need a person and are printed by the gate rather than run by it:
 ```sh
 npm login                                  # or: bunx npm login
 npm whoami
-npm view agents-vocabulary versions --json # E404 means a first publish
+npm view agents-vocabulary versions --json # list published versions
 npm publish                                # sets `latest`; unscoped packages are public
 git push origin main --follow-tags
 ```
 
 - Decide the version and tag before publishing: `npm publish --tag <name>` for a prerelease instead
   of `latest`. 2FA/OTP is prompted at publish time when enabled.
-- Verify afterwards with `npm view agents-vocabulary@0.1.0 bin` and a scratch install.
+- Verify afterwards with `npm view agents-vocabulary@<version> bin` and a scratch install.
 - `--dry-run` protects `pack` and `publish` only; it is not honored by `dist-tag`, `owner` or other
   network commands. Never rehearse a recovery command with `--dry-run`. —
   <https://docs.npmjs.com/cli/v11/using-npm/config#dry-run>

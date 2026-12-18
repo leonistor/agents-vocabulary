@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-18
+goal: Publish agents-vocabulary@0.1.1 with the README epigraph and agent/release docs
+skip_specs: true

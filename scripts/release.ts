@@ -144,7 +144,7 @@ export function main(): number {
   console.log("\nrelease:check passed. Human steps remain (printed, not run):");
   console.log("  npm login                                  # or: bunx npm login");
   console.log("  npm whoami");
-  console.log("  npm view agents-vocabulary versions --json # E404 means first publish");
+  console.log("  npm view agents-vocabulary versions --json # list published versions");
   console.log("  npm publish                                # sets `latest` by default");
   console.log("  git push origin main --follow-tags");
   console.log("  npm view agents-vocabulary@" + packageJson.version + " bin");

@@ -44,7 +44,7 @@ Minimal GitHub Actions job — `vocab` needs Bun on PATH, so install Bun and the
 ```yaml
 - uses: oven-sh/setup-bun@v2
 - run: bun install --frozen-lockfile
-- run: bun add -g agents-vocabulary@0.1.0
+- run: bun add -g agents-vocabulary@0.1.1
 - run: vocab check
 - run: vocab table --check AGENTS.md
 ```
