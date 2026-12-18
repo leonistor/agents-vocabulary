@@ -26,11 +26,6 @@ When you archive a change, update that line in the same commit and regenerate `S
   runtime, and the smallest change or distribution that makes `vocab check`, `table` and `spread`
   usable there, keeping them deterministic and offline. Deliverable: a short findings note with
   options and a recommendation.
-- **Agent usage guide.** Suggest how a user adopts `vocab` with Claude Code, Codex and other
-  coding agents: cover the `AGENTS.md` vocabulary table, `vocab check` and `vocab table --check` in
-  the test suite or CI, and which agent surfaces (skill, command, MCP) are worth shipping. Keep it
-  vendor-neutral first, with per-agent setup notes. Deliverable: a recommended guide shape and what,
-  if anything, ships in the package.
 - **Datamuse alternative research.** Compare alternatives for the naming aid (`synonyms` and
   `neighbours` currently call keyless Datamuse; the deterministic commands must stay offline):
   keyless thesauri or dictionaries, local or bundled data, or another source — on naming-collision
@@ -40,6 +35,11 @@ When you archive a change, update that line in the same commit and regenerate `S
   directories and registries; for each candidate assess format, review requirements, effort and
   whether it is live today. Deliverable: a ranked shortlist with a recommended entry and a
   submission checklist.
+- **Separate agent skills.** Split agent support into distinct skills: *maintenance* (keeping config,
+  generated table and gate healthy), *setup* (adopting `vocab` in a repo), *evaluate-repo* (measuring
+  a repo's vocabulary before and after a sweep) and *suggestions* (naming candidates and collision
+  checks). Deliverable: a recommended skill set with boundaries and install paths, and what, if
+  anything, ships in the package; naming-aid output stays a candidate, never a gate input.
 
 ## Waiting on a measurement
 
