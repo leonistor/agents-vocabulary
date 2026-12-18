@@ -4,7 +4,7 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-18T09:28:07.704Z; regenerate with `bun run status`.
+Generated 2026-12-18T09:33:50.754Z; regenerate with `bun run status`.
 
 ## Capabilities — 7 specs, 25 requirements
 
@@ -26,7 +26,7 @@ _None._
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
-| 2026-12-18 | `2026-12-18-release-0-1-1` | 6/7 | `agents-vocabulary@0.1.0` is published. |
+| 2026-12-18 | `2026-12-18-release-0-1-1` | 7/7 | `agents-vocabulary@0.1.0` is published. |
 | 2026-12-18 | `2026-12-18-npm-release-safety` | 7/7 | Publishing is one-way: a published `name@version` can never be reused, even after unpublishing, and the tarball bytes… |
 | 2026-12-18 | `2026-12-18-first-release` | 7/7 | Leo asked for the first release. |
 | 2026-12-18 | `2026-12-18-changelog` | 8/8 | `vocab` is at its first public version (`0.1.0`, unreleased) and changes quickly, but nothing tells a user what changed… |

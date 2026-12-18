@@ -70,6 +70,10 @@ git push origin main --follow-tags
 
 ## Release log
 
+- **0.1.1 — 2026-12-18**: published to npm as `agents-vocabulary@0.1.1`; git tag `v0.1.1` at
+  `84d8a9d`; integrity
+  `sha512-pHEXV/NvxhG3S07/IhU67OLo5ya09nbuJaEfEYj9kssckz7G06i7LezHXyu81qyT3pgs0uNxpMdHIkdEpvIrkg==`.
+  Verified by installing the published tarball and running `vocab help`.
 - **0.1.0 — 2026-12-18**: first publish to npm as `agents-vocabulary@0.1.0` with the `latest` tag; git
   tag `v0.1.0` at `2a9f184`; integrity
   `sha512-naLpLx4FZ7848mv0BaplsDDKHoHvlwEOeODaawxMXcj2RtIJNqSUHninXRBnsocG14UiTiJyrF0aPppbOuAZjg==`.
