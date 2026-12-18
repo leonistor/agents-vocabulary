@@ -16,6 +16,7 @@ export const EXPECTED_FILES = [
   "LICENSE",
   "README.md",
   "bin/vocab.js",
+  "docs/agents.md",
   "docs/demo.md",
   "docs/method.md",
   "docs/release.md",

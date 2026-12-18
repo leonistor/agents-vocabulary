@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-18
+goal: Ship docs/agents.md with the package so agents can load the table and enforce the gate
+skip_specs: true

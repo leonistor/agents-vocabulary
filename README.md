@@ -178,7 +178,7 @@ bun run src/cli.ts <command>
 ```
 
 The package is published as `agents-vocabulary` (a Bun package, `bun pm pack`). The hand-written
-guards in the two source projects remain the documented post-release migration.
+guards in the two source projects (`servers`, `siterr`) were migrated to it on 2026-12-18.
 
 ## Config: `vocabulary.json`
 
@@ -266,6 +266,7 @@ vocab table --check AGENTS.md
 `vocab table --write AGENTS.md` updates the table after a config change; it errors when no table
 exists, so on the first run paste the output of `vocab table` under `## Vocabulary` and then let
 `--write` maintain it. Both commands are offline and deterministic — put them in CI on every change.
+For agent-specific setup (Claude Code, Codex, OpenCode) see [`docs/agents.md`](docs/agents.md).
 
 ## Changelog
 

@@ -14,8 +14,8 @@ context: |
   - `~/work/vocab` is the repo: Bun/TS CLI `vocab` (`check`, `table`, `spread`, `synonyms`) plus
     the method docs; zero runtime dependencies, dev deps only for `@types/bun` and `typescript`;
   - synonyms/neighbours come from keyless Datamuse behind the CLI and a skill, not an MCP server;
-  - the existing hand-written guards stay where they are until vocab is released; each gets a note
-    asking to migrate after release.
+  - the two hand-written guards (`servers`, `siterr`) were migrated to the published CLI on
+    2026-12-18; the nine public-repo demo guards still use a local checkout on purpose.
 
   The method lives in `docs/method.md`; the CLI is described in `README.md`. `vocab check`,
   `vocab table` and `vocab spread` are deterministic and offline; only `synonyms` and

@@ -45,9 +45,10 @@ capability names, and Traefik keeps its style-guide rule that quotes the retired
 - **Whole-word matching does not see identifiers.** camelCase and snake_case names such as
   `ExcalidrawElement`, `Match::Whitelist` or `group-actions.ts` are outside `vocab check`; the
   corpus stayed prose-first and identifier-aware scanning remains a roadmap item.
-- **Guards are local for now.** `vocab` is pre-release, so each repo's `vocab-guard.sh` calls a
-  local checkout (`VOCAB_REPO`, default `~/work/vocab`). No repository CI was changed;
-  servers-fleet's suite test also skips when the local CLI is absent.
+- **Demo guards still use a local checkout.** Each repo's `vocab-guard.sh` calls `VOCAB_REPO`
+  (default `~/work/vocab`); no repository CI was changed, and servers-fleet's suite test skips when
+  the local CLI is absent. The two source projects (`servers`, `siterr`) moved to the published CLI
+  on 2026-12-18.
 
 ## Examples and next steps
 

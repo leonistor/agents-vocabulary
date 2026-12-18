@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `docs/agents.md`: a vendor-neutral setup guide for adopting `vocab` with Claude Code, Codex and OpenCode, with an `AGENTS.md` snippet, CI guard and troubleshooting notes.
 - `bun run release:check`: a fail-closed local gate over the working tree, version tag, changelog, exact tarball file list and an installed `vocab help` smoke test. It never publishes or edits `package.json`.
 - `docs/release.md`: what npm publishes permanently, the recovery ladder, the Bun-only caveat and the human steps before `npm publish`, with primary-source links.
 
