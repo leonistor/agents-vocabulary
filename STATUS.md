@@ -4,7 +4,7 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-18T07:22:15.337Z; regenerate with `bun run status`.
+Generated 2026-12-18T08:50:06.834Z; regenerate with `bun run status`.
 
 ## Capabilities — 7 specs, 25 requirements
 
@@ -22,13 +22,14 @@ Generated 2026-12-18T07:22:15.337Z; regenerate with `bun run status`.
 
 _None._
 
-## Shipped — 9 archives, newest first
+## Shipped — 10 archives, newest first
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
 | 2026-12-18 | `2026-12-18-npm-release-safety` | 7/7 | Publishing is one-way: a published `name@version` can never be reused, even after unpublishing, and the tarball bytes… |
 | 2026-12-18 | `2026-12-18-first-release` | 7/7 | Leo asked for the first release. |
 | 2026-12-18 | `2026-12-18-changelog` | 8/8 | `vocab` is at its first public version (`0.1.0`, unreleased) and changes quickly, but nothing tells a user what changed… |
+| 2026-12-18 | `2026-12-18-agent-usage-guide` | 5/6 | The roadmap asks for a vendor-neutral adoption guide: how a user puts the generated vocabulary table where an agent… |
 | 2026-12-17 | `2026-12-17-public-repo-demo` | 16/16 | The method has been proven on unit tests, two adapted example glossaries and a synthetic skill eval, but never run end… |
 | 2026-12-16 | `2026-12-16-vocab-cli` | 15/15 | The vocabulary recipe has been applied twice — in `servers` (Python guard) and `siterr` (JS guard) — and both… |
 | 2026-12-16 | `2026-12-16-skill-eval` | 9/9 | The existing tests prove the CLI executes as specified, not whether the method and skill help an agent produce a *good*… |
