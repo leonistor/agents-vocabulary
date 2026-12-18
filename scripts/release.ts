@@ -22,6 +22,8 @@ export const EXPECTED_FILES = [
   "docs/release.md",
   "docs/research/2026-12-16-skill-eval.md",
   "docs/research/2026-12-17-public-repo-demo.md",
+  "docs/research/2026-12-18-runtime-portability.md",
+  "docs/research/2026-12-18-separate-skills.md",
   "package.json",
   "src/cli.ts",
   "src/config.ts",
