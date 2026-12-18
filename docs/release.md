@@ -67,3 +67,10 @@ git push origin main --follow-tags
 - `npm publish --provenance` needs npm ≥ 9.5 and a supported CI runner; `bun publish` cannot emit
   provenance at all. — <https://docs.npmjs.com/generating-provenance-statements>,
   <https://bun.sh/docs/pm/cli/publish>
+
+## Release log
+
+- **0.1.0 — 2026-12-18**: first publish to npm as `agents-vocabulary@0.1.0` with the `latest` tag; git
+  tag `v0.1.0` at `2a9f184`; integrity
+  `sha512-naLpLx4FZ7848mv0BaplsDDKHoHvlwEOeODaawxMXcj2RtIJNqSUHninXRBnsocG14UiTiJyrF0aPppbOuAZjg==`.
+  Verified by installing from the registry and running `vocab help`.
