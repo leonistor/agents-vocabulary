@@ -166,6 +166,9 @@ bun add -g agents-vocabulary
 vocab check
 ```
 
+Bun must be on PATH: npm does not warn about `engines.bun`, so `npm install -g agents-vocabulary`
+can succeed and leave `vocab` unusable. See [`docs/release.md`](docs/release.md).
+
 From this repository:
 
 ```sh
@@ -272,7 +275,8 @@ user-facing effect updates `[Unreleased]` in the same commit; refactors, tests, 
 edits stay out. `bun run changelog --check` validates the file's shape and runs in the pre-commit
 hook and CI. To cut a release, retitle `[Unreleased]` as `## [x.y.z] - YYYY-MM-DD`, add a fresh
 `[Unreleased]` section, and set `package.json`'s version to match; drafting release notes from
-commit history uses the project `changelog-generator` skill.
+commit history uses the project `changelog-generator` skill. Publishing is irreversible — read
+[`docs/release.md`](docs/release.md) and run `bun run release:check` first.
 
 ## Development
 

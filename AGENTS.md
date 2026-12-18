@@ -36,6 +36,8 @@ Read both before changing behaviour.
   version.
 - **The method docs match the CLI.** `docs/method.md` is the recipe readers follow; when a command or
   flag changes, update it and `README.md` in the same change.
+- **Publishing is one-way.** Read `docs/release.md` and run `bun run release:check` before `npm publish`;
+  the published version and tarball bytes cannot be replaced.
 
 ## Commands
 

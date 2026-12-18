@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-18
+goal: Make the first and later npm releases safe to prepare and review before
+  publishing

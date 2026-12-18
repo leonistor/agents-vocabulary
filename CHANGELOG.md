@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `bun run release:check`: a fail-closed local gate over the working tree, version tag, changelog, exact tarball file list and an installed `vocab help` smoke test. It never publishes or edits `package.json`.
+- `docs/release.md`: what npm publishes permanently, the recovery ladder, the Bun-only caveat and the human steps before `npm publish`, with primary-source links.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added
