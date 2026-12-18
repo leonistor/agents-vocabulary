@@ -537,7 +537,7 @@ function formatUsd(value: number): string {
 
 function renderReport(records: ResultRecord[], modelLabels: Record<string, string>, budget: number, spent: number, started: string): string {
   const lines: string[] = [
-    "# vocab skill eval",
+    "# agents-vocabulary skill eval",
     "",
     `Started ${started}. Budget ${formatUsd(budget)}; modeled spend ${formatUsd(spent)}.`,
     "",

@@ -18,7 +18,7 @@ export async function lookupWords(mode: LookupMode, query: string, limit = 20): 
   let response: Response;
   try {
     response = await fetch(datamuseUrl(mode, query, limit), {
-      headers: { Accept: "application/json", "User-Agent": `vocab-cli/${packageJson.version}` },
+      headers: { Accept: "application/json", "User-Agent": `agents-vocabulary/${packageJson.version}` },
       signal: AbortSignal.timeout(10_000),
     });
   } catch (error) {

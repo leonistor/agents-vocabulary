@@ -49,7 +49,7 @@ describe("lookupWords", () => {
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toBe("https://api.datamuse.com/words?rel_syn=template&max=20");
     const init = calls[0].init!;
-    expect(init.headers).toMatchObject({ Accept: "application/json", "User-Agent": `vocab-cli/${packageJson.version}` });
+    expect(init.headers).toMatchObject({ Accept: "application/json", "User-Agent": `agents-vocabulary/${packageJson.version}` });
     expect(init.signal).toBeInstanceOf(AbortSignal);
   });
 

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-18
+
 ### Added
 
 - `vocab check` gate: fails offline on retired words in a contract corpus and on stale `allow` entries, with `--json` output.
@@ -19,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The package is named `agents-vocabulary` (the npm name `vocab` is taken); the `vocab` CLI command is unchanged.
 - Configuration validation is closed-world: unknown keys, duplicate canonical terms or retired phrases, a retired phrase equal to a canonical term, a blank allow reason and embedded CR/LF in table cells are rejected; `means`, `notes` and `retires` are trimmed.
 - `vocab spread` skips binary files detected by a NUL byte or invalid UTF-8, and orders output deterministically without locale-sensitive sorting.
 - `vocab table --write` writes atomically, preserves line endings and leaves matching files untouched.
@@ -26,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The npm package keeps its `vocab` binary: the `bin` entry points to a JavaScript launcher instead of the TypeScript entry, which npm strips on publish.
 - Retired words, allow phrases and spread queries use Unicode-aware whole-term boundaries, so accented terms and symbols such as `C++` match while `cat` no longer matches inside `caté`; blank spread queries are rejected.
 - Allow entries now permit only their whole boundary-delimited phrase, so a phrase cannot permit a hit inside a longer word.
 - Vocabulary-table lookup now ignores vocabulary-shaped tables inside fenced or indented code blocks instead of mistaking examples for the real table.

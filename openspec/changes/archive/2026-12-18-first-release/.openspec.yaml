@@ -1,0 +1,4 @@
+schema: spec-driven
+skip_specs: true
+created: 2026-12-18
+goal: Publish agents-vocabulary@0.1.0 with the `vocab` CLI command unchanged

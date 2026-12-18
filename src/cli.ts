@@ -304,11 +304,16 @@ async function main(argv: string[]): Promise<number> {
   }
 }
 
+/** Shared entry point: the TypeScript entry and the npm bin launcher both call this. */
+export async function run(argv: string[] = process.argv.slice(2)): Promise<number> {
+  try {
+    return await main(argv);
+  } catch (error: unknown) {
+    console.error(`vocab: ${error instanceof Error ? error.message : String(error)}`);
+    return 1;
+  }
+}
+
 if (import.meta.main) {
-  main(process.argv.slice(2))
-    .then((code) => process.exit(code))
-    .catch((error: unknown) => {
-      console.error(`vocab: ${error instanceof Error ? error.message : String(error)}`);
-      process.exit(1);
-    });
+  run().then((code) => process.exit(code));
 }

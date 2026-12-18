@@ -1,13 +1,14 @@
 {
-  "name": "vocab",
+  "name": "agents-vocabulary",
   "version": "0.1.0",
   "description": "One word per concept: a deterministic vocabulary guard, table generator and naming aid",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "vocab": "./src/cli.ts"
+    "vocab": "bin/vocab.js"
   },
   "files": [
+    "bin",
     "src",
     "docs",
     "README.md",

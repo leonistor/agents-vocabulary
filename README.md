@@ -1,9 +1,9 @@
-# vocab
+# agents-vocabulary
 
 **One word per concept, kept true.**
 
-`vocab` is a small, deterministic CLI and a method for **vocabulary standardisation**. A project
-declares its canonical terms and the words they retire in one config file; `vocab check` keeps
+`agents-vocabulary` is a small, deterministic CLI and a method for **vocabulary standardisation**.
+A project declares its canonical terms and the words they retire in one config file; `vocab check` keeps
 retired words out of the contract corpus, `vocab table` keeps the vocabulary table in `AGENTS.md`
 generated from that same config, and `vocab spread` measures a term across the tree before and
 after a sweep. Synonyms and semantic neighbours from Datamuse are an optional naming aid.
@@ -159,18 +159,23 @@ record is [`docs/research/2026-12-17-public-repo-demo.md`](docs/research/2026-12
 
 ## Install
 
-From this repository while pre-release (`0.1.0`):
+From npm (the CLI command stays `vocab`):
+
+```sh
+bun add -g agents-vocabulary
+vocab check
+```
+
+From this repository:
 
 ```sh
 bun install
 bun link          # optional: puts `vocab` on PATH
-vocab check       # or: bun run src/cli.ts check
 bun run src/cli.ts <command>
 ```
 
-The package shape is a Bun package (`bun pm pack`); "released" means the first tagged version
-published to the registry. Existing hand-written project guards stay in place until then, each with
-a migration note.
+The package is published as `agents-vocabulary` (a Bun package, `bun pm pack`). The hand-written
+guards in the two source projects remain the documented post-release migration.
 
 ## Config: `vocabulary.json`
 
