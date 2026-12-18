@@ -19,3 +19,4 @@ jobs:
         run: npm install -g @fission-ai/openspec@2.4.1
       - run: openspec validate --all --strict
       - run: bun run status --check
+      - run: bun run changelog --check

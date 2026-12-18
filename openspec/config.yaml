@@ -40,3 +40,5 @@ operations:
       - Run `bun run status` and commit the regenerated `STATUS.md` with the archive; the
         pre-commit guard refuses a commit while the seal is older than the newest archive.
       - Never hand-edit `STATUS.md`; fix the inputs or the generator instead.
+      - If the archived change has a user-facing effect, add its entry under `## [Unreleased]` in
+        `CHANGELOG.md` before archiving; verify with `bun run changelog --check`.

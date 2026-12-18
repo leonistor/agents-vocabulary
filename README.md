@@ -259,6 +259,16 @@ vocab table --check AGENTS.md
 exists, so on the first run paste the output of `vocab table` under `## Vocabulary` and then let
 `--write` maintain it. Both commands are offline and deterministic — put them in CI on every change.
 
+## Changelog
+
+User-facing changes are recorded in [`CHANGELOG.md`](CHANGELOG.md) under `[Unreleased]`, following
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning. A change with a
+user-facing effect updates `[Unreleased]` in the same commit; refactors, tests, chores and docs-only
+edits stay out. `bun run changelog --check` validates the file's shape and runs in the pre-commit
+hook and CI. To cut a release, retitle `[Unreleased]` as `## [x.y.z] - YYYY-MM-DD`, add a fresh
+`[Unreleased]` section, and set `package.json`'s version to match; drafting release notes from
+commit history uses the project `changelog-generator` skill.
+
 ## Development
 
 ```sh
@@ -267,6 +277,7 @@ bun test
 bun run typecheck
 openspec validate --all --strict
 bun run status --check
+bun run changelog --check
 ```
 
 Layout: `src/config.ts` (load and validate config), `src/patterns.ts` (boundaries, retired

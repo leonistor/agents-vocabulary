@@ -17,6 +17,7 @@
     "test": "bun test",
     "typecheck": "tsc --noEmit",
     "status": "bun scripts/status.ts",
+    "changelog": "bun scripts/changelog.ts",
     "eval": "bun eval/run.ts",
     "vocab": "bun run ./src/cli.ts"
   },

@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to `vocab` are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- `vocab check` gate: fails offline on retired words in a contract corpus and on stale `allow` entries, with `--json` output.
+- `vocab table` renders the vocabulary table from `vocabulary.json`; `--check` verifies a contract file and `--write` updates its table in place.
+- `vocab spread` counts each query across the tree, case-insensitively and with derived plurals, grouped by top-level directory.
+- `vocab synonyms` and `vocab neighbours` naming aid backed by keyless Datamuse — the only network commands.
+- Vocabulary standardisation method in `docs/method.md`, a human-first `README.md` with a worked diagram, and adapted real glossaries for Twenty CRM, Yazi, FastAPI, Traefik and the servers fleet plus a runnable demo fixture under `examples/`.
+- Repository tooling: `bun run status` generates `STATUS.md` from OpenSpec, `ROADMAP.md` carries the `roadmap_through:` seal, and CI plus a pre-commit hook guard them.
+- Skill-quality evaluation harness under `eval/` and a public-repo demo summary in `docs/demo.md`.
+
+### Changed
+
+- Configuration validation is closed-world: unknown keys, duplicate canonical terms or retired phrases, a retired phrase equal to a canonical term, a blank allow reason and embedded CR/LF in table cells are rejected; `means`, `notes` and `retires` are trimmed.
+- `vocab spread` skips binary files detected by a NUL byte or invalid UTF-8, and orders output deterministically without locale-sensitive sorting.
+- `vocab table --write` writes atomically, preserves line endings and leaves matching files untouched.
+- CLI arguments: `--flag=value` is accepted, flags are validated per command, missing-file errors are friendly, and printed hits normalise whitespace while JSON keeps the raw word.
+
+### Fixed
+
+- Retired words, allow phrases and spread queries use Unicode-aware whole-term boundaries, so accented terms and symbols such as `C++` match while `cat` no longer matches inside `caté`; blank spread queries are rejected.
+- Allow entries now permit only their whole boundary-delimited phrase, so a phrase cannot permit a hit inside a longer word.
+- Vocabulary-table lookup now ignores vocabulary-shaped tables inside fenced or indented code blocks instead of mistaking examples for the real table.
+- Datamuse failures, including malformed responses or result items, exit 1 naming the query.

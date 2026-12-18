@@ -27,6 +27,13 @@ Read both before changing behaviour.
   update the seal if the archive's date is newer, regenerate `STATUS.md`, and commit archive +
   `ROADMAP.md` + `STATUS.md` together; the `bun run status --check` pre-commit guard refuses a stale
   seal. On a fresh clone enable the hook once with `git config core.hooksPath .githooks`.
+- **The changelog.** `CHANGELOG.md` records user-facing changes under `## [Unreleased]` in
+  Keep a Changelog form. A change with a user-facing effect updates `[Unreleased]` in the same
+  commit; refactors, tests, chores and docs-only edits stay out. Draft entries from commit history
+  with the project `changelog-generator` skill, then rewrite them for users. Run
+  `bun run changelog --check` (also in the pre-commit hook and CI). At release, retitle
+  `[Unreleased]` as `## [x.y.z] - YYYY-MM-DD`, add a fresh `[Unreleased]`, and match `package.json`'s
+  version.
 - **The method docs match the CLI.** `docs/method.md` is the recipe readers follow; when a command or
   flag changes, update it and `README.md` in the same change.
 
@@ -36,6 +43,7 @@ Read both before changing behaviour.
 bun install
 bun test
 bun run typecheck
+bun run changelog --check
 bun run src/cli.ts check --config examples/demo/vocabulary.json
 openspec status
 openspec validate vocab-cli --strict
