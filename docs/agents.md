@@ -80,6 +80,13 @@ There is deliberately no MCP server: the deterministic commands are offline shel
 SDK would add a runtime dependency, and the naming aid's boundary is already recorded in
 `openspec/config.yaml`.
 
+The first skill is [`skills/vocab-maintenance/SKILL.md`](../skills/vocab-maintenance/SKILL.md) in
+this repository: triage a failing `vocab check` or drifted table, change terms and reasoned allow
+entries, and wire the guard. Copy the `vocab-maintenance/` folder into one of the three project
+roots above (or `~/.claude/skills/`, `~/.agents/skills/` or `~/.config/opencode/skills/` for
+personal use), keeping one copy across roots. It runs `vocab` from PATH, ships no scripts and stays
+offline; detailed rules are in its `references/gate-rules.md`.
+
 ## Troubleshooting
 
 - **Stale allow entry:** the phrase no longer matches the corpus; remove it or correct it — an empty

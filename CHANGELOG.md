@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `skills/vocab-maintenance/SKILL.md` and `references/gate-rules.md`: an optional agent skill for maintaining a vocabulary standard — triaging `vocab check` failures and table drift, changing terms and reasoned `allow` entries, and wiring the guard into tests or CI. Available in the repository under `skills/`, not shipped in the npm package.
+
 ## [0.2.0] - 2026-12-18
 
 ### Changed

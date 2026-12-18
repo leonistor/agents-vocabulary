@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-18
+goal: Add the vocab-maintenance skill as repo source and document its install
+  pointer; retest it read-only on servers and siterr
+skip_specs: true
