@@ -11,10 +11,6 @@ When you archive a change, update that line in the same commit and regenerate `S
 
 ## Next
 
-- **Build `vocab-maintenance` skill.** The four-skill split is researched
-  (`docs/research/2026-12-18-separate-skills.md`); implement the maintenance skill first from that
-  recommendation, then re-test it read-only on `servers` and `siterr`. No runtime dependency and no
-  npm distribution yet; naming-aid output stays a candidate, never a gate input.
 - **Skill-eval follow-up.** Refine the author fixture/rubric so kept senses (`bed`, `account`) are
   scored correctly, strengthen the skill wording for allow entries, make the migrate task harder,
   and decide whether Kimi joins at a longer timeout or a faster model replaces it — then rerun

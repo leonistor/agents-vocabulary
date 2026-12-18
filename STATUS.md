@@ -4,7 +4,7 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-18T12:38:35.410Z; regenerate with `bun run status`.
+Generated 2026-12-18T12:55:59.736Z; regenerate with `bun run status`.
 
 ## Capabilities — 8 specs, 28 requirements
 
@@ -23,10 +23,11 @@ Generated 2026-12-18T12:38:35.410Z; regenerate with `bun run status`.
 
 _None._
 
-## Shipped — 15 archives, newest first
+## Shipped — 16 archives, newest first
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
+| 2026-12-18 | `2026-12-18-vocab-maintenance-skill` | 7/7 | The roadmap's four-skill split is researched, and the global `vocab` skill today is a 35-line catch-all hard-coded to… |
 | 2026-12-18 | `2026-12-18-separate-skills-research` | 6/6 | The roadmap asks for separate agent skills — maintenance, setup, evaluate-repo and suggestions. |
 | 2026-12-18 | `2026-12-18-runtime-portability-research` | 7/7 | Leo decided that forcing Bun on users would be a mistake. |
 | 2026-12-18 | `2026-12-18-runtime-portability` | 7/7 | Leo decided that forcing Bun on users would be a mistake. |
