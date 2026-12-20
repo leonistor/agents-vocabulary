@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-20
+goal: Add an optional, deterministic vocab view that renders treemap, circle
+  packing, stacked bars and heatmap from the vocabulary config and corpus

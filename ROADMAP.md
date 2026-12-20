@@ -11,6 +11,10 @@ When you archive a change, update that line in the same commit and regenerate `S
 
 ## Next
 
+- **Vocabulary view.** Implement the agreed `vocab view` layouts — treemap (default), circle
+  packing, stacked bars and heatmap — with `d3-hierarchy`, an optional `vocab-view` skill, and the
+  dependency and release wording updates. Findings:
+  `docs/research/2026-12-20-vocabulary-visualization.md`.
 - **Skill-eval follow-up.** Refine the author fixture/rubric so kept senses (`bed`, `account`) are
   scored correctly, strengthen the skill wording for allow entries, make the migrate task harder,
   and decide whether Kimi joins at a longer timeout or a faster model replaces it — then rerun

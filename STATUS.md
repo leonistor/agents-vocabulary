@@ -2,9 +2,9 @@
 
 # agents-vocabulary — status
 
-**State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
+**State: `in-flight`** — 1 active change(s): `vocabulary-view`. Run `openspec status --all`.
 
-Generated 2026-12-18T12:55:59.736Z; regenerate with `bun run status`.
+Generated 2026-12-20T07:14:36.583Z; regenerate with `bun run status`.
 
 ## Capabilities — 8 specs, 28 requirements
 
@@ -19,9 +19,9 @@ Generated 2026-12-18T12:55:59.736Z; regenerate with `bun run status`.
 | `vocabulary-gate` | Keeps a project's retired words out of its contract corpus: one config declares the canonical terms, the words they… | 5 |
 | `vocabulary-table` | Keeps the human-readable vocabulary table in a project's agent contract in step with the config that drives the gate, so… | 3 |
 
-## In flight — 0
+## In flight — 1
 
-_None._
+- `vocabulary-view` — `vocabulary.json` and its generated table say which word is canonical and what it retires, but not how the standard sits… Tasks 0/16. Next: All planning artifacts are complete.
 
 ## Shipped — 16 archives, newest first
 
@@ -46,4 +46,4 @@ _None._
 
 ## Validation
 
-8/8 items pass `openspec validate --all --strict` (0 failed).
+9/9 items pass `openspec validate --all --strict` (0 failed).
