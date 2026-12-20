@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-20
+goal: Improve GitHub and npm discoverability of agents-vocabulary with accurate description, topics, homepage, release, social preview and first-screen metadata
+skip_specs: true

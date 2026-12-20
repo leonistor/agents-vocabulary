@@ -4,8 +4,13 @@
 
 **One word per concept, kept true.**
 
-`agents-vocabulary` is a small, deterministic CLI and a method for **vocabulary standardisation**.
-A project declares its canonical terms and the words they retire in one config file; `vocab check` keeps
+[![npm](https://img.shields.io/npm/v/agents-vocabulary)](https://www.npmjs.com/package/agents-vocabulary)
+[![CI](https://github.com/leonistor/agents-vocabulary/actions/workflows/ci.yml/badge.svg)](https://github.com/leonistor/agents-vocabulary/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+`agents-vocabulary` is a small, deterministic CLI and a method for **vocabulary standardisation
+across code, docs and AI coding agents**. A project declares its canonical terms and the words
+they retire in one config file; `vocab check` keeps
 retired words out of the contract corpus, `vocab table` keeps the vocabulary table in `AGENTS.md`
 generated from that same config, and `vocab spread` measures a term across the tree before and
 after a sweep. Synonyms and semantic neighbours from Datamuse are an optional naming aid.
@@ -18,6 +23,10 @@ key, a UI label, an agent instruction. One canonical word makes code, docs and h
 *`vocab view` on the `servers` vocabulary (22 files, 5 terms, 847 mentions): treemap (default),
 circle packing, stacked bars and heatmap — offline, deterministic HTML.
 [Commands and reading guide](#viewing-the-vocabulary).*
+
+```sh
+npm install -g agents-vocabulary   # Node ≥ 20.18
+```
 
 ## Why it helps
 

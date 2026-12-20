@@ -1,8 +1,29 @@
 {
   "name": "agents-vocabulary",
   "version": "0.3.1",
-  "description": "One word per concept: a deterministic vocabulary guard, table generator and naming aid",
+  "description": "Deterministic vocabulary linter for AI coding agents: keep one word per concept, fail on retired words, generate the AGENTS.md table and map the spread.",
   "license": "MIT",
+  "homepage": "https://github.com/leonistor/agents-vocabulary#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leonistor/agents-vocabulary.git"
+  },
+  "keywords": [
+    "vocabulary",
+    "terminology",
+    "glossary",
+    "linter",
+    "static-analysis",
+    "technical-writing",
+    "documentation",
+    "style-guide",
+    "naming-conventions",
+    "ai-agents",
+    "coding-agents",
+    "agents-md",
+    "agent-skills",
+    "cli"
+  ],
   "type": "module",
   "bin": {
     "vocab": "bin/vocab.js"

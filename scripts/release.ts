@@ -26,6 +26,7 @@ export const EXPECTED_FILES = [
   "docs/research/2026-12-17-public-repo-demo.md",
   "docs/research/2026-12-18-runtime-portability.md",
   "docs/research/2026-12-18-separate-skills.md",
+  "docs/research/2026-12-20-github-marketing.md",
   "docs/research/2026-12-20-vocabulary-visualization.md",
   "dist/package.json",
   "dist/src/cli.js",

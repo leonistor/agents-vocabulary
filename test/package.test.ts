@@ -26,6 +26,35 @@ describe("package dependencies", () => {
   });
 });
 
+describe("package metadata", () => {
+  test("exposes the repository, homepage and search keywords", () => {
+    expect(packageJson.description).toBe(
+      "Deterministic vocabulary linter for AI coding agents: keep one word per concept, fail on retired words, generate the AGENTS.md table and map the spread.",
+    );
+    expect(packageJson.homepage).toBe("https://github.com/leonistor/agents-vocabulary#readme");
+    expect(packageJson.repository).toEqual({
+      type: "git",
+      url: "git+https://github.com/leonistor/agents-vocabulary.git",
+    });
+    expect(packageJson.keywords).toEqual([
+      "vocabulary",
+      "terminology",
+      "glossary",
+      "linter",
+      "static-analysis",
+      "technical-writing",
+      "documentation",
+      "style-guide",
+      "naming-conventions",
+      "ai-agents",
+      "coding-agents",
+      "agents-md",
+      "agent-skills",
+      "cli",
+    ]);
+  });
+});
+
 describe("package files", () => {
   test("ships the optional skill folders", () => {
     expect(packageJson.files).toContain("skills");
