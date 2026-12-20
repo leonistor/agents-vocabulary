@@ -1,0 +1,150 @@
+---
+const columns = [
+  {
+    heading: "Docs",
+    links: [
+      { label: "Getting started", href: "docs/getting-started/" },
+      { label: "Config", href: "docs/config/" },
+      { label: "Commands", href: "docs/commands/" },
+      { label: "Viewing the vocabulary", href: "docs/view/" },
+    ],
+  },
+  {
+    heading: "Project",
+    links: [
+      { label: "The method", href: "docs/method/" },
+      { label: "Using vocab with agents", href: "docs/agents/" },
+      { label: "Real glossaries", href: "docs/examples/" },
+      { label: "Nine-repository demo", href: "docs/demo/" },
+      { label: "Changelog", href: "docs/changelog/" },
+    ],
+  },
+  {
+    heading: "Elsewhere",
+    links: [
+      { label: "GitHub", href: "https://github.com/leonistor/agents-vocabulary" },
+      { label: "npm", href: "https://www.npmjs.com/package/agents-vocabulary" },
+      { label: "MIT License", href: "https://github.com/leonistor/agents-vocabulary/blob/main/LICENSE" },
+    ],
+  },
+];
+---
+
+<footer class="landing-footer not-content">
+  <div class="av-wrap">
+    <div class="top">
+      <div class="brand">
+        <p class="wordmark"><img src="favicon.svg" width="32" height="32" alt="" /> agents-vocabulary</p>
+        <p class="tagline">One word per concept, kept true.</p>
+      </div>
+      <nav class="cols" aria-label="Footer">
+        {
+          columns.map((column) => (
+            <div class="col">
+              <h2>{column.heading}</h2>
+              <ul>
+                {column.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+    <div class="bottom">
+      <span>MIT licensed · Deterministic vocabulary linter for AI coding agents</span>
+      <span>Built with Astro + Starlight</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .landing-footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    border-top: 1px solid #1e293b;
+  }
+
+  .av-wrap {
+    padding-block: clamp(2.25rem, 5vw, 3.5rem) 1.5rem;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.4rem;
+    color: #f8fafc;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .wordmark img {
+    display: inline-block;
+    border-radius: 7px;
+  }
+
+  .tagline {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.9rem;
+  }
+
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  h2 {
+    margin: 0 0 0.65rem;
+    color: #f8fafc;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  a {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: #56b4e9;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #1e293b;
+    color: #94a3b8;
+    font-size: 0.8125rem;
+  }
+</style>

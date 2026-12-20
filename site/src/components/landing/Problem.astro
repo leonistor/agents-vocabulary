@@ -1,0 +1,128 @@
+---
+---
+
+<section class="av-section not-content">
+  <div class="av-wrap grid">
+    <div>
+      <p class="av-eyebrow">The problem</p>
+      <h2 class="av-h2">A concept crosses a spec, a payload key, a UI label and an agent instruction.</h2>
+      <p class="av-lede">
+        Left alone, each surface picks its own word. Instruction files are advice; one canonical
+        word, declared once and checked in CI, makes code, docs and human talk agree.
+      </p>
+    </div>
+
+    <div
+      class="drift"
+      role="img"
+      aria-label="Three surface names for a CRM record — spec deal, payload account, agent deal — resolved to the canonical words opportunity and company"
+    >
+      <div class="surfaces">
+        <div class="surface"><span class="where">spec</span><code class="retired">deal</code></div>
+        <div class="surface"><span class="where">payload</span><code class="retired">account</code></div>
+        <div class="surface"><span class="where">agent</span><code class="retired">deal</code></div>
+      </div>
+      <div class="down" aria-hidden="true">↓</div>
+      <div class="canonical">
+        <span class="where">canonical</span>
+        <span class="word blue">opportunity</span>
+        <span class="word green">company</span>
+      </div>
+    </div>
+  </div>
+  <div class="av-wrap">
+    <p class="av-note">
+      From <a class="av-link" href="docs/examples/twenty/">Twenty CRM</a>: <strong>company</strong> retires <em>account</em>; <strong>opportunity</strong> retires <em>deal</em>. Every finished demo ends with zero drift, and every kept sense carries a reason.
+    </p>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .drift {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    border: 1px solid var(--av-border);
+    border-radius: 16px;
+    background: var(--av-canvas);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .surfaces {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .surface,
+  .canonical {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--av-border);
+    border-radius: 10px;
+    background: var(--av-card);
+  }
+
+  .where {
+    min-width: 5.5rem;
+    color: var(--av-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .retired {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--av-drift);
+    font-family: var(--sl-font-mono);
+    font-size: 0.9rem;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .down {
+    text-align: center;
+    color: var(--av-muted);
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  .canonical {
+    flex-wrap: wrap;
+    border-color: color-mix(in srgb, var(--av-blue) 35%, var(--av-border));
+  }
+
+  .word {
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-family: var(--sl-font-mono);
+  }
+
+  .word.blue {
+    background: #0072b2;
+    color: #ffffff;
+  }
+
+  .word.green {
+    background: #009e73;
+    color: #0f172a;
+  }
+
+  @media (max-width: 55rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

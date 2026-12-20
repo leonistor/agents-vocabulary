@@ -1,0 +1,68 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+
+const base = import.meta.env.BASE_URL;
+const links = [
+  { label: "Docs", href: `${base}docs/` },
+  { label: "Method", href: `${base}docs/method/` },
+  { label: "Examples", href: `${base}docs/examples/` },
+];
+const external = [
+  {
+    label: "GitHub",
+    href: "https://github.com/leonistor/agents-vocabulary",
+    icon: "github" as const,
+  },
+  {
+    label: "npm",
+    href: "https://www.npmjs.com/package/agents-vocabulary",
+    icon: "npm" as const,
+  },
+];
+---
+
+<nav class="site-nav" aria-label="Site">
+  {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+</nav>
+{
+  external.map(({ label, href, icon }) => (
+    <a class="icon-link sl-flex" href={href} aria-label={label} rel="me">
+      <Icon name={icon} />
+    </a>
+  ))
+}
+
+<style>
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .site-nav a {
+    color: var(--sl-color-text);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover {
+    color: var(--sl-color-text-accent);
+  }
+
+  .icon-link {
+    color: var(--sl-color-text-accent);
+    padding: 0.25em;
+    margin: -0.25em;
+  }
+
+  .icon-link:hover {
+    color: var(--sl-color-white);
+  }
+
+  @media (max-width: 60em) {
+    .site-nav {
+      display: none;
+    }
+  }
+</style>

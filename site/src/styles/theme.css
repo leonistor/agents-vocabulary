@@ -1,0 +1,126 @@
+/*
+ * Theme tokens lifted from `vocab view`'s own page styles (src/view/render.ts):
+ * slate canvas and ink, the Okabe-Ito based term palette, drift red, system fonts.
+ * Unlayered rules here win over Starlight's `@layer starlight.base` defaults.
+ */
+:root {
+  --av-canvas: #f8fafc;
+  --av-card: #ffffff;
+  --av-border: #e2e8f0;
+  --av-ink: #0f172a;
+  --av-secondary: #334155;
+  --av-muted: #475569;
+  --av-faint: #64748b;
+  --av-drift: #b91c1c;
+  --av-canonical: #334155;
+  --av-kept: #94a3b8;
+  --av-blue: #0072b2;
+  --av-orange: #d55e00;
+  --av-green: #009e73;
+  --av-pink: #cc79a7;
+  --av-amber: #e69f00;
+  --av-sky: #56b4e9;
+  --av-max-width: 73rem;
+
+  --sl-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+/* Light theme — the view page's own colours. */
+:root[data-theme="light"] {
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #f8fafc;
+  --sl-color-bg-sidebar: #f8fafc;
+  --sl-color-hairline: #e2e8f0;
+  --sl-color-hairline-light: #e2e8f0;
+  --sl-color-hairline-shade: #e2e8f0;
+  --sl-color-text: #0f172a;
+  --sl-color-text-accent: #0072b2;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-white: #0f172a;
+  --sl-color-black: #ffffff;
+  --sl-color-gray-1: #0f172a;
+  --sl-color-gray-2: #1e293b;
+  --sl-color-gray-3: #334155;
+  --sl-color-gray-4: #475569;
+  --sl-color-gray-5: #64748b;
+  --sl-color-gray-6: #e2e8f0;
+  --sl-color-gray-7: #f8fafc;
+  --sl-color-accent-low: #e0f2fe;
+  --sl-color-accent: #0072b2;
+  --sl-color-accent-high: #075985;
+  --sl-color-bg-inline-code: #f1f5f9;
+  --sl-color-bg-accent: #0072b2;
+}
+
+/* Dark theme — the social preview's navy card and the same term palette, lightened accents. */
+:root[data-theme="dark"] {
+  --sl-color-bg: #0b1220;
+  --sl-color-bg-nav: #0f172a;
+  --sl-color-bg-sidebar: #0f172a;
+  --sl-color-hairline: #1e293b;
+  --sl-color-hairline-light: #1e293b;
+  --sl-color-hairline-shade: #0b1220;
+  --sl-color-text: #e2e8f0;
+  --sl-color-text-accent: #56b4e9;
+  --sl-color-text-invert: #0b1220;
+  --sl-color-white: #f8fafc;
+  --sl-color-black: #0b1220;
+  --sl-color-gray-1: #f8fafc;
+  --sl-color-gray-2: #e2e8f0;
+  --sl-color-gray-3: #cbd5e1;
+  --sl-color-gray-4: #94a3b8;
+  --sl-color-gray-5: #64748b;
+  --sl-color-gray-6: #1e293b;
+  --sl-color-gray-7: #0f172a;
+  --sl-color-accent-low: #0c2d48;
+  --sl-color-accent: #56b4e9;
+  --sl-color-accent-high: #bae6fd;
+  --sl-color-bg-inline-code: #1e293b;
+  --sl-color-bg-accent: #56b4e9;
+  --sl-color-text-accent: #56b4e9;
+  --av-canvas: #0b1220;
+  --av-card: #0f172a;
+  --av-border: #1e293b;
+  --av-ink: #f8fafc;
+  --av-secondary: #cbd5e1;
+  --av-muted: #94a3b8;
+  --av-faint: #94a3b8;
+  --av-drift: #f87171;
+  --av-canonical: #cbd5e1;
+  --av-kept: #64748b;
+}
+
+:root {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sl-font);
+}
+
+/* Landing pages get a little more room than the docs measure. */
+html[data-has-hero] {
+  --sl-content-width: var(--av-max-width);
+  --sl-content-pad-x: clamp(1rem, 3vw, 2rem);
+}
+
+:focus-visible {
+  outline: 2px solid var(--av-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

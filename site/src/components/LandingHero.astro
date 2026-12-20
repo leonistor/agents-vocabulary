@@ -1,0 +1,304 @@
+---
+const installCommand = "npm install -g agents-vocabulary";
+---
+
+<section class="hero not-content">
+  <div class="wrap">
+    <p class="eyebrow">Vocabulary linter for AI coding agents</p>
+    <h1 id="_top">One word per concept,<br />kept true.</h1>
+    <p class="tagline">
+      Declare your canonical terms and the words they retire in one config. <code>vocab check</code> fails on drift, <code>vocab table</code> generates the <code>AGENTS.md</code> table, <code>vocab spread</code> measures the sweep, and <code>vocab view</code> draws the map.
+    </p>
+
+    <div class="install" data-copy>
+      <span class="prompt" aria-hidden="true">$</span>
+      <code>{installCommand}</code>
+      <button type="button" aria-label="Copy install command">Copy</button>
+      <span class="sr-status" aria-live="polite"></span>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="docs/method/">Read the method <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="https://github.com/leonistor/agents-vocabulary">View on GitHub</a>
+    </div>
+
+    <div class="badges">
+      <a href="https://www.npmjs.com/package/agents-vocabulary">
+        <img src="https://img.shields.io/npm/v/agents-vocabulary" alt="npm version" height="20" />
+      </a>
+      <a href="https://github.com/leonistor/agents-vocabulary/actions/workflows/ci.yml">
+        <img
+          src="https://github.com/leonistor/agents-vocabulary/actions/workflows/ci.yml/badge.svg"
+          alt="CI status"
+          height="20"
+        />
+      </a>
+      <a href="https://github.com/leonistor/agents-vocabulary/blob/main/LICENSE">
+        <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" height="20" />
+      </a>
+    </div>
+
+    <figure class="hero-figure">
+      <img
+        src="images/vocab-view-layouts.png"
+        width="1200"
+        height="632"
+        alt="Four vocab view layouts for the servers vocabulary: treemap, circle packing, stacked bars and heatmap."
+      />
+      <figcaption>
+        <span
+          ><code>vocab view</code> on <code>examples/servers</code> — treemap, circle packing, stacked
+          bars and heatmap.</span
+        >
+        <span class="numbers"
+          >5 terms · 24 mentions · 9 canonical · 15 kept · 0 drift · offline, deterministic,
+          read-only</span
+        >
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--av-canvas);
+    border-bottom: 1px solid var(--av-border);
+  }
+
+  .wrap {
+    max-width: var(--av-max-width);
+    margin-inline: auto;
+    padding: clamp(2.5rem, 7vw, 5.25rem) clamp(1rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sl-color-text-accent);
+  }
+
+  h1 {
+    margin: 0 0 1.5rem;
+    max-width: 16ch;
+    font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--av-ink);
+    text-wrap: balance;
+  }
+
+  .tagline {
+    margin: 0 0 1.75rem;
+    max-width: 62ch;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    line-height: 1.65;
+    color: var(--av-secondary);
+  }
+
+  .tagline code,
+  figcaption code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.86em;
+    background: var(--sl-color-bg-inline-code);
+    color: var(--av-ink);
+    border: 1px solid var(--av-border);
+    border-radius: 4px;
+    padding: 0.08em 0.35em;
+  }
+
+  .install {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 27rem;
+    margin-bottom: 1.5rem;
+    padding: 0.65rem 0.75rem 0.65rem 1rem;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #f1f5f9;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+  }
+
+  .install .prompt {
+    flex: none;
+    color: #56b4e9;
+    font-family: var(--sl-font-mono);
+    user-select: none;
+  }
+
+  .install code {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font-family: var(--sl-font-mono);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .install button {
+    flex: none;
+    min-width: 4.25rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .install button:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .sr-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.25;
+  }
+
+  .btn.primary {
+    background: var(--av-blue);
+    border-color: var(--av-blue);
+    color: #ffffff;
+  }
+
+  .btn.primary:hover {
+    background: #005f95;
+    border-color: #005f95;
+    color: #ffffff;
+  }
+
+  .btn.ghost {
+    border-color: var(--av-border);
+    color: var(--av-ink);
+    background: var(--av-card);
+  }
+
+  .btn.ghost:hover {
+    border-color: var(--av-muted);
+    color: var(--av-ink);
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .badges img {
+    display: inline-block;
+    height: 20px;
+    width: auto;
+    vertical-align: middle;
+  }
+
+  .hero-figure {
+    margin: clamp(2rem, 5vw, 3.25rem) 0 0;
+    padding: clamp(0.5rem, 1.5vw, 1rem);
+    border: 1px solid var(--av-border);
+    border-radius: 16px;
+    background: var(--av-card);
+    box-shadow: 0 18px 40px -28px rgba(15, 23, 42, 0.35);
+  }
+
+  .hero-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .hero-figure figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    justify-content: space-between;
+    padding: 0.85rem 0.5rem 0.35rem;
+    color: var(--av-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .hero-figure .numbers {
+    color: var(--av-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 30rem) {
+    .install {
+      gap: 0.5rem;
+      padding: 0.6rem 0.55rem 0.6rem 0.75rem;
+    }
+
+    .install code {
+      font-size: 0.8125rem;
+    }
+
+    .install button {
+      min-width: 3.6rem;
+      padding: 0.3rem 0.5rem;
+      font-size: 0.78rem;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll("[data-copy]").forEach((wrap) => {
+    const button = wrap.querySelector("button");
+    const code = wrap.querySelector("code");
+    const status = wrap.querySelector(".sr-status");
+    if (!button || !code) return;
+    button.addEventListener("click", async () => {
+      const text = code.textContent ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
+        if (status) status.textContent = "Install command copied";
+      } catch {
+        button.textContent = "Select & copy";
+        if (status) status.textContent = "Copy failed; select the command to copy";
+      }
+      setTimeout(() => {
+        button.textContent = "Copy";
+      }, 1800);
+    });
+  });
+</script>

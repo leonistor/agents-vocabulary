@@ -1,0 +1,135 @@
+---
+const features = [
+  {
+    color: "blue",
+    title: "One home per term",
+    body: "Canonical words, retirements and the reasoning behind exceptions live in one vocabulary.json. The AGENTS.md table every agent loads is generated from it, never hand-edited.",
+  },
+  {
+    color: "orange",
+    title: "Fails in both directions",
+    body: "A retired word in the corpus fails, an allow entry that matches nothing fails as stale, a blank reason fails validation, and an empty corpus is an error rather than a silent pass.",
+  },
+  {
+    color: "green",
+    title: "Decisions are visible",
+    body: "Every exception is an exact phrase with a required reason; there are no file-level exemptions and no hand-written regex to drift out of step with the table. The longest phrase wins.",
+  },
+  {
+    color: "pink",
+    title: "Measured, not guessed",
+    body: "vocab spread reports per-tree counts before and after a sweep with derived plurals, so proposals quote numbers instead of handoff guesses.",
+  },
+  {
+    color: "amber",
+    title: "A read-only picture",
+    body: "vocab view draws the vocabulary from one corpus-scoped pass in four layouts, with kept retired senses separated from drift. No scripts, no network.",
+  },
+  {
+    color: "sky",
+    title: "Small and quiet",
+    body: "check, table, spread and view are offline and deterministic. One pinned runtime dependency, d3-hierarchy, with zero transitive dependencies — and no MCP server.",
+  },
+];
+---
+
+<section class="av-section tint not-content">
+  <div class="av-wrap">
+    <p class="av-eyebrow">Why it is different</p>
+    <h2 class="av-h2">Small, deterministic, and honest about exceptions.</h2>
+
+    <div class="grid">
+      {
+        features.map((feature) => (
+          <article class="feature">
+            <div class="head">
+              <span class={`swatch ${feature.color}`} aria-hidden="true" />
+              <h3>{feature.title}</h3>
+            </div>
+            <p>{feature.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .feature {
+    padding: 1.25rem;
+    border: 1px solid var(--av-border);
+    border-radius: 14px;
+    background: var(--av-card);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .swatch {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+
+  .swatch.blue {
+    background: #0072b2;
+  }
+  .swatch.orange {
+    background: #d55e00;
+  }
+  .swatch.green {
+    background: #009e73;
+  }
+  .swatch.pink {
+    background: #cc79a7;
+  }
+  .swatch.amber {
+    background: #e69f00;
+  }
+  .swatch.sky {
+    background: #56b4e9;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--av-ink);
+  }
+
+  p {
+    margin: 0;
+    color: var(--av-secondary);
+    font-size: 0.925rem;
+    line-height: 1.62;
+  }
+
+  p :global(code) {
+    font-family: var(--sl-font-mono);
+    font-size: 0.84em;
+  }
+
+  @media (max-width: 62rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

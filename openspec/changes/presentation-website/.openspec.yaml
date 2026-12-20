@@ -1,0 +1,6 @@
+schema: spec-driven
+created: 2026-12-20
+goal: Give agents-vocabulary a presentation website and docs handbook built from
+  the repo's own docs, with the treemap mark as logo and favicon, deployed to
+  GitHub Pages under /agents-vocabulary/
+skip_specs: true

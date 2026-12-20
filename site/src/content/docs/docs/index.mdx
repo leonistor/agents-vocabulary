@@ -1,0 +1,73 @@
+---
+title: Documentation
+description: Everything vocab does — the method, the config, the commands, the view and the real glossaries.
+tableOfContents: false
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+`agents-vocabulary` is a small, deterministic CLI and a method for **vocabulary standardisation
+across code, docs and AI coding agents**. Declare canonical terms and the words they retire in one
+config; `vocab check` keeps retired words out of the corpus, `vocab table` generates the
+`AGENTS.md` table from the same config, `vocab spread` measures a term before and after a sweep,
+and `vocab view` draws the vocabulary as a read-only offline page.
+
+## Start here
+
+<CardGrid>
+  <LinkCard
+    title="Getting started"
+    href="getting-started/"
+    description="Install the CLI, paste the first table and wire the guard into tests or CI."
+  />
+  <LinkCard
+    title="Config: vocabulary.json"
+    href="config/"
+    description="The one file that declares canonical terms, retirements, the corpus and reasoned allow entries."
+  />
+  <LinkCard
+    title="Commands"
+    href="commands/"
+    description="All seven commands, their flags, exit codes and the difference between spread and view."
+  />
+  <LinkCard
+    title="Viewing the vocabulary"
+    href="view/"
+    description="Four layouts, kept versus drift, corpus scope, and how to read the numbers."
+  />
+</CardGrid>
+
+## The method and the agent contract
+
+<CardGrid>
+  <LinkCard
+    title="The method"
+    href="method/"
+    description="When to use it, the eight steps, packaging rules, traps and project knobs."
+  />
+  <LinkCard
+    title="Using vocab with agents"
+    href="agents/"
+    description="The AGENTS.md contract, per-agent notes for Claude Code, Codex and OpenCode, and the optional skills."
+  />
+</CardGrid>
+
+## Proof and history
+
+<CardGrid>
+  <LinkCard
+    title="Real glossaries"
+    href="examples/"
+    description="Six committed vocabularies — Twenty CRM, Yazi, FastAPI, Traefik, the servers fleet and a demo fixture."
+  />
+  <LinkCard
+    title="Nine-repository demo"
+    href="demo/"
+    description="The method run end to end on nine public repositories, with before/after spread and compare links."
+  />
+  <LinkCard
+    title="Changelog"
+    href="changelog/"
+    description="Released changes, kept in Keep a Changelog form."
+  />
+</CardGrid>

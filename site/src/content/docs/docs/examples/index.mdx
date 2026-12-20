@@ -1,0 +1,50 @@
+---
+title: Real glossaries
+description: Six committed vocabularies — five adapted from public projects plus a tiny runnable fixture.
+tableOfContents: false
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+Each example directory carries a project summary, `vocabulary.json`, a sample corpus under
+`openspec/`, and the generated `AGENTS.md` table. Every one passes `vocab check` and
+`vocab table --check` from the repository root.
+
+<CardGrid>
+  <LinkCard
+    title="Twenty CRM"
+    href="twenty/"
+    description="company retires account; opportunity retires deal — keeping the linked-mailbox sense of connected account through allow entries."
+  />
+  <LinkCard
+    title="Yazi"
+    href="yazi/"
+    description="folder retires directory, while OS path terms and Rust identifiers such as FileType::Directory stay through reasoned allow entries."
+  />
+  <LinkCard
+    title="FastAPI"
+    href="fastapi/"
+    description="path operation retires endpoint, keeping deliberate synonym mentions for readers and an external Starlette URL as allow entries."
+  />
+  <LinkCard
+    title="Traefik"
+    href="traefik/"
+    description="install configuration retires static configuration; routing configuration retires dynamic configuration — keeping the style guide's quotation."
+  />
+  <LinkCard
+    title="servers fleet"
+    href="servers/"
+    description="target retires server, machine and box; stack retires tool. Five terms with hostnames, paths and frozen scenario names kept as allows."
+  />
+  <LinkCard
+    title="demo fixture"
+    href="demo/"
+    description="A tiny runnable fixture: blueprint, mold, specimen and view, with one allow entry and a sample contract."
+  />
+</CardGrid>
+
+## The nine-repository demo
+
+The method was also run end to end on nine public repositories — six popular open-source projects
+and three personal repositories, each on a pushed `vocab-demo` branch with before/after spread
+and a compare link. See the [nine-repository demo](../demo/).

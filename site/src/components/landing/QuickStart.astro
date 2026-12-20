@@ -1,0 +1,56 @@
+---
+---
+
+<section class="av-section not-content">
+  <div class="av-wrap grid">
+    <div>
+      <p class="av-eyebrow">Quick start</p>
+      <h2 class="av-h2">Start in three commands.</h2>
+      <p class="av-lede">
+        Install the published CLI (Node ≥ 20.18), write one <code>vocabulary.json</code>, and put the two checks in your test suite or CI. Then paste the first table under a <code>## Vocabulary</code> heading once and let <code>vocab table --write</code> maintain it.
+      </p>
+      <ul class="links">
+        <li><a class="av-link" href="docs/getting-started/">Getting started <span aria-hidden="true">→</span></a></li>
+        <li><a class="av-link" href="docs/config/">Config reference <span aria-hidden="true">→</span></a></li>
+        <li><a class="av-link" href="docs/commands/">All commands <span aria-hidden="true">→</span></a></li>
+        <li><a class="av-link" href="docs/agents/">Guarding an agent contract <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+
+    <div class="av-panel dark">
+      <div class="av-panel-head"><span>terminal</span><span>npm &amp; CI</span></div>
+      <pre class="av-pre"><code><span class="muted"># Node ≥ 20.18; Bun only for development</span>
+<span class="prompt">$</span> npm install -g agents-vocabulary
+<span class="prompt">$</span> vocab check
+<span class="prompt">$</span> vocab table --check AGENTS.md
+
+<span class="muted"># measure a sweep, draw the map</span>
+<span class="prompt">$</span> vocab spread deal account
+<span class="prompt">$</span> vocab view --out vocab-view.html</code></pre>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .links {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 55rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

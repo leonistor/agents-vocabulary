@@ -1,0 +1,170 @@
+---
+const layouts = [
+  { id: "treemap", label: "Treemap" },
+  { id: "pack", label: "Circle packing" },
+  { id: "bars", label: "Stacked bars" },
+  { id: "heatmap", label: "Heatmap" },
+];
+const initial = layouts.find((layout) => layout.id === "bars") ?? layouts[0];
+---
+
+<section class="av-section not-content" data-view-showcase>
+  <div class="av-wrap">
+    <p class="av-eyebrow">See it</p>
+    <h2 class="av-h2">Look at a real vocabulary.</h2>
+    <p class="av-lede">
+      These are the generated <code>vocab view</code> pages for <code>examples/servers</code> — one
+      self-contained HTML file each, inline CSS and SVG, no scripts, no network. Switch layouts:
+    </p>
+
+    <div class="showcase">
+      <div class="bar">
+        <div class="tabs" role="tablist" aria-label="vocab view layouts">
+          {
+            layouts.map((layout) => (
+              <a
+                role="tab"
+                id={`tab-${layout.id}`}
+                href={`demo/servers-${layout.id}.html`}
+                aria-selected={layout.id === initial.id ? "true" : "false"}
+                aria-controls="view-frame"
+                tabindex={layout.id === initial.id ? 0 : -1}
+                data-src={`demo/servers-${layout.id}.html`}
+                data-label={layout.label}
+              >
+                {layout.label}
+              </a>
+            ))
+          }
+        </div>
+        <a
+          class="open"
+          href={`demo/servers-${initial.id}.html`}
+          target="_blank"
+          rel="noopener"
+          data-open
+        >
+          Open full page <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <iframe
+        id="view-frame"
+        src={`demo/servers-${initial.id}.html`}
+        title={`vocab view for examples/servers — ${initial.label} layout`}></iframe>
+    </div>
+
+    <p class="av-note">
+      5 terms · 24 mentions · 9 canonical · 15 kept · 0 drift. A retired occurrence inside a reasoned allow match is <strong>kept</strong>; only uncovered retired mentions count as <strong>drift</strong>. <a class="av-link" href="docs/view/">Reading the numbers →</a>
+    </p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector("[data-view-showcase]");
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    const frame = root.querySelector("#view-frame");
+    const open = root.querySelector("[data-open]");
+
+    const activate = (tab) => {
+      tabs.forEach((item) => {
+        const on = item === tab;
+        item.setAttribute("aria-selected", on ? "true" : "false");
+        item.tabIndex = on ? 0 : -1;
+      });
+      const src = tab.dataset.src;
+      if (frame) {
+        frame.src = src;
+        frame.title = `vocab view for examples/servers — ${tab.dataset.label} layout`;
+      }
+      if (open) open.href = src;
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", (event) => {
+        event.preventDefault();
+        activate(tab);
+      });
+      tab.addEventListener("keydown", (event) => {
+        let next = null;
+        if (event.key === "ArrowRight") next = tabs[(index + 1) % tabs.length];
+        else if (event.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
+        else if (event.key === "Home") next = tabs[0];
+        else if (event.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          event.preventDefault();
+          next.focus();
+          activate(next);
+        }
+      });
+    });
+  }
+</script>
+
+<style>
+  .showcase {
+    margin-top: 1.75rem;
+    overflow: hidden;
+    border: 1px solid var(--av-border);
+    border-radius: 16px;
+    background: var(--av-card);
+    box-shadow: 0 14px 34px -28px rgba(15, 23, 42, 0.4);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--av-border);
+    background: var(--av-canvas);
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .tabs a {
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    color: var(--av-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .tabs a:hover {
+    color: var(--av-ink);
+    background: var(--av-card);
+  }
+
+  .tabs a[aria-selected="true"] {
+    background: var(--av-ink);
+    color: var(--av-card);
+  }
+
+  .open {
+    color: var(--sl-color-text-accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .open:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: clamp(520px, 60vw, 740px);
+    border: 0;
+    background: #f8fafc;
+  }
+</style>

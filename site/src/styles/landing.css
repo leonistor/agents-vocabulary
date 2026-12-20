@@ -1,0 +1,176 @@
+/*
+ * Shared landing layout. Imported once by src/content/docs/index.mdx; section-specific
+ * looks live in their Astro components. No webfonts, no motion beyond hover/focus.
+ */
+html[data-has-hero] .content-panel {
+  padding: 0;
+}
+
+html[data-has-hero] .sl-container {
+  max-width: none;
+}
+
+html[data-has-hero] .sl-container > * + *,
+html[data-has-hero] .sl-markdown-content > * + * {
+  margin-top: 0;
+}
+
+html[data-has-hero] main {
+  padding-bottom: 0;
+}
+
+/* The empty Starlight pagination footer is not wanted after the landing footer. */
+html[data-has-hero] footer.sl-flex {
+  display: none;
+}
+
+.av-section {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  background: var(--av-card);
+  border-bottom: 1px solid var(--av-border);
+  color: var(--av-secondary);
+}
+
+.av-section.tint {
+  background: var(--av-canvas);
+}
+
+.av-wrap {
+  max-width: var(--av-max-width);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.av-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sl-color-text-accent);
+}
+
+.av-h2 {
+  margin: 0 0 1rem;
+  max-width: 26ch;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--av-ink);
+  text-wrap: balance;
+}
+
+.av-lede {
+  margin: 0;
+  max-width: 66ch;
+  color: var(--av-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.av-note {
+  margin: 1.25rem 0 0;
+  max-width: 78ch;
+  color: var(--av-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.av-lede code,
+.av-note code,
+.av-section p code {
+  padding: 0.08em 0.35em;
+  border: 1px solid var(--av-border);
+  border-radius: 4px;
+  background: var(--sl-color-bg-inline-code);
+  color: var(--av-ink);
+  font-family: var(--sl-font-mono);
+  font-size: 0.86em;
+}
+
+.av-link {
+  color: var(--sl-color-text-accent);
+  text-underline-offset: 2px;
+}
+
+.av-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.av-section h2,
+.av-section h3,
+.av-section strong {
+  color: var(--av-ink);
+}
+
+.av-panel {
+  overflow: hidden;
+  border: 1px solid var(--av-border);
+  border-radius: 12px;
+  background: var(--av-card);
+  box-shadow: 0 14px 34px -28px rgba(15, 23, 42, 0.4);
+}
+
+.av-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.95rem;
+  border-bottom: 1px solid var(--av-border);
+  background: var(--av-canvas);
+  color: var(--av-muted);
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+}
+
+.av-pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: transparent;
+  color: var(--av-ink);
+  font-family: var(--sl-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.av-pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  white-space: pre;
+}
+
+.av-panel.dark {
+  border-color: #1e293b;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.av-panel.dark .av-panel-head {
+  border-color: #1e293b;
+  background: #111c33;
+  color: #94a3b8;
+}
+
+.av-panel.dark .av-pre {
+  color: #e2e8f0;
+}
+
+.av-panel.dark .av-pre .prompt {
+  color: #56b4e9;
+  user-select: none;
+}
+
+.av-panel.dark .av-pre .muted {
+  color: #94a3b8;
+}
+
+.av-panel.dark .av-pre .fail {
+  color: #fca5a5;
+}

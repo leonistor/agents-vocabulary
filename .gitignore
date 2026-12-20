@@ -2,3 +2,16 @@ node_modules/
 .DS_Store
 .cache/
 eval/results/
+
+# site build output and generated content (root dist/ stays tracked for npm)
+site/dist/
+site/.astro/
+site/src/content/docs/docs/method.md
+site/src/content/docs/docs/agents.md
+site/src/content/docs/docs/demo.md
+site/src/content/docs/docs/changelog.md
+site/src/content/docs/docs/examples/*.md
+!site/src/content/docs/docs/examples/index.md
+site/public/demo/
+site/public/images/
+site/src/data/

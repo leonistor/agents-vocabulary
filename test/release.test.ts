@@ -34,6 +34,11 @@ describe("release gate", () => {
     expect(EXPECTED_FILES).toContain("docs/images/vocab-view-layouts.png");
   });
 
+  test("allowlists the presentation website research note but not its assets", () => {
+    expect(EXPECTED_FILES).toContain("docs/research/2026-12-20-presentation-website.md");
+    expect(EXPECTED_FILES.some((path) => path.startsWith("docs/research/assets/"))).toBe(false);
+  });
+
   test("accepts the allowlist and rejects an unexpected or missing tarball file", () => {
     expect(fileFindings(EXPECTED_FILES)).toEqual([]);
     expect(fileFindings([...EXPECTED_FILES, ".env"])).toContain("unexpected file: .env");
