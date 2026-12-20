@@ -2,11 +2,11 @@
 
 # agents-vocabulary — status
 
-**State: `in-flight`** — 1 active change(s): `vocabulary-view`. Run `openspec status --all`.
+**State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-20T07:35:05.262Z; regenerate with `bun run status`.
+Generated 2026-12-20T07:38:01.293Z; regenerate with `bun run status`.
 
-## Capabilities — 8 specs, 28 requirements
+## Capabilities — 9 specs, 41 requirements
 
 | Spec | What it is | Requirements |
 | --- | --- | --- |
@@ -18,15 +18,17 @@ Generated 2026-12-20T07:35:05.262Z; regenerate with `bun run status`.
 | `thesaurus-lookup` | Gives an author deciding a canonical word quick access to synonyms and semantic neighbours, so a candidate can be… | 2 |
 | `vocabulary-gate` | Keeps a project's retired words out of its contract corpus: one config declares the canonical terms, the words they… | 5 |
 | `vocabulary-table` | Keeps the human-readable vocabulary table in a project's agent contract in step with the config that drives the gate, so… | 3 |
+| `vocabulary-view` | Shows a project's vocabulary as an offline, deterministic picture derived from `vocabulary.json` and its corpus, so a… | 13 |
 
-## In flight — 1
+## In flight — 0
 
-- `vocabulary-view` — `vocabulary.json` and its generated table say which word is canonical and what it retires, but not how the standard sits… Tasks 16/16. Next: All planning artifacts are complete.
+_None._
 
-## Shipped — 16 archives, newest first
+## Shipped — 17 archives, newest first
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
+| 2026-12-20 | `2026-12-20-vocabulary-view` | 16/16 | `vocabulary.json` and its generated table say which word is canonical and what it retires, but not how the standard sits… |
 | 2026-12-18 | `2026-12-18-vocab-maintenance-skill` | 7/7 | The roadmap's four-skill split is researched, and the global `vocab` skill today is a 35-line catch-all hard-coded to… |
 | 2026-12-18 | `2026-12-18-separate-skills-research` | 6/6 | The roadmap asks for separate agent skills — maintenance, setup, evaluate-repo and suggestions. |
 | 2026-12-18 | `2026-12-18-runtime-portability-research` | 7/7 | Leo decided that forcing Bun on users would be a mistake. |
