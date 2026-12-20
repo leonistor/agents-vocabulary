@@ -3,7 +3,7 @@
     "version": "0.3.1",
     "description": "Deterministic vocabulary linter for AI coding agents: keep one word per concept, fail on retired words, generate the AGENTS.md table and map the spread.",
     "license": "MIT",
-    "homepage": "https://github.com/leonistor/agents-vocabulary#readme",
+    "homepage": "https://leonistor.github.io/agents-vocabulary/",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/leonistor/agents-vocabulary.git"

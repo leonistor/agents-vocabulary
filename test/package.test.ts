@@ -31,7 +31,7 @@ describe("package metadata", () => {
     expect(packageJson.description).toBe(
       "Deterministic vocabulary linter for AI coding agents: keep one word per concept, fail on retired words, generate the AGENTS.md table and map the spread.",
     );
-    expect(packageJson.homepage).toBe("https://github.com/leonistor/agents-vocabulary#readme");
+    expect(packageJson.homepage).toBe("https://leonistor.github.io/agents-vocabulary/");
     expect(packageJson.repository).toEqual({
       type: "git",
       url: "git+https://github.com/leonistor/agents-vocabulary.git",

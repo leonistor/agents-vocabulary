@@ -8,6 +8,8 @@
 [![CI](https://github.com/leonistor/agents-vocabulary/actions/workflows/ci.yml/badge.svg)](https://github.com/leonistor/agents-vocabulary/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+**[Docs and live demo →](https://leonistor.github.io/agents-vocabulary/)**
+
 `agents-vocabulary` is a small, deterministic CLI and a method for **vocabulary standardisation
 across code, docs and AI coding agents**. A project declares its canonical terms and the words
 they retire in one config file; `vocab check` keeps
