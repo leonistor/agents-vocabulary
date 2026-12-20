@@ -3,12 +3,28 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, symlinkSync } 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import packageJson from "../package.json" with { type: "json" };
+import { dependencyFindings } from "../scripts/release.ts";
 
 const ROOT = join(import.meta.dir, "..");
 const BIN = join(ROOT, packageJson.bin.vocab);
 const temp = mkdtempSync(join(tmpdir(), "vocab-bin-"));
 
 afterAll(() => rmSync(temp, { recursive: true, force: true }));
+
+describe("package dependencies", () => {
+  test("pins d3-hierarchy as the only runtime dependency", () => {
+    expect(packageJson.dependencies).toEqual({ "d3-hierarchy": "3.1.3" });
+    expect(dependencyFindings(packageJson.dependencies)).toEqual([]);
+  });
+
+  test("rejects a drifted or second runtime dependency", () => {
+    expect(dependencyFindings({ "d3-hierarchy": "^3.1.3" })).toEqual([
+      'dependencies must be exactly { "d3-hierarchy": "3.1.3" }, got {"d3-hierarchy":"^3.1.3"}',
+    ]);
+    expect(dependencyFindings({ "d3-hierarchy": "3.1.3", "left-pad": "1.3.0" })).toHaveLength(1);
+    expect(dependencyFindings({})).toHaveLength(1);
+  });
+});
 
 describe("package bin", () => {
   test("points npm at a published executable JavaScript launcher", () => {

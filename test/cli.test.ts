@@ -316,3 +316,121 @@ describe("vocab CLI", () => {
     expect(await readFile(join(root, "AGENTS.md"), "utf8")).toBe(before);
   });
 });
+
+describe("vocab view CLI", () => {
+  test("renders a self-contained treemap by default and prints the model with --json", () => {
+    const html = run("view");
+    expect(html.code).toBe(0);
+    expect(html.stdout).toContain("<!doctype html>");
+    expect(html.stdout).toContain('data-layout="treemap"');
+    expect(html.stdout).toContain('data-layout="bars-companion"');
+    expect(html.stdout).toContain("<svg");
+    expect(html.stdout).toContain("<table>");
+    expect(html.stdout).not.toContain("<script");
+    expect(html.stdout).not.toMatch(/\s(?:src|href)=/);
+
+    const json = run("view", "--json");
+    expect(json.code).toBe(0);
+    const model = JSON.parse(json.stdout);
+    expect(model.scope).toMatchObject({ files: 1, mentions: 2 });
+    expect(model.terms.map((term: { canonical: string }) => term.canonical)).toEqual(["mold", "view"]);
+    expect(model.terms[0].canonicalCount).toBe(1);
+    expect(model.terms[0].retired).toContainEqual({ phrase: "template", count: 1, kept: 1, drift: 0, files: 1 });
+  });
+
+  test("renders each layout and hierarchical --by mode", () => {
+    for (const layout of ["treemap", "pack", "bars", "heatmap"]) {
+      const result = run("view", "--layout", layout);
+      expect(result.code).toBe(0);
+      expect(result.stdout).toContain(`data-layout="${layout}"`);
+      expect(result.stdout).toContain("<svg");
+    }
+    for (const by of ["term", "group", "retired"]) {
+      const result = run("view", "--layout=treemap", `--by=${by}`);
+      expect(result.code).toBe(0);
+      expect(result.stdout).toContain('data-layout="treemap"');
+    }
+    expect(run("view", "--layout", "pack", "--by", "retired").code).toBe(0);
+    expect(run("view", "--help").stdout).toContain("vocab view");
+  });
+
+  test("rejects invalid layouts, modes and flag combinations", () => {
+    const barsBy = run("view", "--layout", "bars", "--by", "term");
+    expect(barsBy.code).toBe(1);
+    expect(barsBy.stderr).toContain("view --layout bars does not accept --by");
+    const heatBy = run("view", "--layout", "heatmap", "--by", "group");
+    expect(heatBy.code).toBe(1);
+    expect(heatBy.stderr).toContain("view --layout heatmap does not accept --by");
+    const badLayout = run("view", "--layout", "grid");
+    expect(badLayout.code).toBe(1);
+    expect(badLayout.stderr).toContain("--layout must be one of treemap, pack, bars, heatmap");
+    const badBy = run("view", "--by", "team");
+    expect(badBy.code).toBe(1);
+    expect(badBy.stderr).toContain("--by must be one of term, group, retired");
+    const extra = run("view", "extra");
+    expect(extra.code).toBe(1);
+    expect(extra.stderr).toContain("view takes no positional arguments");
+    const both = run("view", "--json", "--out", "x.html");
+    expect(both.code).toBe(1);
+    expect(both.stderr).toContain("view uses --json or --out, not both");
+    const otherCommand = run("spread", "theme", "--layout", "treemap");
+    expect(otherCommand.code).toBe(1);
+    expect(otherCommand.stderr).toContain("spread does not accept --layout");
+    const missingConfig = run("view", "--config", "missing.json");
+    expect(missingConfig.code).toBe(1);
+    expect(missingConfig.stderr).toContain("config not found");
+  });
+
+  test("--out writes the same page atomically and leaves files alone on failure", async () => {
+    const expected = run("view").stdout;
+    const out = run("view", "--layout", "bars", "--out", "view.html");
+    expect(out.code).toBe(0);
+    expect(out.stdout).toBe("");
+    expect(await readFile(join(root, "view.html"), "utf8")).toBe(run("view", "--layout", "bars").stdout);
+    expect(run("view", "--out", "view.html").code).toBe(0);
+    expect(await readFile(join(root, "view.html"), "utf8")).toBe(expected);
+
+    const missing = run("view", "--out", join("nowhere", "view.html"));
+    expect(missing.code).toBe(1);
+    expect(missing.stderr).toContain("cannot write");
+
+    const locked = join(root, "locked");
+    await mkdir(locked);
+    const target = join(locked, "view.html");
+    await writeFile(target, "old");
+    const { chmod } = await import("node:fs/promises");
+    await chmod(locked, 0o555);
+    try {
+      const failed = run("view", "--out", target);
+      expect(failed.code).toBe(1);
+      expect(failed.stderr).toContain("cannot write");
+      expect(await readFile(target, "utf8")).toBe("old");
+    } finally {
+      await chmod(locked, 0o755);
+      await rm(locked, { recursive: true, force: true });
+    }
+    await rm(join(root, "view.html"), { force: true });
+  });
+
+  test("zero mentions exits 0 with a page listing declared terms; empty corpus fails", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "vocab-view-empty-"));
+    try {
+      await writeFile(join(dir, "vocabulary.json"), JSON.stringify({ corpus: ["spec.md"], terms: [{ canonical: "mold" }] }));
+      await writeFile(join(dir, "spec.md"), "unrelated words only");
+      const zero = Bun.spawnSync(["bun", CLI, "view"], { cwd: dir, stdout: "pipe", stderr: "pipe" });
+      expect(zero.exitCode).toBe(0);
+      expect(zero.stdout.toString()).toContain("No vocabulary mentions were found in the corpus.");
+      expect(zero.stdout.toString()).toContain("<strong>mold</strong>");
+      const json = Bun.spawnSync(["bun", CLI, "view", "--json"], { cwd: dir, stdout: "pipe", stderr: "pipe" });
+      expect(json.exitCode).toBe(0);
+      expect(JSON.parse(json.stdout.toString()).scope.mentions).toBe(0);
+
+      await writeFile(join(dir, "vocabulary.json"), JSON.stringify({ corpus: ["missing/**/*.md"], terms: [{ canonical: "mold" }] }));
+      const empty = Bun.spawnSync(["bun", CLI, "view"], { cwd: dir, stdout: "pipe", stderr: "pipe" });
+      expect(empty.exitCode).toBe(1);
+      expect(empty.stderr.toString()).toContain("corpus matched no files");
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});

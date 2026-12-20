@@ -162,6 +162,15 @@ in live prose. Expect a second, docs-only commit.
   `argus-forge` used the change's design `## Rejected alternatives`; `servers` recorded numbered
   decisions in `docs/BRIEF.md`. Name the file; do not leave the refusals in a scratch note.
 
+## Show the map
+
+`vocab view` turns the standard into a read-only picture: a treemap (default), circle packing,
+stacked bars or a term × group heatmap, printed as one self-contained offline HTML page or a JSON
+model with `--json`. It counts the config's corpus (the same files as `vocab check`), not the whole
+tree like `vocab spread`, and splits retired occurrences into those kept by allow entries and
+drift. Use it to open a review or explain the standard, never as a gate: `vocab check` and
+`vocab table --check` stay the enforcement. Nothing is written except `--out`.
+
 ## Traps, all met
 
 - A regex that looks right is not right (`boxes?` matched "boxe" and "boxes" and never "box"). The

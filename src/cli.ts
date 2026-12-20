@@ -8,6 +8,9 @@ import { lookupWords, type LookupMode } from "./datamuse.ts";
 import { checkVocabulary } from "./patterns.ts";
 import { spreadWords } from "./spread.ts";
 import { checkTable, renderTable, writeTable } from "./table.ts";
+import type { ViewMode } from "./view/layout.ts";
+import { analyzeVocabulary } from "./view/model.ts";
+import { renderPage, VIEW_LAYOUTS, type ViewLayout } from "./view/render.ts";
 
 const USAGE = `vocab — one word per concept, kept true
 
@@ -15,6 +18,8 @@ Usage:
   vocab check    [--config <file>] [--json]
   vocab table    [--config <file>] [--check <file> | --write <file>]
   vocab spread   <word|phrase>... [--config <file>] [--json]
+  vocab view     [--config <file>] [--layout treemap|pack|bars|heatmap] [--by term|group|retired]
+                 [--out <file>] [--json]
   vocab synonyms <word> [--limit <1-100>] [--json]
   vocab neighbours <phrase> [--limit <1-100>] [--json]
   vocab help
@@ -23,6 +28,7 @@ Commands:
   check       fail on a retired word in the corpus, or on a stale allow entry
   table       print the canonical vocabulary table; check or write it in a file
   spread      count a word per top-level tree, case-insensitive, with its derived plural
+  view        render a read-only, offline treemap, circle packing, bars or heatmap of the vocabulary
   synonyms    Datamuse synonyms for a word (naming aid, network)
   neighbours  Datamuse words similar in meaning to a phrase (naming aid, network)
 
@@ -33,14 +39,19 @@ type Flags = {
   config?: string;
   check?: string;
   write?: string;
+  layout?: ViewLayout;
+  by?: ViewMode;
+  out?: string;
   limit?: number;
   json: boolean;
   help: boolean;
 };
 
+const VIEW_MODES: readonly ViewMode[] = ["term", "group", "retired"];
+
 type ParsedArgs = { command?: string; positional: string[]; flags: Flags; error?: string };
 
-const VALUE_FLAGS = new Set(["--config", "--check", "--write", "--limit"]);
+const VALUE_FLAGS = new Set(["--config", "--check", "--write", "--layout", "--by", "--out", "--limit"]);
 
 function applyValueFlag(name: string, value: string, flags: Flags): string | undefined {
   if (value.length === 0) return `${name} needs a value`;
@@ -54,6 +65,22 @@ function applyValueFlag(name: string, value: string, flags: Flags): string | und
   }
   if (name === "--write") {
     flags.write = value;
+    return undefined;
+  }
+  if (name === "--layout") {
+    if (!(VIEW_LAYOUTS as readonly string[]).includes(value)) {
+      return `--layout must be one of ${VIEW_LAYOUTS.join(", ")}`;
+    }
+    flags.layout = value as ViewLayout;
+    return undefined;
+  }
+  if (name === "--by") {
+    if (!VIEW_MODES.includes(value as ViewMode)) return `--by must be one of ${VIEW_MODES.join(", ")}`;
+    flags.by = value as ViewMode;
+    return undefined;
+  }
+  if (name === "--out") {
+    flags.out = value;
     return undefined;
   }
   const limit = Number(value);
@@ -106,13 +133,14 @@ function parseArgs(argv: string[]): ParsedArgs {
   return { command, positional: rest, flags };
 }
 
-type FlagName = "config" | "check" | "write" | "limit" | "json";
+type FlagName = "config" | "check" | "write" | "layout" | "by" | "out" | "limit" | "json";
 
 const ALLOWED_FLAGS: Record<string, ReadonlySet<FlagName>> = {
   help: new Set(),
   check: new Set(["config", "json"]),
   table: new Set(["config", "check", "write"]),
   spread: new Set(["config", "json"]),
+  view: new Set(["config", "layout", "by", "out", "json"]),
   synonyms: new Set(["limit", "json"]),
   neighbours: new Set(["limit", "json"]),
 };
@@ -127,6 +155,9 @@ function assertAllowedFlags(command: string, flags: Flags): void {
   if (flags.config !== undefined) used.push("config");
   if (flags.check !== undefined) used.push("check");
   if (flags.write !== undefined) used.push("write");
+  if (flags.layout !== undefined) used.push("layout");
+  if (flags.by !== undefined) used.push("by");
+  if (flags.out !== undefined) used.push("out");
   if (flags.limit !== undefined) used.push("limit");
   if (flags.json) used.push("json");
   for (const name of used) {
@@ -252,6 +283,36 @@ async function runSpread(words: string[], flags: Flags): Promise<number> {
   return 0;
 }
 
+async function runView(positional: string[], flags: Flags): Promise<number> {
+  if (positional.length > 0) throw argError("view takes no positional arguments");
+  if (flags.json && flags.out) throw argError("view uses --json or --out, not both");
+  const layout = flags.layout ?? "treemap";
+  const mode = flags.by ?? "term";
+  if (flags.by !== undefined && (layout === "bars" || layout === "heatmap")) {
+    throw argError(`view --layout ${layout} does not accept --by`);
+  }
+  const config = await loadConfig(flags.config ?? DEFAULT_CONFIG);
+  const files = await readCorpus(config);
+  const analysis = analyzeVocabulary(config, files);
+  if (flags.json) {
+    console.log(JSON.stringify(analysis, null, 2));
+    return 0;
+  }
+  const html = renderPage(analysis, { layout, mode });
+  if (flags.out) {
+    const file = resolve(process.cwd(), flags.out);
+    try {
+      await writeFileAtomic(file, html);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      throw new VocabError(`cannot write ${flags.out}: ${reason}`);
+    }
+    return 0;
+  }
+  process.stdout.write(html);
+  return 0;
+}
+
 async function runLookup(mode: LookupMode, positional: string[], flags: Flags): Promise<number> {
   if (positional.length !== 1 || positional[0].trim().length === 0) {
     throw argError(`${mode} needs exactly one word or quoted phrase`);
@@ -297,6 +358,9 @@ async function main(argv: string[]): Promise<number> {
     case "spread":
       assertAllowedFlags(command, flags);
       return runSpread(positional, flags);
+    case "view":
+      assertAllowedFlags(command, flags);
+      return runView(positional, flags);
     case "synonyms":
       assertAllowedFlags(command, flags);
       return runLookup("synonyms", positional, flags);

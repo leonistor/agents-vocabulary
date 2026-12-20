@@ -17,6 +17,12 @@ describe("release gate", () => {
     expect(parsePackFiles(json)).toEqual(["bin/vocab.js", "dist/src/cli.js"]);
   });
 
+  test("allowlists the compiled view modules", () => {
+    expect(EXPECTED_FILES).toContain("dist/src/view/layout.js");
+    expect(EXPECTED_FILES).toContain("dist/src/view/model.js");
+    expect(EXPECTED_FILES).toContain("dist/src/view/render.js");
+  });
+
   test("accepts the allowlist and rejects an unexpected or missing tarball file", () => {
     expect(fileFindings(EXPECTED_FILES)).toEqual([]);
     expect(fileFindings([...EXPECTED_FILES, ".env"])).toContain("unexpected file: .env");

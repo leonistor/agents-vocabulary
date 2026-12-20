@@ -4,7 +4,7 @@
 
 **State: `in-flight`** — 1 active change(s): `vocabulary-view`. Run `openspec status --all`.
 
-Generated 2026-12-20T07:14:36.583Z; regenerate with `bun run status`.
+Generated 2026-12-20T07:35:05.262Z; regenerate with `bun run status`.
 
 ## Capabilities — 8 specs, 28 requirements
 
@@ -21,7 +21,7 @@ Generated 2026-12-20T07:14:36.583Z; regenerate with `bun run status`.
 
 ## In flight — 1
 
-- `vocabulary-view` — `vocabulary.json` and its generated table say which word is canonical and what it retires, but not how the standard sits… Tasks 0/16. Next: All planning artifacts are complete.
+- `vocabulary-view` — `vocabulary.json` and its generated table say which word is canonical and what it retires, but not how the standard sits… Tasks 16/16. Next: All planning artifacts are complete.
 
 ## Shipped — 16 archives, newest first
 

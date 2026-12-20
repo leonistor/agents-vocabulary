@@ -34,6 +34,9 @@ export const EXPECTED_FILES = [
   "dist/src/patterns.js",
   "dist/src/spread.js",
   "dist/src/table.js",
+  "dist/src/view/layout.js",
+  "dist/src/view/model.js",
+  "dist/src/view/render.js",
   "package.json",
 ];
 
@@ -52,6 +55,13 @@ export function fileFindings(files: string[]): string[] {
   ];
 }
 
+/** The package ships exactly one runtime dependency, pinned; the layout port stays out. */
+export function dependencyFindings(dependencies: Record<string, string> | undefined): string[] {
+  const entries = Object.entries(dependencies ?? {});
+  if (entries.length === 1 && entries[0][0] === "d3-hierarchy" && entries[0][1] === "3.1.3") return [];
+  return [`dependencies must be exactly { "d3-hierarchy": "3.1.3" }, got ${JSON.stringify(dependencies ?? {})}`];
+}
+
 export function manifestFindings(pkg: typeof packageJson, binSource: string): string[] {
   const findings: string[] = [];
   if (pkg.name !== "agents-vocabulary") findings.push(`package name is ${pkg.name}`);
@@ -62,6 +72,7 @@ export function manifestFindings(pkg: typeof packageJson, binSource: string): st
   const engines = pkg.engines as Record<string, string>;
   if (engines.node !== ">=20.18.0") findings.push(`engines.node must be >=20.18.0, got ${JSON.stringify(engines.node)}`);
   if (engines.bun) findings.push("engines.bun must not pin users to Bun");
+  findings.push(...dependencyFindings((pkg as { dependencies?: Record<string, string> }).dependencies));
   return findings;
 }
 

@@ -87,6 +87,11 @@ roots above (or `~/.claude/skills/`, `~/.agents/skills/` or `~/.config/opencode/
 personal use), keeping one copy across roots. It runs `vocab` from PATH, ships no scripts and stays
 offline; detailed rules are in its `references/gate-rules.md`.
 
+A second optional skill, [`skills/vocab-view/SKILL.md`](../skills/vocab-view/SKILL.md), explains
+the read-only `vocab view` picture: when to run it, how to choose a layout, and how to read kept
+versus drift and the corpus scope. It is equally copy-only, is not in the npm package, and is
+never a gate input.
+
 ## Troubleshooting
 
 - **Stale allow entry:** the phrase no longer matches the corpus; remove it or correct it — an empty

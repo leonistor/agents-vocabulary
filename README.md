@@ -24,8 +24,12 @@ key, a UI label, an agent instruction. One canonical word makes code, docs and h
   file-level exemptions and no hand-written regex to drift out of step with the table.
 - **Measured, not guessed.** `vocab spread` reports per-tree counts (before and after a sweep)
   with derived plurals, so proposals quote numbers instead of handoff guesses.
-- **Small and quiet.** Zero runtime dependencies, no network for `check`/`table`/`spread`, and the
-  same input always gives the same output.
+- **A read-only picture.** `vocab view` draws the vocabulary from one corpus-scoped pass — a
+  treemap (default), circle packing, stacked bars or heatmap — with kept retired senses separated
+  from drift.
+- **Small and quiet.** One pinned runtime dependency (`d3-hierarchy`, zero transitive deps) for the
+  optional view, no network for `check`/`table`/`spread`/`view`, and the same input always gives the
+  same output.
 - **Built for agent contracts.** Put the generated table in `AGENTS.md` and run
   `vocab check` + `vocab table --check AGENTS.md` in the test suite or CI.
 
@@ -158,8 +162,9 @@ record is [`docs/research/2026-12-17-public-repo-demo.md`](docs/research/2026-12
 
 - [Node](https://nodejs.org) ≥ 20.18 for the published CLI. Bun is only a development tool
   (`bun:test`, `bun run`), not a requirement for users.
-- No runtime dependencies. `typescript` and `@types/bun` are dev dependencies; the published JS is
-  built from `src/` with `bun run build`.
+- One runtime dependency, `d3-hierarchy` (exact-pinned, zero transitive dependencies), used by
+  `vocab view`; `typescript`, `@types/bun` and `@types/d3-hierarchy` are dev dependencies. The
+  published JS is built from `src/` with `bun run build`.
 
 ## Install
 
@@ -242,6 +247,7 @@ cells all fail. `means`, `notes` and `retires` are trimmed.
 | `vocab table --check file` | Exits 0 when the vocabulary table in `file` matches the config; exits 1 naming the first differing row, a missing table included. Ignores vocabulary-shaped tables in fenced or indented code. |
 | `vocab table --write file` | Replaces the vocabulary table block in `file` from config; other prose, tables and code examples are untouched, line endings are preserved, and the write is atomic. Errors if no vocabulary table exists. |
 | `vocab spread <word\|phrase>... [--config file] [--json]` | Counts each query across the tree, case-insensitive, whole-term, with its derived plural, grouped by top-level directory (`(root)` for root files). Skips `.git`, `node_modules`, `dist`, `build`, `.cache`, `.next`, `.astro`, `coverage`, binary files (NUL byte or invalid UTF-8), and config `exclude`. Works without a config. |
+| `vocab view [--config file] [--layout treemap\|pack\|bars\|heatmap] [--by term\|group\|retired] [--out file] [--json]` | Prints a self-contained, offline HTML page of the vocabulary (inline CSS/SVG, no scripts); `--out` writes it atomically and `--json` prints the derived model. Corpus-scoped like `check`. Offline. |
 | `vocab synonyms <word> [--limit 1-100] [--json]` | Datamuse synonyms (`rel_syn`), one word per line. Network. |
 | `vocab neighbours "<phrase>" [--limit 1-100] [--json]` | Datamuse words with similar meaning (`ml`), one word per line. Network. |
 | `vocab help` | Usage. |
@@ -249,6 +255,31 @@ cells all fail. `means`, `notes` and `retires` are trimmed.
 Flags accept `--flag value` or `--flag=value`; flags not valid for the chosen command and extra
 positionals are rejected. Exit codes: `0` success, `1` findings, validation errors, lookup
 failures or usage errors.
+
+### Viewing the vocabulary
+
+`vocab view` derives a read-only model from the same corpus and matching rules as `vocab check`
+and prints one self-contained HTML page to stdout, or writes it atomically with `--out`:
+
+```sh
+vocab view --out vocab-view.html
+vocab view --layout pack --out pack.html
+vocab view --layout heatmap --out map.html
+vocab view --layout bars
+```
+
+- **Layouts:** `treemap` (default) splits term blocks into directory groups; `pack` is nested
+  circle packing; `bars` ranks terms with canonical, kept-by-allow and drift segments; `heatmap`
+  shows terms × directory groups. `--by term|group|retired` applies to `treemap` and `pack` only.
+- **Counts:** corpus-scoped like `check` (not whole-tree like `spread`); a retired occurrence
+  inside an allow match is **kept**, anything uncovered is **drift**. Zero-mention terms and
+  unlinked allow entries are listed in notes, and a visible data table carries the numbers.
+- **`--json`** prints the derived model (`scope`, `grouping`, `terms`, `allow`) instead of HTML.
+- Directory groups strip the prefix shared by the corpus files and use the next segment (`(root)`
+  for files without one), keeping the 16 largest groups per term and folding the rest into `other`.
+- `view` adds `d3-hierarchy@3.1.3` (exact pin, zero transitive dependencies) as the package's one
+  runtime dependency; the command is offline and deterministic. An optional
+  [`vocab-view` skill](skills/vocab-view/SKILL.md) explains how to run and read it.
 
 `synonyms` and `neighbours` are naming aids, never gate inputs: Datamuse knows general English and
 none of your project's senses. Use them when choosing a canonical word to spot collisions — looking
@@ -294,8 +325,9 @@ bun run changelog --check
 ```
 
 Layout: `src/config.ts` (load and validate config), `src/patterns.ts` (boundaries, retired
-patterns and check engine), `src/corpus.ts` (corpus globs), `src/table.ts` (render/check/write),
-`src/spread.ts` (per-tree count), `src/datamuse.ts` (network lookup), `src/cli.ts` (commands),
+patterns, shared match scan and check engine), `src/corpus.ts` (corpus globs), `src/table.ts`
+(render/check/write), `src/spread.ts` (per-tree count), `src/datamuse.ts` (network lookup),
+`src/view/` (model, layouts and HTML rendering for `vocab view`), `src/cli.ts` (commands),
 `scripts/status.ts` (generated `STATUS.md` and roadmap seal). [`openspec/`](openspec/) holds the specs
 and archived change records; `ROADMAP.md` is hand-written intent and `STATUS.md` is generated — see
 [`AGENTS.md`](AGENTS.md).

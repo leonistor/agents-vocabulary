@@ -64,6 +64,100 @@ export function allowPattern(phrase: string): RegExp {
 export type CorpusFile = { path: string; text: string };
 export type Hit = { path: string; line: number; word: string };
 
+export type RetiredMatch = {
+  path: string;
+  termIndex: number;
+  phrase: string;
+  start: number;
+  end: number;
+  line: number;
+  word: string;
+  covered: boolean;
+};
+
+export type AllowMatch = {
+  path: string;
+  entryIndex: number;
+  phrase: string;
+  start: number;
+  end: number;
+};
+
+/**
+ * One scan shared by the gate and the view: retired matches carry their term, phrase, line and
+ * whether an allow-entry match covers them; allow matches carry their entry. Matching rules are
+ * the gate's own (Unicode whole-term boundaries, derived plurals, longest phrase wins, allow
+ * phrases matched across whitespace runs).
+ */
+export function scanVocabulary({
+  files,
+  terms,
+  allow,
+}: {
+  files: CorpusFile[];
+  terms: Term[];
+  allow: AllowEntry[];
+}): { retired: RetiredMatch[]; allow: AllowMatch[] } {
+  const entryByPhrase = new Map<string, { termIndex: number; phrase: string }>();
+  terms.forEach((term, termIndex) => {
+    for (const phrase of term.retires ?? []) {
+      const trimmed = phrase.trim();
+      if (!entryByPhrase.has(trimmed)) entryByPhrase.set(trimmed, { termIndex, phrase: trimmed });
+    }
+  });
+  const phrases = [...entryByPhrase.keys()].sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0));
+  const anchored = new Map<string, RegExp>();
+  for (const phrase of phrases) anchored.set(phrase, new RegExp(`^${boundedSource(phraseSource(phrase))}$`, "iu"));
+  const retired = retiredRegex(terms);
+  const allowPatterns = allow.map((entry) => allowPattern(entry.phrase));
+  const retiredMatches: RetiredMatch[] = [];
+  const allowMatches: AllowMatch[] = [];
+
+  for (const file of files) {
+    const ranges: Array<[number, number]> = [];
+    allowPatterns.forEach((pattern, entryIndex) => {
+      for (const match of file.text.matchAll(pattern)) {
+        const start = match.index ?? 0;
+        const end = start + match[0].length;
+        ranges.push([start, end]);
+        allowMatches.push({ path: file.path, entryIndex, phrase: allow[entryIndex].phrase, start, end });
+      }
+    });
+    if (!retired) continue;
+    let line = 1;
+    let cursor = 0;
+    for (const match of file.text.matchAll(retired)) {
+      const start = match.index ?? 0;
+      for (let i = cursor; i < start; i++) if (file.text.charCodeAt(i) === 10) line++;
+      cursor = start;
+      const word = match[0];
+      const end = start + word.length;
+      let phrase = "";
+      for (const candidate of phrases) {
+        if (anchored.get(candidate)!.test(word)) {
+          phrase = candidate;
+          break;
+        }
+      }
+      const entry = entryByPhrase.get(phrase);
+      if (!entry) continue;
+      const covered = ranges.some(([from, to]) => start >= from && end <= to);
+      retiredMatches.push({
+        path: file.path,
+        termIndex: entry.termIndex,
+        phrase: entry.phrase,
+        start,
+        end,
+        line,
+        word,
+        covered,
+      });
+    }
+  }
+
+  return { retired: retiredMatches, allow: allowMatches };
+}
+
 /**
  * Check a corpus of `{ path, text }` files against the retired words and a reasoned allow-list.
  * An allow entry permits the exact phrase it names (whitespace-insensitive) and must match at
@@ -79,38 +173,11 @@ export function checkVocabulary({
   terms: Term[];
   allow: AllowEntry[];
 }): { hits: Hit[]; stale: AllowEntry[] } {
-  const ranges: Array<Array<[number, number]>> = files.map(() => []);
-  const stale: AllowEntry[] = [];
-
-  for (const entry of allow) {
-    const pattern = allowPattern(entry.phrase);
-    let matches = 0;
-    files.forEach((file, index) => {
-      for (const match of file.text.matchAll(pattern)) {
-        matches++;
-        const start = match.index ?? 0;
-        ranges[index].push([start, start + match[0].length]);
-      }
-    });
-    if (matches === 0) stale.push(entry);
-  }
-
-  const retired = retiredRegex(terms);
-  const hits: Hit[] = [];
-  if (retired) {
-    files.forEach((file, index) => {
-      let line = 1;
-      let cursor = 0;
-      for (const match of file.text.matchAll(retired)) {
-        const start = match.index ?? 0;
-        for (let i = cursor; i < start; i++) if (file.text.charCodeAt(i) === 10) line++;
-        cursor = start;
-        const end = start + match[0].length;
-        const permitted = ranges[index].some(([from, to]) => start >= from && end <= to);
-        if (!permitted) hits.push({ path: file.path, line, word: match[0] });
-      }
-    });
-  }
-
+  const scan = scanVocabulary({ files, terms, allow });
+  const matched = new Set(scan.allow.map((match) => match.entryIndex));
+  const stale = allow.filter((_, index) => !matched.has(index));
+  const hits = scan.retired
+    .filter((match) => !match.covered)
+    .map(({ path, line, word }) => ({ path, line, word }));
   return { hits, stale };
 }

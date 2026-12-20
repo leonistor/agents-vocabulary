@@ -11,21 +11,22 @@ context: |
   (Python) project and moves the method out of the opencode cookbook so it reads outside opencode.
 
   Confirmed 2026-12-16 in Plannotator Inbox thread msg_01M9ZHGTVMQ6E2JAK1540BYADK:
-  - `~/work/vocab` is the repo: Bun/TS CLI `vocab` (`check`, `table`, `spread`, `synonyms`) plus
-    the method docs; zero runtime dependencies, dev deps only for `@types/bun` and `typescript`;
+  - `~/work/vocab` is the repo: Bun/TS CLI `vocab` (`check`, `table`, `spread`, `view`,
+    `synonyms`) plus the method docs; one exact-pinned runtime dependency (`d3-hierarchy@3.1.3`,
+    used by `view`) and dev deps only for `@types/bun`, `@types/d3-hierarchy` and `typescript`;
   - synonyms/neighbours come from keyless Datamuse behind the CLI and a skill, not an MCP server;
   - the two hand-written guards (`servers`, `siterr`) were migrated to the published CLI on
     2026-12-18; the nine public-repo demo guards still use a local checkout on purpose.
 
   The method lives in `docs/method.md`; the CLI is described in `README.md`. `vocab check`,
-  `vocab table` and `vocab spread` are deterministic and offline; only `synonyms` and
-  `neighbours` touch the network.
+  `vocab table`, `vocab spread` and `vocab view` are deterministic and offline; only `synonyms`
+  and `neighbours` touch the network.
 
 rules:
   proposal:
     - Name which capability gets a delta; state what is out of scope.
   design:
-    - Justify any runtime dependency; the project has none.
+    - Justify any runtime dependency; the project has only `d3-hierarchy` (exact pin) for `view`.
   tasks:
     - Each task names its layer (src, test, docs, cli) and how it is verified.
 

@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `skills/vocab-maintenance/SKILL.md` and `references/gate-rules.md`: an optional agent skill for maintaining a vocabulary standard — triaging `vocab check` failures and table drift, changing terms and reasoned `allow` entries, and wiring the guard into tests or CI. Available in the repository under `skills/`, not shipped in the npm package.
+- `vocab view`: a read-only, offline, deterministic HTML picture of a vocabulary from its config corpus — treemap (default), circle packing, stacked bars and heatmap layouts — with kept retired senses separated from drift, zero-mention terms and unlinked allow entries noted, and `--json` for the derived model. Adds `d3-hierarchy@3.1.3` as the package's single runtime dependency.
+- `skills/vocab-view/SKILL.md`: an optional, copy-only agent skill for running and reading `vocab view`; not shipped in the npm package.
 
 ## [0.2.0] - 2026-12-18
 

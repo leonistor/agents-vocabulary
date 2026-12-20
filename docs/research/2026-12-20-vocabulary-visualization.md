@@ -428,6 +428,27 @@ vocab view [--config <file>] [--layout treemap|pack|bars|heatmap]
   `docs/research/assets/2026-12-20-vocabulary-view/` are excluded from the npm tarball by the
   `!docs/research/assets` entry in `package.json` `files`.
 
+## Implementation check (2026-12-20)
+
+`vocab view` was implemented as change `vocabulary-view` and the compiled `dist/src/cli.js` was run
+under Node on the demo repositories. Sizes are HTML bytes per layout (each page also carries the
+companion bars and the data table). Every run exited 0, repeated renders were byte-identical, and
+the repositories' working trees were unchanged.
+
+| Repo | Files | Mentions | Drift | Treemap | Pack | Bars | Heatmap | Deterministic | Read-only |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| vocab-demo/twenty | 19 | 111 | 0 | 6,851 | 6,556 | 4,131 | 6,414 | yes | yes |
+| vocab-demo/yazi | 1,495 | 247 | 0 | 10,406 | 9,476 | 3,874 | 11,757 | yes | yes |
+| vocab-demo/ripgrep | 18 | 3 | 0 | 5,892 | 5,772 | 3,974 | 5,482 | yes | yes |
+| vocab-demo/fastapi | 157 | 394 | 0 | 6,840 | 6,451 | 3,737 | 7,347 | yes | yes |
+| vocab-demo/excalidraw | 41 | 225 | 0 | 5,645 | 5,433 | 3,661 | 5,775 | yes | yes |
+| vocab-demo/traefik | 175 | 408 | 0 | 12,471 | 11,014 | 4,481 | 13,370 | yes | yes |
+| vocab-demo/servers-fleet | 36 | 1,089 | 0 | 8,754 | 8,226 | 4,401 | 9,294 | yes | yes |
+| vocab-demo/grimoire | 456 | 37 | 0 | 6,346 | 5,975 | 3,661 | 6,682 | yes | yes |
+| vocab-demo/remindit-app-pwa | 30 | 24 | 0 | 8,184 | 7,611 | 4,103 | 8,891 | yes | yes |
+| work/servers | 22 | 847 | 0 | 23,884 | 21,029 | 6,253 | 27,641 | yes | yes |
+| work/siterr | 12 | 349 | 0 | 33,637 | 28,710 | 10,492 | 46,869 | yes | yes |
+
 ## Sources
 
 - d3-hierarchy docs (treemap, pack): <https://d3js.org/d3-hierarchy/treemap>, <https://d3js.org/d3-hierarchy/pack>;

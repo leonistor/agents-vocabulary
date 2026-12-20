@@ -83,4 +83,5 @@ and research records.
 [`references/gate-rules.md`](references/gate-rules.md) holds the matching, validation, failure,
 table and `vocab spread` rules, with a worked allow entry. The `agents-vocabulary` repository's
 `docs/method.md` covers choosing terms and sweeping the corpus; its `README.md` holds the config
-schema and CLI options.
+schema and CLI options. To show the standard as a read-only picture, use the optional
+[`../vocab-view/SKILL.md`](../vocab-view/SKILL.md) skill; it never edits the config or the table.
