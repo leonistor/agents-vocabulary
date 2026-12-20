@@ -26,6 +26,12 @@ describe("package dependencies", () => {
   });
 });
 
+describe("package files", () => {
+  test("ships the optional skill folders", () => {
+    expect(packageJson.files).toContain("skills");
+  });
+});
+
 describe("package bin", () => {
   test("points npm at a published executable JavaScript launcher", () => {
     expect(packageJson.bin.vocab).toMatch(/^bin\/.*\.js$/);

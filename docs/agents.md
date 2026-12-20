@@ -80,17 +80,29 @@ There is deliberately no MCP server: the deterministic commands are offline shel
 SDK would add a runtime dependency, and the naming aid's boundary is already recorded in
 `openspec/config.yaml`.
 
-The first skill is [`skills/vocab-maintenance/SKILL.md`](../skills/vocab-maintenance/SKILL.md) in
-this repository: triage a failing `vocab check` or drifted table, change terms and reasoned allow
-entries, and wire the guard. Copy the `vocab-maintenance/` folder into one of the three project
-roots above (or `~/.claude/skills/`, `~/.agents/skills/` or `~/.config/opencode/skills/` for
-personal use), keeping one copy across roots. It runs `vocab` from PATH, ships no scripts and stays
-offline; detailed rules are in its `references/gate-rules.md`.
+Both skills ship in the `agents-vocabulary` npm package under its `skills/` folder, beside the
+source copies in this repository. Find them from an installed package at
+`node_modules/agents-vocabulary/skills/`, or `$(npm root -g)/agents-vocabulary/skills/` for a
+global install. npm installs the files but never copies them into an agent's skill root, so copy
+the folders yourself (one copy across roots):
+
+```sh
+mkdir -p .claude/skills
+cp -R node_modules/agents-vocabulary/skills/vocab-maintenance .claude/skills/
+cp -R node_modules/agents-vocabulary/skills/vocab-view .claude/skills/
+```
+
+Use `.agents/skills/` or `.opencode/skills/` instead of `.claude/skills/` for those project roots.
+
+The first skill is [`skills/vocab-maintenance/SKILL.md`](../skills/vocab-maintenance/SKILL.md):
+triage a failing `vocab check` or drifted table, change terms and reasoned allow entries, and wire
+the guard. Copy its folder into one of the three project roots above, or into `~/.claude/skills/`,
+`~/.agents/skills/` or `~/.config/opencode/skills/` for personal use. It runs `vocab` from PATH,
+ships no scripts and stays offline; detailed rules are in its `references/gate-rules.md`.
 
 A second optional skill, [`skills/vocab-view/SKILL.md`](../skills/vocab-view/SKILL.md), explains
 the read-only `vocab view` picture: when to run it, how to choose a layout, and how to read kept
-versus drift and the corpus scope. It is equally copy-only, is not in the npm package, and is
-never a gate input.
+versus drift and the corpus scope. It is equally copy-only and is never a gate input.
 
 ## Troubleshooting
 

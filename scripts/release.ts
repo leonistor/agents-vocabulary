@@ -38,6 +38,9 @@ export const EXPECTED_FILES = [
   "dist/src/view/model.js",
   "dist/src/view/render.js",
   "package.json",
+  "skills/vocab-maintenance/SKILL.md",
+  "skills/vocab-maintenance/references/gate-rules.md",
+  "skills/vocab-view/SKILL.md",
 ];
 
 export function parsePackFiles(stdout: string): string[] {

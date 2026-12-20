@@ -23,6 +23,12 @@ describe("release gate", () => {
     expect(EXPECTED_FILES).toContain("dist/src/view/render.js");
   });
 
+  test("allowlists the optional skills in the tarball", () => {
+    expect(EXPECTED_FILES).toContain("skills/vocab-maintenance/SKILL.md");
+    expect(EXPECTED_FILES).toContain("skills/vocab-maintenance/references/gate-rules.md");
+    expect(EXPECTED_FILES).toContain("skills/vocab-view/SKILL.md");
+  });
+
   test("accepts the allowlist and rejects an unexpected or missing tarball file", () => {
     expect(fileFindings(EXPECTED_FILES)).toEqual([]);
     expect(fileFindings([...EXPECTED_FILES, ".env"])).toContain("unexpected file: .env");

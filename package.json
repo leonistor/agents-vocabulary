@@ -11,6 +11,7 @@
     "bin",
     "dist",
     "docs",
+    "skills",
     "!docs/research/assets",
     "README.md",
     "LICENSE"

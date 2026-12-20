@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-20
+goal: Ship the two optional skills inside the agents-vocabulary npm package in 0.3.1
+skip_specs: true

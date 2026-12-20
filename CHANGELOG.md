@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The optional `vocab-maintenance` and `vocab-view` agent skills now ship in the npm package under `skills/`; copy them from `node_modules/agents-vocabulary/skills/` (or `$(npm root -g)/agents-vocabulary/skills/` for a global install) into your agent's skill directory. npm installs the files but never copies them into a skill root.
+
 ## [0.3.0] - 2026-12-20
 
 ### Added
