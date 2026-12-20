@@ -73,6 +73,12 @@ git push origin main --follow-tags
 
 ## Release log
 
+- **0.3.1 — 2026-12-20**: published to npm as `agents-vocabulary@0.3.1` with the `latest` tag; git tag
+  `v0.3.1` at `aa5be6c`; integrity
+  `sha512-jtVS1JI9rDLI7qVhxFp70HT+pZXKS6+PYl6tb6pOF84JBlPgGfc0kUKp4UrDM3Egct3WV3Ut4h4at/LcZ59gNg==`.
+  Verified by installing from the registry: the package carries `skills/vocab-maintenance/`,
+  `skills/vocab-view/` and `docs/images/vocab-view-servers-bars.png`, and `help`, `view --json` and
+  `view --layout pack` ran under `node` without Bun.
 - **0.3.0 — 2026-12-20**: published to npm as `agents-vocabulary@0.3.0` with the `latest` tag; git tag
   `v0.3.0` at `c8a735a`; integrity
   `sha512-jyRT9tz/hNTggpKfXKYbgxbVxXbeZTX7RyEW50Qi5CU9VNF8JGXW4xcIYnKJXMAJcypFXfichJ0tbPkQd6DM0w==`.
