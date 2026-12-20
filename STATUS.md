@@ -4,7 +4,7 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-20T07:58:25.595Z; regenerate with `bun run status`.
+Generated 2026-12-20T16:20:39.526Z; regenerate with `bun run status`.
 
 ## Capabilities — 9 specs, 41 requirements
 
@@ -24,11 +24,13 @@ Generated 2026-12-20T07:58:25.595Z; regenerate with `bun run status`.
 
 _None._
 
-## Shipped — 18 archives, newest first
+## Shipped — 20 archives, newest first
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
 | 2026-12-20 | `2026-12-20-vocabulary-view` | 16/16 | `vocabulary.json` and its generated table say which word is canonical and what it retires, but not how the standard sits… |
+| 2026-12-20 | `2026-12-20-view-readme-example` | 5/5 | `vocab view` is documented in README by flags and reading rules only, with no example or picture, and none of the… |
+| 2026-12-20 | `2026-12-20-ship-skills-in-npm` | 5/5 | `vocab-maintenance` and `vocab-view` are reviewed repo source under `skills/`, but the npm tarball excludes them. |
 | 2026-12-20 | `2026-12-20-release-0-3-0` | 7/7 | `vocab view` and its optional `vocab-view` skill are implemented, reviewed and archived as `2026-12-20-vocabulary-view`… |
 | 2026-12-18 | `2026-12-18-vocab-maintenance-skill` | 7/7 | The roadmap's four-skill split is researched, and the global `vocab` skill today is a 35-line catch-all hard-coded to… |
 | 2026-12-18 | `2026-12-18-separate-skills-research` | 6/6 | The roadmap asks for separate agent skills — maintenance, setup, evaluate-repo and suggestions. |
