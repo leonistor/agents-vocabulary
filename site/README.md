@@ -43,3 +43,5 @@ never the generated copies. Site-authored docs pages and the landing page live i
 
 `.github/workflows/site.yml` builds on pull requests and pushes, and deploys `main` to GitHub
 Pages (source: GitHub Actions) with `withastro/action@v6` + `actions/deploy-pages@v5`.
+
+<!-- temporary PR workflow check -->
