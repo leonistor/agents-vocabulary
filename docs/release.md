@@ -73,6 +73,11 @@ git push origin main --follow-tags
 
 ## Release log
 
+- **0.3.0 — 2026-12-20**: published to npm as `agents-vocabulary@0.3.0` with the `latest` tag; git tag
+  `v0.3.0` at `c8a735a`; integrity
+  `sha512-jyRT9tz/hNTggpKfXKYbgxbVxXbeZTX7RyEW50Qi5CU9VNF8JGXW4xcIYnKJXMAJcypFXfichJ0tbPkQd6DM0w==`.
+  Verified by installing from the registry and running `help`, `view --json` and `view --layout pack`
+  under `node` without Bun.
 - **0.2.0 — 2026-12-18**: published to npm as `agents-vocabulary@0.2.0` with the `latest` tag; git tag
   `v0.2.0` at `587ac65`; integrity
   `sha512-UXXafkUdGDmEbv6ujMBQfP4sC82aZvujP4tIcu0axqq0WFxWpNVjhjOpcQ9pplvk5jwUslJnVNN71gD2elRrjQ==`.
