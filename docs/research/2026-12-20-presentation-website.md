@@ -2,7 +2,7 @@
 
 Date: 2026-12-20. Status: **agreed 2026-12-20** — generator Astro + Starlight, default project-page
 URL, landing + docs handbook, homepage swap, logo **A · Treemap mark**. Applied by the
-[`presentation-website` change](../../openspec/changes/presentation-website/proposal.md).
+[`presentation-website` change](../../openspec/changes/archive/2026-12-20-presentation-website/proposal.md).
 
 ## Short version
 

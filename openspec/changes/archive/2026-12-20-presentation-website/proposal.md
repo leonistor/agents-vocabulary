@@ -6,7 +6,7 @@ The project has no presentation website: its proof, visuals and docs live in a 3
 and repo files, and GitHub Pages is unused (`has_pages: false`). A reader who arrives from npm or
 GitHub has no single page that shows the problem, the method on real repositories, the four
 `vocab view` layouts and a searchable handbook. The research note
-[`docs/research/2026-12-20-presentation-website.md`](../../../docs/research/2026-12-20-presentation-website.md)
+[`docs/research/2026-12-20-presentation-website.md`](../../../../docs/research/2026-12-20-presentation-website.md)
 compares documentation generators, proposes the site structure, layout and logo/favicon, and was
 agreed in review on 2026-12-20 (Astro + Starlight, project-page URL, landing + docs handbook,
 homepage swap, and logo option A — the treemap mark).
