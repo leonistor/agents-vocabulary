@@ -4,7 +4,7 @@
 
 **State: `ready-to-open`** — 0 active change(s): none. Run `openspec status --all`.
 
-Generated 2026-12-20T16:38:13.127Z; regenerate with `bun run status`.
+Generated 2026-12-20T18:41:47.167Z; regenerate with `bun run status`.
 
 ## Capabilities — 9 specs, 41 requirements
 
@@ -24,7 +24,7 @@ Generated 2026-12-20T16:38:13.127Z; regenerate with `bun run status`.
 
 _None._
 
-## Shipped — 22 archives, newest first
+## Shipped — 23 archives, newest first
 
 | Date | Change | Tasks | Why |
 | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ _None._
 | 2026-12-20 | `2026-12-20-ship-skills-in-npm` | 5/5 | `vocab-maintenance` and `vocab-view` are reviewed repo source under `skills/`, but the npm tarball excludes them. |
 | 2026-12-20 | `2026-12-20-release-0-3-1` | 7/7 | Both skills now ship in the npm package and the repo carries the view examples; those changes are implemented, archived… |
 | 2026-12-20 | `2026-12-20-release-0-3-0` | 7/7 | `vocab view` and its optional `vocab-view` skill are implemented, reviewed and archived as `2026-12-20-vocabulary-view`… |
+| 2026-12-20 | `2026-12-20-github-marketing` | 8/9 | The GitHub repository's discovery surfaces are mostly empty: the About description is a slogan with no category or… |
 | 2026-12-18 | `2026-12-18-vocab-maintenance-skill` | 7/7 | The roadmap's four-skill split is researched, and the global `vocab` skill today is a 35-line catch-all hard-coded to… |
 | 2026-12-18 | `2026-12-18-separate-skills-research` | 6/6 | The roadmap asks for separate agent skills — maintenance, setup, evaluate-repo and suggestions. |
 | 2026-12-18 | `2026-12-18-runtime-portability-research` | 7/7 | Leo decided that forcing Bun on users would be a mistake. |
