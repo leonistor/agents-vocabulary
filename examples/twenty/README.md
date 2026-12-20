@@ -76,4 +76,7 @@ bun run src/cli.ts check      --config examples/twenty/vocabulary.json
 bun run src/cli.ts table      --config examples/twenty/vocabulary.json
 bun run src/cli.ts table --check examples/twenty/AGENTS.md --config examples/twenty/vocabulary.json
 bun run src/cli.ts spread account deal --config examples/twenty/vocabulary.json
+bun run src/cli.ts view --layout bars --config examples/twenty/vocabulary.json --out twenty-view.html
 ```
+
+`twenty-view.html` is a self-contained page; open it in a browser.

@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-20
+goal: Show vocab view in README with a shipped screenshot and add view commands to every example README
+skip_specs: true

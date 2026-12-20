@@ -65,4 +65,7 @@ bun run src/cli.ts check      --config examples/demo/vocabulary.json
 bun run src/cli.ts table      --config examples/demo/vocabulary.json
 bun run src/cli.ts table --check examples/demo/AGENTS.md --config examples/demo/vocabulary.json
 bun run src/cli.ts spread template --config examples/demo/vocabulary.json
+bun run src/cli.ts view --layout bars --config examples/demo/vocabulary.json --out demo-view.html
 ```
+
+`demo-view.html` is a self-contained page; open it in a browser.

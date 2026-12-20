@@ -19,6 +19,12 @@ describe("real-glossary examples", () => {
       const table = run("table", "--check", join(REPO, "examples", name, "AGENTS.md"), "--config", config);
       expect(table.exitCode).toBe(0);
       expect(table.stdout.toString()).toContain("is in sync");
+
+      const view = run("view", "--layout", "bars", "--config", config);
+      expect(view.exitCode).toBe(0);
+      expect(view.stdout.toString()).toContain("<svg");
+      expect(view.stdout.toString()).toContain("<table");
+      expect(view.stdout.toString()).not.toContain("<script");
     });
   }
 });

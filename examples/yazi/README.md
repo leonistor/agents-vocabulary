@@ -106,4 +106,7 @@ bun run src/cli.ts check      --config examples/yazi/vocabulary.json
 bun run src/cli.ts table      --config examples/yazi/vocabulary.json
 bun run src/cli.ts table --check examples/yazi/AGENTS.md --config examples/yazi/vocabulary.json
 bun run src/cli.ts spread directory --config examples/yazi/vocabulary.json
+bun run src/cli.ts view --layout bars --config examples/yazi/vocabulary.json --out yazi-view.html
 ```
+
+`yazi-view.html` is a self-contained page; open it in a browser.

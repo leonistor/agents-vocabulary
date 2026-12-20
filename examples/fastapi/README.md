@@ -74,4 +74,7 @@ bun run src/cli.ts check      --config examples/fastapi/vocabulary.json
 bun run src/cli.ts table      --config examples/fastapi/vocabulary.json
 bun run src/cli.ts table --check examples/fastapi/AGENTS.md --config examples/fastapi/vocabulary.json
 bun run src/cli.ts spread endpoint --config examples/fastapi/vocabulary.json
+bun run src/cli.ts view --layout bars --config examples/fastapi/vocabulary.json --out fastapi-view.html
 ```
+
+`fastapi-view.html` is a self-contained page; open it in a browser.

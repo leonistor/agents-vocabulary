@@ -29,6 +29,10 @@ describe("release gate", () => {
     expect(EXPECTED_FILES).toContain("skills/vocab-view/SKILL.md");
   });
 
+  test("allowlists the shipped view screenshot", () => {
+    expect(EXPECTED_FILES).toContain("docs/images/vocab-view-servers-bars.png");
+  });
+
   test("accepts the allowlist and rejects an unexpected or missing tarball file", () => {
     expect(fileFindings(EXPECTED_FILES)).toEqual([]);
     expect(fileFindings([...EXPECTED_FILES, ".env"])).toContain("unexpected file: .env");

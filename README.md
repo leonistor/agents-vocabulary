@@ -279,7 +279,21 @@ vocab view --layout bars
   for files without one), keeping the 16 largest groups per term and folding the rest into `other`.
 - `view` adds `d3-hierarchy@3.1.3` (exact pin, zero transitive dependencies) as the package's one
   runtime dependency; the command is offline and deterministic. An optional
-  [`vocab-view` skill](skills/vocab-view/SKILL.md) explains how to run and read it.
+  [`vocab-view` skill](skills/vocab-view/SKILL.md), shipped in the package under `skills/`,
+  explains how to run and read it.
+
+**Example — `examples/servers` with the bars layout.** From a checkout of this repository:
+
+```sh
+bun run src/cli.ts view --layout bars --config examples/servers/vocabulary.json --out servers-view.html
+```
+
+![Vocabulary view page for examples/servers in the bars layout](docs/images/vocab-view-servers-bars.png)
+
+The page has 5 terms and 24 mentions (9 canonical, 15 kept retired, 0 drift). Look at `target`:
+13 of its 17 mentions are retired senses kept by reasoned allow entries, not drift; `app`,
+`instrument` and `subject` carry canonical mentions only. The legend and data table under the
+chart repeat the counts, and the footer notes the page is read-only.
 
 `synonyms` and `neighbours` are naming aids, never gate inputs: Datamuse knows general English and
 none of your project's senses. Use them when choosing a canonical word to spot collisions — looking

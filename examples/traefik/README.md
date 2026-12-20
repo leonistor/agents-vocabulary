@@ -71,4 +71,7 @@ bun run src/cli.ts check      --config examples/traefik/vocabulary.json
 bun run src/cli.ts table      --config examples/traefik/vocabulary.json
 bun run src/cli.ts table --check examples/traefik/AGENTS.md --config examples/traefik/vocabulary.json
 bun run src/cli.ts spread "static configuration" "dynamic configuration" --config examples/traefik/vocabulary.json
+bun run src/cli.ts view --layout bars --config examples/traefik/vocabulary.json --out traefik-view.html
 ```
+
+`traefik-view.html` is a self-contained page; open it in a browser.

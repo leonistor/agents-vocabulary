@@ -94,4 +94,7 @@ bun run src/cli.ts check      --config examples/servers/vocabulary.json
 bun run src/cli.ts table      --config examples/servers/vocabulary.json
 bun run src/cli.ts table --check examples/servers/AGENTS.md --config examples/servers/vocabulary.json
 bun run src/cli.ts spread tool --config examples/servers/vocabulary.json
+bun run src/cli.ts view --layout bars --config examples/servers/vocabulary.json --out servers-view.html
 ```
+
+`servers-view.html` is a self-contained page; open it in a browser.
