@@ -18,6 +18,7 @@ export const EXPECTED_FILES = [
   "bin/vocab.js",
   "docs/agents.md",
   "docs/demo.md",
+  "docs/images/vocab-view-layouts.png",
   "docs/images/vocab-view-servers-bars.png",
   "docs/method.md",
   "docs/release.md",

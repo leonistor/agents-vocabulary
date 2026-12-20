@@ -29,8 +29,9 @@ describe("release gate", () => {
     expect(EXPECTED_FILES).toContain("skills/vocab-view/SKILL.md");
   });
 
-  test("allowlists the shipped view screenshot", () => {
+  test("allowlists the shipped view images", () => {
     expect(EXPECTED_FILES).toContain("docs/images/vocab-view-servers-bars.png");
+    expect(EXPECTED_FILES).toContain("docs/images/vocab-view-layouts.png");
   });
 
   test("accepts the allowlist and rejects an unexpected or missing tarball file", () => {

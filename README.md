@@ -13,6 +13,12 @@ after a sweep. Synonyms and semantic neighbours from Datamuse are an optional na
 It exists because naming drift is load-bearing once a concept crosses surfaces: a spec, a payload
 key, a UI label, an agent instruction. One canonical word makes code, docs and human talk agree.
 
+![Four vocab view layouts for the servers vocabulary: treemap, circle packing, stacked bars and heatmap](docs/images/vocab-view-layouts.png)
+
+*`vocab view` on the `servers` vocabulary (22 files, 5 terms, 847 mentions): treemap (default),
+circle packing, stacked bars and heatmap — offline, deterministic HTML.
+[Commands and reading guide](#viewing-the-vocabulary).*
+
 ## Why it helps
 
 - **One home per term.** Canonical words, retirements and the reasoning behind exceptions live in

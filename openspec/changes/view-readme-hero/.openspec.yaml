@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-20
+goal: Show off the four vocab view layouts in a compact README hero from the full servers vocabulary
+skip_specs: true
