@@ -7,6 +7,7 @@
 [![npm](https://img.shields.io/npm/v/agents-vocabulary)](https://www.npmjs.com/package/agents-vocabulary)
 [![CI](https://github.com/leonistor/agents-vocabulary/actions/workflows/ci.yml/badge.svg)](https://github.com/leonistor/agents-vocabulary/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Listed in Awesome Agent Skills](https://sagargupta.online/awesome-skills/badge.svg)](https://github.com/Sagargupta16/awesome-skills)
 
 **[Docs and live demo →](https://leonistor.github.io/agents-vocabulary/)**
 

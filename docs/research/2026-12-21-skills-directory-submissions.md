@@ -102,10 +102,13 @@ Leo agreed with the recommendation. Actions taken:
   directory (telemetry on; no repo or home skill-root changes). The directory now lists the repo's
   three skills at <https://www.skills.sh/leonistor/agents-vocabulary>. The page showed 0 installs at
   check time; reindex timing is undocumented.
-- **awesome-skills** — [PR #94](https://github.com/Sagargupta16/awesome-skills/pull/94) adds
-  `vocab-maintenance` and `vocab-view` to Development as two rows in one PR (the template permits
-  several), with affiliation and the Datamuse network boundary disclosed. The repository was
-  starred as the auto-merge condition. Checks were pending at the time of writing.
+- **awesome-skills** — [PR #94](https://github.com/Sagargupta16/awesome-skills/pull/94)
+  added `vocab-maintenance` and `vocab-view` to Development as two rows in one PR (the template
+  permits several), with affiliation and the Datamuse network boundary disclosed. The repository
+  was starred as the auto-merge condition. Merged 2026-12-21; both rows are live in the
+  [list README](https://github.com/Sagargupta16/awesome-skills#development) and on the
+  [website](https://sagargupta.online/awesome-skills/), and the maintainer's listing badge is in
+  this repo's README header.
 - **Not done:** the submit-form aggregators, agentskill.sh, official directories and traction-gated
   lists remain ranked options, not commitments.
 
