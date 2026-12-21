@@ -1,0 +1,5 @@
+schema: spec-driven
+created: 2026-12-21
+goal: A ranked shortlist with a recommended entry and a submission checklist,
+  with format, review requirements, effort and live status per candidate
+skip_specs: true

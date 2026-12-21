@@ -29,6 +29,7 @@ export const EXPECTED_FILES = [
   "docs/research/2026-12-20-github-marketing.md",
   "docs/research/2026-12-20-presentation-website.md",
   "docs/research/2026-12-20-vocabulary-visualization.md",
+  "docs/research/2026-12-21-skills-directory-submissions.md",
   "dist/package.json",
   "dist/src/cli.js",
   "dist/src/config.js",

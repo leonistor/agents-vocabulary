@@ -1,4 +1,4 @@
-roadmap_through: 2026-12-20-vocabulary-view
+roadmap_through: 2026-12-21-skills-directory-submissions
 
 # Roadmap
 
@@ -26,11 +26,6 @@ When you archive a change, update that line in the same commit and regenerate `S
   keyless thesauri or dictionaries, local or bundled data, or another source — on naming-collision
   quality, availability, licensing and setup cost — keeping the "candidate only, never evidence"
   boundary. Deliverable: options, trade-offs and a recommendation.
-- **Skills directory submissions.** Find where a `vocab` skill could be submitted among agent skill
-  directories and registries; for each candidate assess format, review requirements, effort and
-  whether it is live today. Deliverable: a ranked shortlist with a recommended entry and a
-  submission checklist.
-
 ## Waiting on a measurement
 
 - Per-folder glossaries for monorepos and glossary import from Vale/other tools — only when a real
