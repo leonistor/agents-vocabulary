@@ -32,6 +32,16 @@ When you archive a change, update that line in the same commit and regenerate `S
   consumer asks.
 - Autofix for casing or exact retired-to-canonical swaps — the method warns against half-renames.
 
+## Wishlist
+
+- **CI guard over `examples/*`.** A step in `.github/workflows/ci.yml` looping over each example's
+  `vocabulary.json` to run `vocab check` and `vocab table --check`, so a CLI regression cannot ship
+  stale example fixtures. Postponed 2026-12-23; exact step in
+  `docs/research/2026-12-23-blood-example-proposal.md`.
+- **`vocab` CLI follow-ups from the Blood pilot:** reject an `allow.phrase` identical to a retired
+  phrase (or require a path anchor), and carry a target-state guard in generated table `notes` or a
+  `status: live | target` column. Findings: `docs/research/2026-12-23-blood-vocab-pilot.md`.
+
 ## Refused
 
 - An LLM or NLP model in the deterministic blocking gate.
