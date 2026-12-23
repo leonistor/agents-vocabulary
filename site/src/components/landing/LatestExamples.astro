@@ -1,0 +1,150 @@
+---
+import examples from "../../data/examples.json";
+
+const latest = examples
+  .filter((example) => example.latestOrder >= 0)
+  .sort((a, b) => a.latestOrder - b.latestOrder);
+---
+
+<section class="av-section not-content">
+  <div class="av-wrap">
+    <p class="av-eyebrow">Latest examples</p>
+    <h2 class="av-h2">Three recent vocabularies, three different lessons.</h2>
+    <p class="av-lede">
+      From a language's own lexicon to identifier-aware allow entries and a two-term style-guide
+      sweep. Each one passes <code>vocab check</code> and <code>vocab table --check</code>.
+    </p>
+
+    <div class="cards">
+      {
+        latest.map((example) => (
+          <article class="card">
+            <h3>{example.title}</h3>
+            <ul class="terms">
+              {example.terms.map((term) => (
+                <li>
+                  <strong>{term.canonical}</strong>
+                  {term.retires.length > 0 && (
+                    <>
+                      <span class="retires">retires</span>
+                      <span class="retired">{term.retires.join(" · ")}</span>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p class="blurb">{example.blurb}</p>
+            <a class="more" href={`docs/examples/${example.slug}/`}>
+              Read the glossary <span aria-hidden="true">→</span>
+            </a>
+            {example.slug === "blood" && (
+              <a class="more secondary" href="docs/blood-lexicon/">
+                Comparison and oracle review <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="av-note">
+      <a class="av-link" href="docs/examples/">All seven examples →</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--av-border);
+    border-radius: 14px;
+    background: var(--av-card);
+    color: var(--av-secondary);
+  }
+
+  .card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--av-ink);
+  }
+
+  .terms {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .terms li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .terms strong {
+    font-family: var(--sl-font-mono);
+    font-size: 0.8125rem;
+    color: var(--av-ink);
+  }
+
+  .retires {
+    color: var(--av-faint);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .retired {
+    color: var(--av-drift);
+    font-style: italic;
+  }
+
+  .blurb {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--av-secondary);
+  }
+
+  .more {
+    margin-top: auto;
+    color: var(--sl-color-text-accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .more.secondary {
+    margin-top: 0;
+    font-weight: 500;
+  }
+
+  @media (max-width: 62rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

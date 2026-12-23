@@ -1,0 +1,50 @@
+{
+  "corpus": ["corpus/*.md"],
+  "exclude": ["AGENTS.md"],
+  "terms": [
+    {
+      "canonical": "options",
+      "means": "defaulted, per-call choices; spelled out in public APIs",
+      "retires": ["opts"],
+      "notes": "lexicon §7: spell out Options, never Opts"
+    },
+    {
+      "canonical": "config",
+      "means": "long-lived operational settings; spelled out in public APIs",
+      "retires": ["cfg"],
+      "notes": "lexicon §7: spell out Config, never Cfg"
+    },
+    {
+      "canonical": "context",
+      "means": "explicit request-scoped information, never hidden services",
+      "retires": ["ctx"],
+      "notes": "lexicon §7: spell out Context, never Ctx; not covered by blood lint today"
+    }
+  ],
+  "allow": [
+    {
+      "phrase": "opts in",
+      "reason": "ordinary English verb in prose, not the abbreviated Options type"
+    },
+    {
+      "phrase": "opts into",
+      "reason": "ordinary English verb in prose, not the abbreviated Options type"
+    },
+    {
+      "phrase": "opts a repository into",
+      "reason": "ordinary English verb in prose, not the abbreviated Options type"
+    },
+    {
+      "phrase": "caps, cfg",
+      "reason": "live tui.Runtime.new parameter name in the UI guide card; rename when the API lands"
+    },
+    {
+      "phrase": "not `Opts`, `Cfg`, or `Ctx`",
+      "reason": "guide card quoting the banned abbreviations as a warning, not using them as names"
+    },
+    {
+      "phrase": "never `Opts`, `Cfg`, or `Ctx`",
+      "reason": "lexicon stating the ban on the abbreviations, not using them as names"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Proposal: `examples/blood/` and a public home for `vocab-pilot`
 
-Follow-up to [`2026-12-23-blood-lexicon-comparison.md`](2026-12-23-blood-lexicon-comparison.md) and [`2026-12-23-blood-vocab-pilot.md`](2026-12-23-blood-vocab-pilot.md).
+Follow-up to [`2026-12-23-blood-lexicon-comparison.md`](2026-12-23-blood-lexicon-comparison.md) and [`2026-12-23-blood-vocab-pilot.md`](2026-12-23-blood-vocab-pilot.md). `examples/blood/` landed as proposed; the CI loop in §3 remains postponed in `ROADMAP.md` §Wishlist.
 
 ## 1. Add `examples/blood/`
 

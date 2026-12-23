@@ -31,6 +31,19 @@ circle packing, stacked bars and heatmap — offline, deterministic HTML.
 npm install -g agents-vocabulary   # Node ≥ 20.18
 ```
 
+## Latest examples
+
+- **[Blood](examples/blood/)** — *options* retires *opts*, *config* retires *cfg*, *context* retires
+  *ctx*: a prose-contract pilot beside Blood's own Lexicon and lints, with measured whole-tree
+  spread and both gate-failure directions probed.
+  [Comparison and `oracle` review →](docs/research/2026-12-23-blood-vocab-pilot.md)
+- **[Yazi](examples/yazi/)** — *folder* retires *directory*, keeping 12 OS phrases and Rust
+  identifiers through reasoned allow entries.
+- **[Traefik](examples/traefik/)** — *install configuration* and *routing configuration* retire
+  *static* and *dynamic configuration* across 57 docs pages while code keeps its names.
+
+[All examples →](#real-glossaries)
+
 ## Why it helps
 
 - **One home per term.** Canonical words, retirements and the reasoning behind exceptions live in
@@ -98,7 +111,7 @@ now points here as the single source.
 
 ## Real glossaries
 
-The [`examples/`](examples/) folder carries five vocabularies adapted from public projects plus a
+The [`examples/`](examples/) folder carries six vocabularies adapted from public projects plus a
 tiny runnable fixture. Each example directory has a project summary, `vocabulary.json`, a sample
 corpus under `openspec/`, and the generated `AGENTS.md` table — shown below and in the example's
 README — and each passes `vocab check` and `vocab table --check` from the repository root.
@@ -158,6 +171,20 @@ through reasoned allow entries.
 | **app** | a project's deployed surface on a target | — | not one-to-one with a deployment entry |
 | **instrument** | a workstation utility beside the fleet | — | declared for visibility only |
 | **subject** | the umbrella over target, stack, app and instrument | — | used by the console inventory |
+
+### [`examples/blood/`](examples/blood/) — Blood
+
+**options** retires *opts*; **config** retires *cfg*; **context** retires *ctx*. A prose-contract
+pilot on the Blood language repo, which has its own closed API naming grammar and compiler lints;
+`ctx` was otherwise unguarded in prose. Six reasoned allow entries keep the English verb "opts in"
+and sentences that quote the ban, while `vocab spread` measures the whole-tree debt. Blood's CI
+gate was declined, so the pilot stays a local prose complement.
+
+| canonical | means | retires | notes |
+| --- | --- | --- | --- |
+| **options** | defaulted, per-call choices; spelled out in public APIs | *opts* | lexicon §7: spell out Options, never Opts |
+| **config** | long-lived operational settings; spelled out in public APIs | *cfg* | lexicon §7: spell out Config, never Cfg |
+| **context** | explicit request-scoped information, never hidden services | *ctx* | lexicon §7: spell out Context, never Ctx; not covered by blood lint today |
 
 ### [`examples/demo/`](examples/demo/) — demo fixture
 

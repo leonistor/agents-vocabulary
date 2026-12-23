@@ -1,7 +1,7 @@
 /**
  * Generates everything the site borrows from the repo, at predev/prebuild:
  *
- * - synced docs pages (method, agents, demo, changelog, six example READMEs) with
+ * - synced docs pages (method, agents, demo, changelog, seven example READMEs) with
  *   frontmatter and rewritten relative links, written to src/content/docs/docs/;
  * - docs/images copied to public/images/;
  * - the four `vocab view` pages for examples/servers in public/demo/;
@@ -29,14 +29,21 @@ const PUBLIC = join(SITE, "public");
 const DATA = join(SITE, "src/data");
 const GITHUB_BLOB = "https://github.com/leonistor/agents-vocabulary/blob/main";
 
-const EXAMPLES = ["twenty", "yazi", "fastapi", "traefik", "servers", "demo"] as const;
+const EXAMPLES = ["twenty", "yazi", "fastapi", "traefik", "servers", "blood", "demo"] as const;
 const EXAMPLE_TITLES: Record<string, string> = {
   twenty: "Twenty CRM",
   yazi: "Yazi",
   fastapi: "FastAPI",
   traefik: "Traefik",
   servers: "servers fleet",
+  blood: "Blood",
   demo: "demo fixture",
+};
+const LATEST = ["blood", "yazi", "traefik"] as const;
+const LATEST_BLURBS: Record<string, string> = {
+  blood: "A prose-contract pilot beside Blood's own Lexicon and lints, with measured whole-tree spread.",
+  yazi: "Twelve allow entries keep OS phrases and Rust identifiers beside one canonical word.",
+  traefik: "Two terms derived from the repo's own style guide, swept across 57 docs pages while code keeps its names.",
 };
 
 const VIEW_LAYOUTS = ["treemap", "pack", "bars", "heatmap"] as const;
@@ -210,6 +217,8 @@ function writeData(): void {
       slug,
       title: EXAMPLE_TITLES[slug],
       route: `/docs/examples/${slug}/`,
+      latestOrder: (LATEST as readonly string[]).indexOf(slug),
+      blurb: LATEST_BLURBS[slug] ?? "",
       terms: config.terms.map((term) => ({
         canonical: term.canonical,
         retires: term.retires ?? [],
@@ -256,7 +265,7 @@ function main(): void {
   writeData();
 
   console.log(
-    `sync-docs: synced 10 docs pages, ${VIEW_LAYOUTS.length} view pages, images and data`,
+    `sync-docs: synced ${4 + EXAMPLES.length} docs pages, ${VIEW_LAYOUTS.length} view pages, images and data`,
   );
 }
 

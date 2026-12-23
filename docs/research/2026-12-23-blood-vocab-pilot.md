@@ -1,6 +1,6 @@
 # Blood `vocab` pilot — tracking note
 
-**Purpose:** keep the comparison, the applied pilot, and the review verdict in one place so they can be gathered into a new `examples/blood/` example later.
+**Purpose:** keep the comparison, the applied pilot, and the review verdict in one place; gathered into [`examples/blood/`](../examples/blood/) (2026-12-23).
 
 **Short answer — "is `vocab` useful for blood-lang?"**
 Yes, as a narrow **prose contract complement**, not as a replacement for Blood's Lexicon or lints. `vocab check` + reasoned `allow` entries enforce the `Opts`/`Cfg`/`Ctx` ban that `blood lint` only partly covers (`Opts`/`Cfg`, advice tier, `std/`+`pkg/`), `vocab spread` sizes renames, and the generated `AGENTS.md` table gives agents one visible home for those words. It is **not** useful for Blood's real code-level naming debt (~59k `opts`/`cfg`/`ctx`, mostly `_`-compound identifiers that whole-term word boundaries miss), and `vocab view` / Datamuse aids add little here. Blood CI integration was declined as adding no value, so this stays a local prose tool there, not a gate; see §6.

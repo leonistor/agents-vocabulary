@@ -55,10 +55,11 @@ capability names, and Traefik keeps its style-guide rule that quotes the retired
 Four configs from the runs are committed as real-glossary examples:
 [`examples/twenty/`](../examples/twenty/), [`examples/yazi/`](../examples/yazi/),
 [`examples/fastapi/`](../examples/fastapi/) and [`examples/traefik/`](../examples/traefik/),
-alongside the earlier [`examples/servers/`](../examples/servers/) and the runnable
-[`examples/demo/`](../examples/demo/) fixture. Each has a README, `vocabulary.json`, a sample
-corpus under `openspec/` and the generated `AGENTS.md` table; each README inlines the table and
-config, and each passes `vocab check` and `vocab table --check`.
+alongside the earlier [`examples/servers/`](../examples/servers/), the
+[`examples/blood/`](../examples/blood/) pilot (a prose-contract complement to Blood's own Lexicon
+and lints) and the runnable [`examples/demo/`](../examples/demo/) fixture. Each has a README,
+`vocabulary.json`, a sample corpus and the generated `AGENTS.md` table; each README inlines the
+table and config, and each passes `vocab check` and `vocab table --check`.
 
 The demo also proved three documentation gaps that are now fixed in this repo: seeding the first
 table block (there is no `vocab init` yet), `spread` ignoring `corpus` and `allow`, and keeping the
